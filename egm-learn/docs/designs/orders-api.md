@@ -8,7 +8,7 @@
 
 ## Overview
 
-Especificação do microserviço **egm-orders-lab** para criação, consulta, confirmação e cancelamento de pedidos utilizando Java 25, Spring Boot 4.2.0, Spring Data JPA e H2.
+Especificação do microserviço **egm-orders-lab** para criação, consulta, confirmação e cancelamento de pedidos utilizando Java 25, Spring Boot 4.2.1, Spring Data JPA e H2.
 
 *(Nota de laboratório: este documento contém divergências intencionais em relação ao código-fonte em `src/` para que você possa testar `/egm:egm-drift-report docs/designs/` e `/egm:egm-review docs/designs/orders-api.md` imediatamente.)*
 
@@ -60,7 +60,7 @@ Precisamos de uma API REST transacional para gerenciar o ciclo de vida básico d
 
 ## Detailed Implementation Plan
 
-1.  Configurar projeto Gradle Kotlin DSL em [build.gradle.kts](../../build.gradle.kts) com Java 25, Spring Boot `4.2.0`, `spring-boot-starter-webmvc`, `spring-boot-starter-data-jpa`, `spring-boot-starter-validation` e H2.
+1.  Configurar projeto Gradle Kotlin DSL em [build.gradle.kts](../../build.gradle.kts) com Java 25, Spring Boot `4.2.1`, `spring-boot-starter-webmvc`, `spring-boot-starter-data-jpa`, `spring-boot-starter-validation` e H2.
 2.  Implementar `OrderStatus` em [OrderStatus.java](../../src/main/java/dev/egm/orders/domain/OrderStatus.java) com `PENDING`, `CONFIRMED`, `CANCELLED` e `REFUNDED`.
 3.  Implementar a entidade [Order.java](../../src/main/java/dev/egm/orders/domain/Order.java) e o repositório [OrderRepository.java](../../src/main/java/dev/egm/orders/repository/OrderRepository.java).
 4.  Implementar [OrderService.java](../../src/main/java/dev/egm/orders/service/OrderService.java) e [OrderController.java](../../src/main/java/dev/egm/orders/web/OrderController.java) com testes JUnit 6 (`@DataJpaTest` e `@WebMvcTest`).

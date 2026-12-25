@@ -13,10 +13,10 @@ rapidamente o contexto do serviço **egm-orders-lab**.
 ## Stack e Build
 
 - **Linguagem:** Java 25 (toolchain definida em `build.gradle.kts`)
-- **Framework:** Spring Boot 4.2.0 (`spring-boot-starter-webmvc`, `spring-boot-starter-data-jpa`, `spring-boot-starter-validation`)
+- **Framework:** Spring Boot 4.2.1 (`spring-boot-starter-webmvc`, `spring-boot-starter-data-jpa`, `spring-boot-starter-validation`)
 - **Banco de Dados:** H2 em memória (`jdbc:h2:mem:ordersdb`, `open-in-view: false`)
 - **Testes:** JUnit 6 (`useJUnitPlatform()`), `@DataJpaTest` (`spring-boot-starter-data-jpa-test`), `@WebMvcTest` (`spring-boot-starter-webmvc-test`)
-- **Comando de verificação:** `./gradlew test` (Linux/macOS) ou `.\gradlew.bat test` (Windows — o wrapper Gradle 9.9.3 já está incluído no repositório)
+- **Comando de verificação:** `./gradlew test` (Linux/macOS) ou `.\gradlew.bat test` (Windows — o wrapper Gradle 9.9.4 já está incluído no repositório)
 
 ## Mapa do Código e Documentos
 

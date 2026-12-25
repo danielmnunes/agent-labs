@@ -1,6 +1,7 @@
-# 04 — Laboratório Prático End-to-End (Java 25 + Spring Boot 4.2.0 + Gradle)
+# 04 — Laboratório Prático End-to-End (Java 25 + Spring Boot 4.2.1 + Gradle)
 
-> **Verificado contra:** EGM `v0.2.0` (`main @91dd99f`) · `agy` CLI `1.5.25` · Java `25` · Spring Boot `4.2.0` · Gradle `9.9.3`
+> **Atualizado em 25/12/2026:** skills conferidas por leitura em EGM `main @b60338c` (`v0.2.0`) · build testado com Java `25`, Spring Boot `4.2.1` e Gradle `9.9.4`
+> **Última execução no `agy`:** CLI `1.5.25` com EGM `@91dd99f`; as missões ainda não foram repetidas nas versões atuais.
 
 [← 01 — Conceitos](01-conceitos-e-agy-cli.md) · [Índice (README)](../README.md) · **Referências:** [02 Skills](02-guia-skills-e-prompts.md) · [03 Agents](03-guia-agents-goldfish.md)
 
@@ -10,8 +11,8 @@ Este roteiro traz **4 missões práticas** autocontidas para você executar **na
 
 ## Pré-flight Obrigatório (antes das missões)
 
-1. **Valide o plugin e o ambiente** seguindo o [Quickstart do README](../README.md#quickstart-15-min) (`agy plugin list` deve mostrar `0.2.0` e `8 skills`).
-2. **Valide a suíte base de testes** na raiz do repositório (o wrapper Gradle `9.9.3` já está incluído no projeto):
+1. **Valide o plugin e o ambiente** seguindo o [Quickstart do README](../README.md#quickstart-15-min) (`agy plugin list` deve mostrar `0.2.0` e `9 skills`).
+2. **Valide a suíte base de testes** na raiz do repositório (o wrapper Gradle `9.9.4` já está incluído no projeto):
    - **Linux / macOS:**
      ```sh
      ./gradlew test
@@ -21,7 +22,8 @@ Este roteiro traz **4 missões práticas** autocontidas para você executar **na
      .\gradlew.bat test
      ```
    Confirme que o comando termina com `BUILD SUCCESSFUL`.
-3. **Como trabalhar com sessões e gates no `agy`:**
+3. **Formato dos documentos:** se o EGM perguntar entre `Classic` e `OpenSpec`, escolha **`Classic`** (veja [Novidades do plugin](01-conceitos-e-agy-cli.md#novidades-do-plugin)).
+4. **Como trabalhar com sessões e gates no `agy`:**
    - Para iniciar o `agy` na raiz do repositório, execute `agy`. Quando uma missão pedir uma **nova sessão**, encerre a sessão atual (Ctrl+C ou comando de saída do CLI) e abra `agy` novamente.
    - Durante skills como `/egm:egm-brainstorm`, `/egm:egm-draft`, `/egm:egm-review` e `/egm:egm-resolve`, o agente pausa em **gates interativos** apresentando opções numeradas ou botões de escolha no chat — selecione a opção indicada no passo ou responda em texto quando solicitado.
 
@@ -47,16 +49,19 @@ As Missões 2, 3 e 4 criam ou alteram arquivos em `src/` e `docs/`. Para que voc
 git switch -c missao-1 lab-start
 ```
 
-Para descartar alterações de uma missão e voltar ao estado inicial:
+Para descartar alterações de uma missão e voltar ao estado inicial, rode dentro de `egm-learn/`:
 
 ```sh
-git switch -f lab-start
+git switch -f main
 git branch -D missao-1
-git clean -fd
+git clean -fd .
+git clean -fdX .
 ```
 
 > [!WARNING]
-> `git clean -fd` apaga todos os arquivos não rastreados do diretório de trabalho — inclusive artefatos temporários ignorados no `.gitignore` (`concepts_brief.md`, `*_DRIFT_REPORT.md`, relatórios de review) e eventuais páginas salvas localmente de URLs externas usadas durante revisões.
+> - `git switch -f` descarta as alterações não commitadas em arquivos rastreados de **todo o monorepo**, não só de `egm-learn/`.
+> - `git clean -fd .` apaga os arquivos não rastreados desta pasta, mas **preserva os ignorados** pelo `.gitignore`.
+> - `git clean -fdX .` apaga **somente os ignorados**: os artefatos do EGM (`concepts_brief.md`, `*_DRIFT_REPORT.md`, relatórios de review), mas também `build/`, `.gradle/` e configurações de IDE. Para conferir antes, troque `-fdX` por `-ndX`.
 
 ---
 
@@ -205,7 +210,7 @@ Ainda na **mesma sessão do Elephant** (os revisores Goldfish já rodam em conte
   ```
 - Em ambos os casos, abra `goldfish_review_report.md`, inspecione as classificações (`PROPOSE FIX`, `CONTEST`, `ESCALATE`, `DECLINE`) e use `interactive breakdown` na primeira vez (ou `auto accept` para aplicar os `PROPOSE FIX`).
 
-#### Etapa 3.5 — Implementação em Java 25 + Spring Boot 4.2.0 + JUnit 6
+#### Etapa 3.5 — Implementação em Java 25 + Spring Boot 4.2.1 + JUnit 6
 Só avance quando todos os achados **Blocker** e **Major** estiverem resolvidos e você atualizar o status do documento em `docs/designs/webhook-delivery.md` para `Approved`. Na sessão atual (ou em uma nova sessão), envie:
 
 ```text

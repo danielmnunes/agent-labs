@@ -1,10 +1,11 @@
 # EGM Orders Lab — Tutorial Prático de egm.dev com agy CLI, Java 25 e Gradle
 
-> **Verificado contra:** EGM `v0.2.0` (`main @91dd99f`) · `agy` CLI `1.5.25` · Java `25` · Spring Boot `4.2.0` · Gradle `9.9.3`
+> **Atualizado em 25/12/2026:** skills conferidas por leitura em EGM `main @b60338c` (`v0.2.0`) · build testado com Java `25`, Spring Boot `4.2.1` e Gradle `9.9.4`
+> **Última execução no `agy`:** CLI `1.5.25` com EGM `@91dd99f`; as missões ainda não foram repetidas nas versões atuais.
 
-Este repositório é um **laboratório prático em Português** para aprender e aplicar o **[Elephant-Goldfish Model (EGM)](https://egm.dev)** no **Antigravity CLI (`agy`)** usando um projeto **Java 25 + Spring Boot 4.2.0 + Gradle (Kotlin DSL) + Spring Data JPA + H2 + JUnit 6**.
+Este repositório é um **laboratório prático em Português** para aprender e aplicar o **[Elephant-Goldfish Model (EGM)](https://egm.dev)** no **Antigravity CLI (`agy`)** usando um projeto **Java 25 + Spring Boot 4.2.1 + Gradle (Kotlin DSL) + Spring Data JPA + H2 + JUnit 6**.
 
-Este tutorial baseia-se na documentação oficial da `egm.dev` (`google/elephant-goldfish-model`) e nas definições das **8 skills** e **10 agents** do plugin EGM `v0.2.0`.
+Este tutorial baseia-se na documentação oficial da `egm.dev` (`google/elephant-goldfish-model`) e nas definições das **9 skills** e **10 agents** do plugin EGM `v0.2.0`.
 
 ---
 
@@ -17,11 +18,11 @@ Siga a **Trilha Principal** (`01` → `04`) para entender os conceitos e executa
 | Guia | Papel na trilha | Conteúdo |
 | :--- | :--- | :--- |
 | [01 — Conceitos do EGM e Como Usar no Antigravity CLI (`agy`)](tutorial/01-conceitos-e-agy-cli.md) | **Trilha Principal** | Filosofia Elephant/Goldfish, Estágios 1–4 vs. 5–9, skills locais, prefixo `/egm:`, comportamento no `agy`, artefatos e custo/tempo. |
-| [04 — Laboratório Prático End-to-End (Java 25 + Spring Boot 4.2.0 + Gradle)](tutorial/04-laboratorio-java-gradle.md) | **Trilha Principal** | 4 missões passo a passo isoladas em branches: detectar drift, gerar contratos *Peanuts & Hay*, projetar Webhook Delivery e evoluir a API com `/egm:egm-lite`. |
-| [02 — [Referência] Guia Completo das 8 Skills e Prompts (`agy` CLI)](tutorial/02-guia-skills-e-prompts.md) | **Referência** | Regras internas e exemplos de prompts em linguagem natural para todas as 8 skills (`/egm:egm-brainstorm`, `draft`, `review`, `resolve`, `lite`, `review-loop`, `bootstrap`, `drift-report`). |
+| [04 — Laboratório Prático End-to-End (Java 25 + Spring Boot 4.2.1 + Gradle)](tutorial/04-laboratorio-java-gradle.md) | **Trilha Principal** | 4 missões passo a passo isoladas em branches: detectar drift, gerar contratos *Peanuts & Hay*, projetar Webhook Delivery e evoluir a API com `/egm:egm-lite`. |
+| [02 — [Referência] Guia Completo das 9 Skills e Prompts (`agy` CLI)](tutorial/02-guia-skills-e-prompts.md) | **Referência** | Regras internas e exemplos de prompts em linguagem natural para as skills especialistas (`/egm:egm-brainstorm`, `draft`, `review`, `resolve`, `lite`, `review-loop`, `bootstrap`, `drift-report`). |
 | [03 — [Referência] Guia Completo dos 10 Agents (Goldfish Personas & Orchestrators)](tutorial/03-guia-agents-goldfish.md) | **Referência** | Papel dos 10 agents instalados pelo plugin em `~/.gemini/config/plugins/egm/agents/*.md` (`%USERPROFILE%\.gemini\config\plugins\egm\agents\*.md` no Windows), os 5 Document Standards e prompts diretos. |
 
-### 2. Projeto Java 25 + Spring Boot 4.2.0 + Gradle (Kotlin DSL)
+### 2. Projeto Java 25 + Spring Boot 4.2.1 + Gradle (Kotlin DSL)
 
 Uma API REST funcional de gerenciamento de pedidos (`Order`):
 
@@ -31,7 +32,7 @@ Uma API REST funcional de gerenciamento de pedidos (`Order`):
 - Repositório Spring Data JPA: [OrderRepository.java](src/main/java/dev/egm/orders/repository/OrderRepository.java)
 - Camada de serviço transacional: [OrderService.java](src/main/java/dev/egm/orders/service/OrderService.java), [OrderNotFoundException.java](src/main/java/dev/egm/orders/service/OrderNotFoundException.java), [InvalidOrderStateException.java](src/main/java/dev/egm/orders/service/InvalidOrderStateException.java)
 - Controllers REST e `ProblemDetail`: [OrderController.java](src/main/java/dev/egm/orders/web/OrderController.java), [CreateOrderRequest.java](src/main/java/dev/egm/orders/web/CreateOrderRequest.java), [OrderResponse.java](src/main/java/dev/egm/orders/web/OrderResponse.java), [ApiExceptionHandler.java](src/main/java/dev/egm/orders/web/ApiExceptionHandler.java)
-- Testes JUnit 6 (`@DataJpaTest` e `@WebMvcTest` modularizados do Spring Boot 4.2.0): [OrderTest.java](src/test/java/dev/egm/orders/domain/OrderTest.java), [OrderRepositoryTest.java](src/test/java/dev/egm/orders/repository/OrderRepositoryTest.java), [OrderControllerTest.java](src/test/java/dev/egm/orders/web/OrderControllerTest.java)
+- Testes JUnit 6 (`@DataJpaTest` e `@WebMvcTest` modularizados do Spring Boot 4.2.1): [OrderTest.java](src/test/java/dev/egm/orders/domain/OrderTest.java), [OrderRepositoryTest.java](src/test/java/dev/egm/orders/repository/OrderRepositoryTest.java), [OrderControllerTest.java](src/test/java/dev/egm/orders/web/OrderControllerTest.java)
 
 ### 3. Artefatos EGM pré-configurados no laboratório
 
@@ -47,11 +48,11 @@ Uma API REST funcional de gerenciamento de pedidos (`Order`):
 
 - **Antigravity CLI (`agy`)** instalado e autenticado (`agy --version` deve responder).
 - **JDK 25** instalado (exigido pela `JavaLanguageVersion.of(25)` em [build.gradle.kts](build.gradle.kts)).
-- **Não precisa instalar Gradle globalmente:** o wrapper Gradle `9.9.3` (`./gradlew` e `.\gradlew.bat`) já está incluído no repositório.
+- **Não precisa instalar Gradle globalmente:** o wrapper Gradle `9.9.4` (`./gradlew` e `.\gradlew.bat`) já está incluído no repositório.
 
 ### 2. Instale e verifique o plugin EGM (`v0.2.0`)
 
-Instale diretamente pela URL do GitHub para garantir a versão mais recente (com as **8 skills**, incluindo `/egm:egm-lite`):
+Instale diretamente pela URL do GitHub para garantir a versão mais recente (com as **9 skills**, incluindo o roteador `/egm:egm` e o `/egm:egm-lite`):
 
 ```sh
 agy plugin install https://github.com/google/elephant-goldfish-model
@@ -60,7 +61,7 @@ agy plugin list
 
 Confirme na saída que aparece:
 - `egm (enabled, 0.2.0)`
-- `Components: 8 skills, 10 agents`
+- `Components: 9 skills, 10 agents`
 
 > [!WARNING]
 > Se você instalou anteriormente pelo marketplace (`antigravity-plugins-official`), o `agy plugin list` pode mostrar a versão `0.1.1` com **7 skills** (sem `egm-lite`). Como o `agy plugin` não tem subcomando `update`, remova e reinstale via GitHub:
@@ -99,7 +100,7 @@ No chat do `agy`, peça para o detector de drift conferir os designs em `docs/de
 /egm:egm-drift-report Verifique se os documentos de design em docs/designs/ ainda batem com o código atual do projeto.
 ```
 
-Ao terminar, abra o arquivo `YYYY-MM-DD_DRIFT_REPORT.md` gerado na raiz do projeto e compare as divergências encontradas com o código em `src/main/java/dev/egm/orders/`.
+Ao terminar, abra o arquivo `YYYY-MM-DD_DRIFT_REPORT.md` gerado (na raiz do projeto ou no diretório de artefatos do `agy`) e compare as divergências encontradas com o código em `src/main/java/dev/egm/orders/`.
 
 ---
 
@@ -107,6 +108,7 @@ Ao terminar, abra o arquivo `YYYY-MM-DD_DRIFT_REPORT.md` gerado na raiz do proje
 
 | Situação | Exemplo no chat do `agy` CLI |
 | :--- | :--- |
+| Não sei qual skill usar, ou quero retomar um trabalho | `/egm:egm <descreva a tarefa>` |
 | Tenho uma ideia grande (ex.: avisar parceiros via webhook) e quero explorar trade-offs | `/egm:egm-brainstorm <descreva o problema e suas restrições>` |
 | Já alinhamos a ideia (`concepts_brief.md`) e quero redigir a spec seção por seção | `/egm:egm-draft` |
 | Quero auditar um design doc em até 5 estágios com Goldfishes sem viés | `/egm:egm-review Revise o design em docs/designs/orders-api.md` |
@@ -121,4 +123,4 @@ Ao terminar, abra o arquivo `YYYY-MM-DD_DRIFT_REPORT.md` gerado na raiz do proje
 ## Por onde seguir?
 
 - Para entender os conceitos e o modelo mental do EGM: **[01 — Conceitos do EGM e Como Usar no Antigravity CLI (`agy`)](tutorial/01-conceitos-e-agy-cli.md)**
-- Se já completou o Quickstart e quer ir direto às missões práticas: **[04 — Laboratório Prático End-to-End (Java 25 + Spring Boot 4.2.0 + Gradle)](tutorial/04-laboratorio-java-gradle.md)**
+- Se já completou o Quickstart e quer ir direto às missões práticas: **[04 — Laboratório Prático End-to-End (Java 25 + Spring Boot 4.2.1 + Gradle)](tutorial/04-laboratorio-java-gradle.md)**

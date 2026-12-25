@@ -1,6 +1,7 @@
 # 03 — [Referência] Guia Completo dos 10 Agents (Goldfish Personas & Orchestrators)
 
-> **Verificado contra:** EGM `v0.2.0` (`main @91dd99f`) · `agy` CLI `1.5.25` · Java `25` · Spring Boot `4.2.0` · Gradle `9.9.3`
+> **Atualizado em 25/12/2026:** skills conferidas por leitura em EGM `main @b60338c` (`v0.2.0`) · build testado com Java `25`, Spring Boot `4.2.1` e Gradle `9.9.4`
+> **Última execução no `agy`:** CLI `1.5.25` com EGM `@91dd99f`; as missões ainda não foram repetidas nas versões atuais.
 
 > **[Guia de Referência]** Consulte este catálogo quando quiser combinar perspectivas no `/egm:egm-review-loop` ou pedir uma revisão focada com uma persona específica no chat. Se estiver seguindo a trilha prática, vá para [04 — Laboratório](04-laboratorio-java-gradle.md).
 

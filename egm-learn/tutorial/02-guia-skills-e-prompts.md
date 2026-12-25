@@ -1,6 +1,7 @@
-# 02 — [Referência] Guia Completo das 8 Skills e Prompts (`agy` CLI)
+# 02 — [Referência] Guia Completo das 9 Skills e Prompts (`agy` CLI)
 
-> **Verificado contra:** EGM `v0.2.0` (`main @91dd99f`) · `agy` CLI `1.5.25` · Java `25` · Spring Boot `4.2.0` · Gradle `9.9.3`
+> **Atualizado em 25/12/2026:** skills conferidas por leitura em EGM `main @b60338c` (`v0.2.0`) · build testado com Java `25`, Spring Boot `4.2.1` e Gradle `9.9.4`
+> **Última execução no `agy`:** CLI `1.5.25` com EGM `@91dd99f`; as missões ainda não foram repetidas nas versões atuais.
 
 > **[Guia de Referência]** Use este documento para consultar o comportamento de cada skill e exemplos de prompts sob demanda. Se estiver começando agora, siga a trilha principal: [01 — Conceitos](01-conceitos-e-agy-cli.md) → [04 — Laboratório](04-laboratorio-java-gradle.md).
 
@@ -8,14 +9,15 @@
 
 ---
 
-Este guia detalha o fluxo interno e exemplos em linguagem natural das **8 skills** instaladas pelo plugin EGM `v0.2.0` no `agy` CLI para o projeto `egm-orders-lab` (Java 25 + Spring Boot 4.2.0 + Gradle Kotlin DSL + JPA + H2 + JUnit 6).
+Este guia detalha o fluxo interno e exemplos em linguagem natural das **9 skills** instaladas pelo plugin EGM `v0.2.0` no `agy` CLI para o projeto `egm-orders-lab` (Java 25 + Spring Boot 4.2.1 + Gradle Kotlin DSL + JPA + H2 + JUnit 6).
 
 ---
 
-## Visão Geral das 8 Skills
+## Visão Geral das 9 Skills
 
 | Skill | Comando no `agy` | Quando usar | Quando NÃO usar |
 | :--- | :--- | :--- | :--- |
+| **EGM (roteador)** | `/egm:egm` | Começar ou retomar um fluxo sem saber o nome da skill. | Quando você já sabe qual especialista chamar. |
 | **Brainstorm** | `/egm:egm-brainstorm` | Ideia nova ou problema aberto com trade-offs reais. | Bugfix óbvio ou tarefa já decidida. |
 | **Draft** | `/egm:egm-draft` | Transformar `concepts_brief.md` ou notas em design doc formal. | Mudanças triviais de 1 arquivo. |
 | **Review** | `/egm:egm-review` | Auditar design doc em até 5 estágios (Estágios 5–9) com Goldfishes. | Antes de existir um documento Markdown. |
@@ -259,11 +261,13 @@ Varre uma árvore de código de baixo para cima (*post-order traversal*):
 ## 8. `/egm:egm-drift-report` — Detecção de Drift entre Spec e Código
 
 ### Fluxo interno
-Lê todos os documentos Markdown de um diretório alvo (listagem direta dos arquivos da pasta), localiza os arquivos e símbolos Java citados no código real e grava `YYYY-MM-DD_DRIFT_REPORT.md` listando **apenas as divergências**:
-- Funcionalidades planejadas no doc e ausentes no código
-- Modelos/entidades faltando campos ou valores de `enum`
-- Atalhos/hardcodes no código em desacordo com o plano
-- Divergências arquiteturais (rotas, tipos, padrões)
+Lista os documentos do alvo (em `docs/designs/`, de forma recursiva e ignorando `README.md` e `SITEMAP.md`), localiza no código os arquivos e símbolos citados e grava `YYYY-MM-DD_DRIFT_REPORT.md` só com as divergências, em ordem de prioridade. Ele não edita código nem documentos.
+
+Cada achado traz:
+- **Prioridade:** `High`, `Medium` ou `Low`, com o motivo.
+- **Classificação:** `Missing implementation`, `Intentional deviation` ou `Unexplained deviation`.
+- **Evidência:** arquivo e linha no design e no código (ou as buscas que não encontraram nada).
+- **Ação proposta:** `Code change`, `Design correction` ou `Accept deviation`.
 
 ### Exemplos de Prompts
 

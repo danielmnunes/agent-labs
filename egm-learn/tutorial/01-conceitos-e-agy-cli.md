@@ -1,6 +1,7 @@
 # 01 — Conceitos do EGM e Como Usar no Antigravity CLI (`agy`)
 
-> **Verificado contra:** EGM `v0.2.0` (`main @91dd99f`) · `agy` CLI `1.5.25` · Java `25` · Spring Boot `4.2.0` · Gradle `9.9.3`
+> **Atualizado em 25/12/2026:** skills conferidas por leitura em EGM `main @b60338c` (`v0.2.0`) · build testado com Java `25`, Spring Boot `4.2.1` e Gradle `9.9.4`
+> **Última execução no `agy`:** CLI `1.5.25` com EGM `@91dd99f`; as missões ainda não foram repetidas nas versões atuais.
 
 [← Índice (README)](../README.md) · [Laboratório (04) →](04-laboratorio-java-gradle.md)
 
@@ -37,23 +38,31 @@ Além disso, o `/egm:egm-review` divide o documento na fronteira `## Detailed Im
 
 ### Skills Locais de Projeto
 
-Além das **8 skills** instaladas globalmente pelo plugin EGM, você pode criar skills locais ao repositório em `.agents/skills/` para carregar convenções arquiteturais rapidamente no início de uma sessão do Elephant. Neste laboratório, [.agents/skills/orders-elephant/SKILL.md](../.agents/skills/orders-elephant/SKILL.md) injeta a stack Java 25 / Spring Boot 4.2.0, os caminhos de código e as invariantes de domínio de `Order` sem que você precise explicá-las em todo novo chat.
+Além das **9 skills** instaladas globalmente pelo plugin EGM, você pode criar skills locais ao repositório em `.agents/skills/` para carregar convenções arquiteturais rapidamente no início de uma sessão do Elephant. Neste laboratório, [.agents/skills/orders-elephant/SKILL.md](../.agents/skills/orders-elephant/SKILL.md) injeta a stack Java 25 / Spring Boot 4.2.1, os caminhos de código e as invariantes de domínio de `Order` sem que você precise explicá-las em todo novo chat.
 
 ---
 
 ## 2. Como o EGM funciona no `agy` CLI
 
-Siga os passos de instalação e verificação de versão (`0.2.0` / `8 skills`) no [README](../README.md#2-instale-e-verifique-o-plugin-egm-v020).
+Siga os passos de instalação e verificação de versão (`0.2.0` / `9 skills`) no [README](../README.md#2-instale-e-verifique-o-plugin-egm-v020).
 
 O `agy` baixa o pacote completo para `~/.gemini/config/plugins/egm/` (`%USERPROFILE%\.gemini\config\plugins\egm\` no Windows) contendo:
 
-- **8 skills** (`skills/egm-*/SKILL.md`)
+- **9 skills** (`skills/egm/SKILL.md` e `skills/egm-*/SKILL.md`)
 - **10 agents/personas** (`agents/*.md`)
 - **5 padrões de documento** (`resources/document_standards/*.md`)
 
+### Novidades do plugin
+
+- **`/egm:egm`, o roteador.** Você descreve a tarefa e ele escolhe ou retoma o fluxo. Aceita a ação como argumento (`/egm:egm draft`, `/egm:egm review`) e não dispensa nenhum gate de aprovação. Os comandos especialistas continuam valendo.
+- **Formato OpenSpec, opcional.** Além do formato `classic` (um design doc em `docs/designs/`, o usado neste laboratório), o EGM aceita pacotes de mudança em `openspec/`. O OpenSpec exige o CLI `@fission-ai/openspec` (`>=1.2.0, <2.0.0`); o `classic` não exige nada.
+
+> [!IMPORTANT]
+> **Neste monorepo, escolha `Classic`.** O EGM procura `docs/designs/` apenas na raiz do repositório git, que aqui é `agent-labs/`, e não `egm-learn/`. Por isso ele pode perguntar o formato: responda `Classic`. Informe o caminho nos prompts (por exemplo, `docs/designs/orders-api.md`) e, se o caminho for interpretado a partir da raiz, use `egm-learn/docs/designs/orders-api.md`.
+
 ### A. Sempre use o prefixo `/egm:` no `agy`
 
-Na documentação genérica da `egm.dev`, os comandos aparecem como `/egm-brainstorm` ou `/egm-review`. No **Antigravity CLI (`agy`)**, os comandos de plugin usam o namespace `/egm:` — por exemplo `/egm:egm-brainstorm` ou `/egm:egm-review` (veja o catálogo completo das 8 skills no [Guia 02 — Referência de Skills](02-guia-skills-e-prompts.md)).
+Na documentação genérica da `egm.dev`, os comandos aparecem como `/egm-brainstorm` ou `/egm-review`. No **Antigravity CLI (`agy`)**, os comandos de plugin usam o namespace `/egm:` — por exemplo `/egm:egm-brainstorm` ou `/egm:egm-review` (veja o catálogo completo das 9 skills no [Guia 02 — Referência de Skills](02-guia-skills-e-prompts.md)).
 
 *(Segundo o `README.md` oficial do EGM, o `agy` CLI 1.4.10 completa o nome sem prefixo para o comando prefixado, mas o 1.4.8 não completa; manter sempre `/egm:` garante compatibilidade e evita ambiguidades.)*
 

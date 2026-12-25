@@ -29,7 +29,8 @@ Thumbs.db
 
 # EGM temporary working artifacts (keeps docs/designs/ and .agents/ tracked)
 # Nota: páginas salvas localmente de URLs externas aprovadas no GoldfishContext (egm-review/egm-review-loop)
-# recebem nomes livres no workspace e devem ser removidas manualmente ou via `git clean -fd` ao resetar o lab.
+# recebem nomes livres no workspace e devem ser removidas manualmente ou via `git clean -fd .` ao resetar o lab.
+# Os arquivos ignorados abaixo só são apagados com `git clean -fdX .`.
 concepts_brief.md
 design_draft.md
 discussion_summary.md
