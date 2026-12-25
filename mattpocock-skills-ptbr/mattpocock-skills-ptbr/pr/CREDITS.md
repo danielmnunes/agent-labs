@@ -1,0 +1,3 @@
+# Créditos
+
+O cardápio de visualizações da seção **Summary** (pseudocódigo, árvores de chamadas, árvores de componentes, árvores de arquivos, Mermaid, diffs) e suas orientações de posicionamento vêm da skill [`show-me`](https://github.com/humanlayer/humanlayer) de [Dex Horthy](https://github.com/dexhorthy), reproduzidas quase palavra por palavra e voltadas a um diff em vez de uma conversa ao vivo. `pr` não depende de `show-me` como skill (ela não faz parte deste repo, e uma dependência rígida quebraria instalações autônomas), então o conteúdo foi copiado em vez de referenciado; este arquivo é a atribuição que uma dependência teria feito.

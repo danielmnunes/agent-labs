@@ -1,0 +1,20 @@
+# Descoberta local do OpenCode (recrie a Junction/symlink após clonar — veja README.md)
+.opencode/skills/
+
+# Artefatos temporários da orquestração (clone de referência e inventário)
+.tmp-mattpocock-skills/
+.tmp-inventory.json
+
+# Gradle / Java (app/)
+app/.gradle/
+app/build/
+app/bin/
+app/out/
+app/HELP.md
+
+# IDEs e sistema
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db
