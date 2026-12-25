@@ -6,7 +6,7 @@
 
 ---
 
-Este roteiro traz **4 missões práticas** autocontidas para você executar **na raiz do repositório clonado** usando o `agy` CLI.
+Este roteiro traz **4 missões práticas** autocontidas para você executar **na pasta `egm-learn/` do repositório clonado** usando o `agy` CLI. Neste roteiro, "raiz do repositório" significa essa pasta.
 
 ## Pré-flight Obrigatório (antes das missões)
 

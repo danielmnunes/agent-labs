@@ -43,8 +43,8 @@ O repositório combina três pilares no mesmo workspace para que você possa est
 1. Clone o repositório e abra a raiz como workspace no **T3 Code** usando o provedor **OpenCode**:
 
 ```bash
-git clone https://github.com/danielmnunes/mattpocock-skills-ptbr.git
-cd mattpocock-skills-ptbr
+git clone https://github.com/danielmnunes/agent-labs.git
+cd agent-labs/mattpocock-skills-ptbr
 ```
 
 2. Como `.opencode/skills/` fica fora do Git para evitar duplicação entre sistemas operacionais, crie a Junction (Windows) ou symlink (Linux/macOS) apontando para `mattpocock-skills-ptbr/` antes de iniciar o agente (veja todas as variações em [Nota técnica sobre `.opencode/skills/`](#nota-técnica-sobre-opencodeskills)):
