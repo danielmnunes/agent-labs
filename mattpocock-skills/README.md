@@ -6,7 +6,7 @@ Este monorepo reúne a tradução completa para português do Brasil das **40 sk
 
 O repositório combina três pilares no mesmo workspace para que você possa estudar o método e aplicá-lo imediatamente em código real:
 
-1. **Skills traduzidas (`mattpocock-skills-ptbr/`)**: 40 skills organizadas em pastas planas (`kebab-case`), com `SKILL.md` e arquivos auxiliares traduzidos para PT-BR, mantendo identificadores, frontmatter e comandos técnicos intactos.
+1. **Skills traduzidas (`mattpocock-skills/`)**: 40 skills organizadas em pastas planas (`kebab-case`), com `SKILL.md` e arquivos auxiliares traduzidos para PT-BR, mantendo identificadores, frontmatter e comandos técnicos intactos.
 2. **Aplicação laboratório (`app/`)**: API REST da **Plataforma de Eventos e Ingressos**, construída com **Java 25**, **Spring Boot 4.2.0**, **Gradle Wrapper 9.9.3** (Kotlin DSL), **H2 em memória**, **Flyway**, **JPA/Hibernate** (`ddl-auto=validate`), **Virtual Threads** (`spring.threads.virtual.enabled=true`) e tratamento de erros em **ProblemDetail (RFC 9457)**.
 3. **Tutorial e artefatos de processo (`tutorial/` e `docs/`)**: roteiro passo a passo em português conectado ao issue tracker local em Markdown (`docs/specs/`, `docs/tickets/`, `docs/decisions/`).
 
@@ -16,8 +16,8 @@ O repositório combina três pilares no mesmo workspace para que você possa est
 
 | Caminho | Papel no monorepo | Detalhes verificados |
 | --- | --- | --- |
-| `.opencode/skills/` | Ponto de descoberta de skills do OpenCode / T3 Code | Neste workspace, é uma **Junction** do Windows apontando para `mattpocock-skills-ptbr/` (40 diretórios visíveis; ignorada no `.gitignore` e recriada após o clone) |
-| `mattpocock-skills-ptbr/` | Fonte canônica das skills traduzidas em PT-BR | 40 pastas de skills em nível único (ex.: `tdd/`, `to-spec/`, `to-tickets/`, `code-review/`, `implement/`) |
+| `.opencode/skills/` | Ponto de descoberta de skills do OpenCode / T3 Code | Neste workspace, é uma **Junction** do Windows apontando para `mattpocock-skills/` (40 diretórios visíveis; ignorada no `.gitignore` e recriada após o clone) |
+| `mattpocock-skills/` | Fonte canônica das skills traduzidas em PT-BR | 40 pastas de skills em nível único (ex.: `tdd/`, `to-spec/`, `to-tickets/`, `code-review/`, `implement/`) |
 | `app/` | Aplicação laboratório Java 25 / Spring Boot 4.2.0 | Projeto Gradle `eventos` com `gradlew` / `gradlew.bat`, Flyway (`V1`, `V2`), H2 em memória e suíte de testes |
 | `docs/` | Artefatos locais de engenharia e issue tracker | Contém `agents/issue-tracker.md`, `decisions/`, `specs/` e `tickets/` |
 | `tutorial/` | Guia modular com exemplo vivo | 5 capítulos progressivos (`00-visao-geral.md` até `04-catalogo-completo-todas-as-skills.md`) |
@@ -44,20 +44,20 @@ O repositório combina três pilares no mesmo workspace para que você possa est
 
 ```bash
 git clone https://github.com/danielmnunes/agent-labs.git
-cd agent-labs/mattpocock-skills-ptbr
+cd agent-labs/mattpocock-skills
 ```
 
-2. Como `.opencode/skills/` fica fora do Git para evitar duplicação entre sistemas operacionais, crie a Junction (Windows) ou symlink (Linux/macOS) apontando para `mattpocock-skills-ptbr/` antes de iniciar o agente (veja todas as variações em [Nota técnica sobre `.opencode/skills/`](#nota-técnica-sobre-opencodeskills)):
+2. Como `.opencode/skills/` fica fora do Git para evitar duplicação entre sistemas operacionais, crie a Junction (Windows) ou symlink (Linux/macOS) apontando para `mattpocock-skills/` antes de iniciar o agente (veja todas as variações em [Nota técnica sobre `.opencode/skills/`](#nota-técnica-sobre-opencodeskills)):
 
 ```powershell
 # PowerShell (Windows — sem precisar de elevação)
 New-Item -ItemType Directory -Path .opencode -Force | Out-Null
-New-Item -ItemType Junction -Path .opencode\skills -Target (Resolve-Path mattpocock-skills-ptbr)
+New-Item -ItemType Junction -Path .opencode\skills -Target (Resolve-Path mattpocock-skills)
 ```
 
 ```bash
 # Linux / macOS
-mkdir -p .opencode && ln -s ../mattpocock-skills-ptbr .opencode/skills
+mkdir -p .opencode && ln -s ../mattpocock-skills .opencode/skills
 ```
 
 3. Confirme no terminal (a partir da raiz) que `.opencode/skills/` expõe todas as **40** pastas de skills:
@@ -150,16 +150,16 @@ Erros de validação, domínio, conflito de estoque (`409`), reserva expirada (`
 
 ## Nota técnica sobre `.opencode/skills/`
 
-Neste workspace Windows, `.opencode\skills` foi configurado como uma **Junction** (`LinkType: Junction`, `Attributes: Directory, ReparsePoint`) apontando diretamente para `mattpocock-skills-ptbr\`:
+Neste workspace Windows, `.opencode\skills` foi configurado como uma **Junction** (`LinkType: Junction`, `Attributes: Directory, ReparsePoint`) apontando diretamente para `mattpocock-skills\`:
 
-- **Fonte canônica**: edite sempre os arquivos em `mattpocock-skills-ptbr/`. Como `.opencode/skills/` aponta para o mesmo diretório no sistema de arquivos, qualquer alteração é refletida imediatamente para o agente, sem duplicação e sem etapa de sincronização.
+- **Fonte canônica**: edite sempre os arquivos em `mattpocock-skills/`. Como `.opencode/skills/` aponta para o mesmo diretório no sistema de arquivos, qualquer alteração é refletida imediatamente para o agente, sem duplicação e sem etapa de sincronização.
 - **Como verificar no Windows (PowerShell)**:
 
 ```powershell
 Get-Item .opencode\skills | Format-List LinkType, Target, Attributes
 ```
 
-A saída esperada deve indicar `LinkType : Junction` e `Target` apontando para o caminho de `mattpocock-skills-ptbr`.
+A saída esperada deve indicar `LinkType : Junction` e `Target` apontando para o caminho de `mattpocock-skills`.
 
 - **Se você clonar o repositório em um ambiente onde o link não foi preservado**:
 
@@ -168,7 +168,7 @@ A saída esperada deve indicar `LinkType : Junction` e `Target` apontando para o
     ```powershell
     if (Test-Path .opencode\skills) { Remove-Item .opencode\skills -Recurse -Force }
     New-Item -ItemType Directory -Path .opencode -Force | Out-Null
-    New-Item -ItemType Junction -Path .opencode\skills -Target (Resolve-Path mattpocock-skills-ptbr)
+    New-Item -ItemType Junction -Path .opencode\skills -Target (Resolve-Path mattpocock-skills)
     ```
 
   - **Linux / macOS (criar symlink relativo):**
@@ -176,24 +176,24 @@ A saída esperada deve indicar `LinkType : Junction` e `Target` apontando para o
     ```bash
     mkdir -p .opencode
     rm -rf .opencode/skills
-    ln -s ../mattpocock-skills-ptbr .opencode/skills
+    ln -s ../mattpocock-skills .opencode/skills
     ```
 
   - **Fallback por cópia (caso o sistema de arquivos ou ferramenta não suporte junction/symlink):**
 
     ```powershell
-    # PowerShell (Windows) — espelha mattpocock-skills-ptbr para .opencode\skills
-    robocopy mattpocock-skills-ptbr .opencode\skills /MIR
+    # PowerShell (Windows) — espelha mattpocock-skills para .opencode\skills
+    robocopy mattpocock-skills .opencode\skills /MIR
     ```
 
     ```bash
     # Linux / macOS
     mkdir -p .opencode/skills
-    cp -r mattpocock-skills-ptbr/* .opencode/skills/
+    cp -r mattpocock-skills/* .opencode/skills/
     ```
 
     > [!WARNING]
-    > Ao usar o fallback por cópia, `.opencode/skills/` passa a ser independente de `mattpocock-skills-ptbr/`. Sempre que atualizar uma tradução em `mattpocock-skills-ptbr/`, execute novamente o comando de cópia/espelhamento.
+    > Ao usar o fallback por cópia, `.opencode/skills/` passa a ser independente de `mattpocock-skills/`. Sempre que atualizar uma tradução em `mattpocock-skills/`, execute novamente o comando de cópia/espelhamento.
 
 ---
 

@@ -52,7 +52,7 @@ Você não precisa reescrever essa feature agora: o código e os documentos dela
 ## 2. Etapa 0 — Configurar o repositório (`setup-matt-pocock-skills`)
 
 1. **Objetivo da etapa:** declarar uma única vez onde vivem specs, tickets e decisões arquiteturais deste repositório, evitando que cada sessão invente caminhos diferentes.
-2. **Skill invocada:** [`setup-matt-pocock-skills`](../mattpocock-skills-ptbr/setup-matt-pocock-skills/SKILL.md) — **user-invoked** (`/setup-matt-pocock-skills`).
+2. **Skill invocada:** [`setup-matt-pocock-skills`](../mattpocock-skills/setup-matt-pocock-skills/SKILL.md) — **user-invoked** (`/setup-matt-pocock-skills`).
 3. **Prompt para o OpenCode:**
 
 ```text
@@ -64,12 +64,12 @@ Quero configurar este repositório no modo Markdown local (local-first), usando 
 4. **O que observar na resposta e nas decisões do agente:**
    - A skill explora o repositório antes de propor qualquer arquivo (verifica `git remote -v`, `AGENTS.md`, `CLAUDE.md`, `GLOSSARY.md`, `docs/agents/`).
    - No modo local-first, ela registra a convenção em `docs/agents/issue-tracker.md` e explica o formato obrigatório dos tickets (`Status`, `Blocked by`, `Parent`, `Acceptance criteria`).
-   - Repare em uma decisão explícita deste monorepo documentada no próprio arquivo: as decisões arquiteturais (ADRs) ficam em `docs/decisions/` em vez do `docs/adr/` genérico descrito em [`ADR-FORMAT.md`](../mattpocock-skills-ptbr/domain-modeling/ADR-FORMAT.md).
+   - Repare em uma decisão explícita deste monorepo documentada no próprio arquivo: as decisões arquiteturais (ADRs) ficam em `docs/decisions/` em vez do `docs/adr/` genérico descrito em [`ADR-FORMAT.md`](../mattpocock-skills/domain-modeling/ADR-FORMAT.md).
 5. **Arquivos reais resultantes:**
    - [issue-tracker.md](../docs/agents/issue-tracker.md)
-   - [setup-matt-pocock-skills/SKILL.md](../mattpocock-skills-ptbr/setup-matt-pocock-skills/SKILL.md)
+   - [setup-matt-pocock-skills/SKILL.md](../mattpocock-skills/setup-matt-pocock-skills/SKILL.md)
 6. **Adaptação para GitHub Issues/PRs via `gh` CLI:**
-   - Se você rodar `/setup-matt-pocock-skills` em um projeto conectado ao GitHub, escolha a opção **GitHub** na Seção A. O arquivo gerado passa a seguir o template [issue-tracker-github.md](../mattpocock-skills-ptbr/setup-matt-pocock-skills/issue-tracker-github.md), instruindo todas as skills posteriores a ler e publicar via `gh issue create`, `gh issue view`, `gh issue list` e `gh issue edit`.
+   - Se você rodar `/setup-matt-pocock-skills` em um projeto conectado ao GitHub, escolha a opção **GitHub** na Seção A. O arquivo gerado passa a seguir o template [issue-tracker-github.md](../mattpocock-skills/setup-matt-pocock-skills/issue-tracker-github.md), instruindo todas as skills posteriores a ler e publicar via `gh issue create`, `gh issue view`, `gh issue list` e `gh issue edit`.
 
 ---
 
@@ -77,9 +77,9 @@ Quero configurar este repositório no modo Markdown local (local-first), usando 
 
 1. **Objetivo da etapa:** eliminar ambiguidades antes de escrever uma linha de spec ou código, validar invariantes de domínio e registrar decisões difíceis de reverter como ADR.
 2. **Skills invocadas:**
-   - [`grill-with-docs`](../mattpocock-skills-ptbr/grill-with-docs/SKILL.md) — **user-invoked** (`/grill-with-docs`), que aciona em conjunto [`grilling`](../mattpocock-skills-ptbr/grilling/SKILL.md) (**model-invoked**) e [`domain-modeling`](../mattpocock-skills-ptbr/domain-modeling/SKILL.md) (**model-invoked**).
-   - Alternativa enxuta quando não há necessidade de ADR/glossário: [`grill-me`](../mattpocock-skills-ptbr/grill-me/SKILL.md) — **user-invoked** (`/grill-me`), que aciona apenas `grilling`.
-   - Alternativa para ideias grandes demais (com "névoa de guerra", além de uma única sessão): [`wayfinder`](../mattpocock-skills-ptbr/wayfinder/SKILL.md) — **user-invoked** (`/wayfinder`). Em vez de fechar tudo de uma vez, ela cria um mapa (`wayfinder:map`) com tickets de decisão (`research`, `prototype`, `grilling`, `task`) e resolve **um ticket por sessão**.
+   - [`grill-with-docs`](../mattpocock-skills/grill-with-docs/SKILL.md) — **user-invoked** (`/grill-with-docs`), que aciona em conjunto [`grilling`](../mattpocock-skills/grilling/SKILL.md) (**model-invoked**) e [`domain-modeling`](../mattpocock-skills/domain-modeling/SKILL.md) (**model-invoked**).
+   - Alternativa enxuta quando não há necessidade de ADR/glossário: [`grill-me`](../mattpocock-skills/grill-me/SKILL.md) — **user-invoked** (`/grill-me`), que aciona apenas `grilling`.
+   - Alternativa para ideias grandes demais (com "névoa de guerra", além de uma única sessão): [`wayfinder`](../mattpocock-skills/wayfinder/SKILL.md) — **user-invoked** (`/wayfinder`). Em vez de fechar tudo de uma vez, ela cria um mapa (`wayfinder:map`) com tickets de decisão (`research`, `prototype`, `grilling`, `task`) e resolve **um ticket por sessão**.
 3. **Prompt para o OpenCode:**
 
 ```text
@@ -107,7 +107,7 @@ Quero adicionar reservas temporárias de ingressos aos lotes da Plataforma de Ev
 ## 4. Etapa 2 — Sintetizar a conversa em especificação (`to-spec`)
 
 1. **Objetivo da etapa:** consolidar tudo o que foi decidido na entrevista em uma especificação testável, definindo o contrato HTTP, as invariantes, o que fica fora de escopo e as **seams** (fronteiras públicas) de teste.
-2. **Skill invocada:** [`to-spec`](../mattpocock-skills-ptbr/to-spec/SKILL.md) — **user-invoked** (`/to-spec`).
+2. **Skill invocada:** [`to-spec`](../mattpocock-skills/to-spec/SKILL.md) — **user-invoked** (`/to-spec`).
 3. **Prompt para o OpenCode:**
 
 ```text
@@ -135,7 +135,7 @@ Transforme o design que fechamos para a Reserva Temporária de Ingressos em uma 
 ## 5. Etapa 3 — Fatiar em tickets tracer-bullet (`to-tickets`)
 
 1. **Objetivo da etapa:** quebrar a spec em fatias verticais pequenas e independentemente verificáveis ("tracer bullets"), declarando dependências explícitas na linha `Blocked by:`.
-2. **Skill invocada:** [`to-tickets`](../mattpocock-skills-ptbr/to-tickets/SKILL.md) — **user-invoked** (`/to-tickets`).
+2. **Skill invocada:** [`to-tickets`](../mattpocock-skills/to-tickets/SKILL.md) — **user-invoked** (`/to-tickets`).
 3. **Prompt para o OpenCode:**
 
 ```text
@@ -163,7 +163,7 @@ flowchart TD
    - [003-expiracao-de-reservas.md](../docs/tickets/003-expiracao-de-reservas.md)
    - [004-teste-de-concorrencia.md](../docs/tickets/004-teste-de-concorrencia.md)
 6. **Adaptação para GitHub Issues/PRs via `gh` CLI:**
-   - Em um projeto no GitHub, `/to-tickets` cria os bloqueadores primeiro para obter os números reais de issue e depois cria ou edita os filhos com `--parent <spec-issue>` e `--blocked-by <n>` (ou os endpoints de `sub_issues` e `dependencies/blocked_by` documentados em [issue-tracker-github.md](../mattpocock-skills-ptbr/setup-matt-pocock-skills/issue-tracker-github.md)), aplicando a label `ready-for-agent`.
+   - Em um projeto no GitHub, `/to-tickets` cria os bloqueadores primeiro para obter os números reais de issue e depois cria ou edita os filhos com `--parent <spec-issue>` e `--blocked-by <n>` (ou os endpoints de `sub_issues` e `dependencies/blocked_by` documentados em [issue-tracker-github.md](../mattpocock-skills/setup-matt-pocock-skills/issue-tracker-github.md)), aplicando a label `ready-for-agent`.
 
 ---
 
@@ -171,9 +171,9 @@ flowchart TD
 
 1. **Objetivo da etapa:** implementar os tickets respeitando o grafo de dependências, sempre com o ciclo **red → green** sobre as seams pré-acordadas e sem mocks internos.
 2. **Skills invocadas:**
-   - [`implement`](../mattpocock-skills-ptbr/implement/SKILL.md) — **user-invoked** (`/implement`), ideal para executar um ticket por vez na branch atual com controle total de cada ciclo.
-   - [`tdd`](../mattpocock-skills-ptbr/tdd/SKILL.md) — **model-invoked**, chamada automaticamente dentro de `implement` e `implement-spec` (e apoiada por [`tests.md`](../mattpocock-skills-ptbr/tdd/tests.md) e [`mocking.md`](../mattpocock-skills-ptbr/tdd/mocking.md)).
-   - Alternativa paralela para rodar uma spec inteira: [`implement-spec`](../mattpocock-skills-ptbr/implement-spec/SKILL.md) — **user-invoked** (`/implement-spec`). Ela cria uma *integration branch*, dispara um subagente implementador em worktree isolado para cada ticket desbloqueado da fronteira (por exemplo `002`, `003` e `004` ao mesmo tempo após o merge do `001`), faz merge na *integration branch* e aciona `code-review` ao final.
+   - [`implement`](../mattpocock-skills/implement/SKILL.md) — **user-invoked** (`/implement`), ideal para executar um ticket por vez na branch atual com controle total de cada ciclo.
+   - [`tdd`](../mattpocock-skills/tdd/SKILL.md) — **model-invoked**, chamada automaticamente dentro de `implement` e `implement-spec` (e apoiada por [`tests.md`](../mattpocock-skills/tdd/tests.md) e [`mocking.md`](../mattpocock-skills/tdd/mocking.md)).
+   - Alternativa paralela para rodar uma spec inteira: [`implement-spec`](../mattpocock-skills/implement-spec/SKILL.md) — **user-invoked** (`/implement-spec`). Ela cria uma *integration branch*, dispara um subagente implementador em worktree isolado para cada ticket desbloqueado da fronteira (por exemplo `002`, `003` e `004` ao mesmo tempo após o merge do `001`), faz merge na *integration branch* e aciona `code-review` ao final.
 3. **Prompts para o OpenCode:**
 
 Para conduzir ticket a ticket com `/implement`:
@@ -194,7 +194,7 @@ E, para os tickets seguintes desbloqueados pelo `001`, basta repetir `/implement
 
    - **Regras da skill `tdd` na prática:**
      - **Um slice por vez, red antes do green:** o agente escreve um teste que falha (por exemplo `criaReservaCom201LocationECorpoCompleto`), vê falhar e escreve apenas o código mínimo para passar, sem antecipar os outros tickets.
-     - **Sem mock de colaboradores internos:** conforme [`mocking.md`](../mattpocock-skills-ptbr/tdd/mocking.md), `ReservaService`, `ReservaRepository` e `LoteRepository` são reais contra o H2 em memória. O único ponto substituído na fronteira do sistema é o **tempo**, via [`MutableClock`](../app/src/test/java/br/dev/eventos/support/MutableClock.java) injetado como `@Primary` em [`ReservaApiIntegrationTest`](../app/src/test/java/br/dev/eventos/web/ReservaApiIntegrationTest.java).
+     - **Sem mock de colaboradores internos:** conforme [`mocking.md`](../mattpocock-skills/tdd/mocking.md), `ReservaService`, `ReservaRepository` e `LoteRepository` são reais contra o H2 em memória. O único ponto substituído na fronteira do sistema é o **tempo**, via [`MutableClock`](../app/src/test/java/br/dev/eventos/support/MutableClock.java) injetado como `@Primary` em [`ReservaApiIntegrationTest`](../app/src/test/java/br/dev/eventos/web/ReservaApiIntegrationTest.java).
      - **Sem `@Transactional` na classe de teste:** cada `mockMvc.perform(...)` atravessa o `@Transactional` real do `ReservaService` e confirma no H2, com limpeza explícita em `@BeforeEach`/`@AfterEach` (reservas → lotes → eventos).
 
    - **Ticket 001 — Disponibilidade e reserva (`CA-01` a `CA-07`):**
@@ -231,7 +231,7 @@ E, para os tickets seguintes desbloqueados pelo `001`, basta repetir `/implement
 ## 7. Etapa 5 — Revisar em dois eixos (`code-review`)
 
 1. **Objetivo da etapa:** inspecionar o diff completo desde um ponto fixo (`main` ou um commit base) sob duas lentes independentes — **Standards** e **Spec** — antes de considerar a entrega pronta.
-2. **Skill invocada:** [`code-review`](../mattpocock-skills-ptbr/code-review/SKILL.md) — **model-invoked** (também chamada automaticamente ao final de `implement` e `implement-spec`, ou acionada explicitamente com `@code-review`).
+2. **Skill invocada:** [`code-review`](../mattpocock-skills/code-review/SKILL.md) — **model-invoked** (também chamada automaticamente ao final de `implement` e `implement-spec`, ou acionada explicitamente com `@code-review`).
 3. **Prompt para o OpenCode:**
 
 ```text
@@ -248,7 +248,7 @@ Revise todas as mudanças da feature de reserva de ingressos desde `main`, compa
 5. **Arquivos reais usados como referência na revisão:**
    - [01-reserva-ingressos.md (Spec)](../docs/specs/01-reserva-ingressos.md)
    - [01-reserva-ingressos.md (ADR)](../docs/decisions/01-reserva-ingressos.md)
-   - [code-review/SKILL.md](../mattpocock-skills-ptbr/code-review/SKILL.md)
+   - [code-review/SKILL.md](../mattpocock-skills/code-review/SKILL.md)
 6. **Adaptação para GitHub Issues/PRs via `gh` CLI:**
    - O subagente de **Spec** busca a spec de origem pelas referências `#123` / `Closes #45` nos commits usando `gh issue view`, e o resultado final dos relatórios `## Standards` e `## Spec` pode ser publicado direto no PR via `gh pr comment <pr> --body "..."` (como faz o passo 8 do `implement-spec`).
 
@@ -259,7 +259,7 @@ Revise todas as mudanças da feature de reserva de ingressos desde `main`, compa
 ### 8.1 Corpo do PR (`pr`)
 
 1. **Objetivo da etapa:** resumir a mudança para revisores humanos sem prosa inflada, destacando o fluxo real, a evidência executável e o risco de merge.
-2. **Skill invocada:** [`pr`](../mattpocock-skills-ptbr/pr/SKILL.md) — **model-invoked** (acionável por `@pr` ou ao pedir para redigir a descrição de um PR).
+2. **Skill invocada:** [`pr`](../mattpocock-skills/pr/SKILL.md) — **model-invoked** (acionável por `@pr` ou ao pedir para redigir a descrição de um PR).
 3. **Prompt para o OpenCode:**
 
 ```text
@@ -274,7 +274,7 @@ Escreva o corpo do PR para a feature de Reserva Temporária de Ingressos usando 
      - `Evidence`: evidência de execução **Before / After** com o resultado real de `.\gradlew.bat clean test`, incluindo `ReservaConcorrenciaTest`.
      - `Merge Danger`: avalia **Door** (*one-way* vs *two-way*) e **Blast Radius**. Como a feature inclui a migration Flyway [`V2__create_reservations.sql`](../app/src/main/resources/db/migration/V2__create_reservations.sql) e `ddl-auto=validate`, um rollback após aplicar a tabela `reservations` em ambiente compartilhado exige atenção ao schema (não é um simples revert de método isolado).
 5. **Arquivos reais referenciados:**
-   - [pr/SKILL.md](../mattpocock-skills-ptbr/pr/SKILL.md)
+   - [pr/SKILL.md](../mattpocock-skills/pr/SKILL.md)
    - [V2__create_reservations.sql](../app/src/main/resources/db/migration/V2__create_reservations.sql)
 6. **Adaptação para GitHub Issues/PRs via `gh` CLI:**
    - Passe o texto gerado diretamente para `gh pr create --title "..." --body "..."` (ou `gh pr edit <n> --body "..."` ao promover um *draft PR* para *ready* com `gh pr ready <n>`).
@@ -282,7 +282,7 @@ Escreva o corpo do PR para a feature de Reserva Temporária de Ingressos usando 
 ### 8.2 Retrospectiva da sessão (`retro`)
 
 1. **Objetivo da etapa:** melhorar o **ambiente do agente** após a entrega (navegação, checagens automatizadas, padrões de código, economia de ferramentas), para que as próximas sessões errem menos e explorem mais rápido.
-2. **Skill invocada:** [`retro`](../mattpocock-skills-ptbr/retro/SKILL.md) — **user-invoked** (`/retro`), que chama [`writing-for-agents`](../mattpocock-skills-ptbr/writing-for-agents/SKILL.md).
+2. **Skill invocada:** [`retro`](../mattpocock-skills/retro/SKILL.md) — **user-invoked** (`/retro`), que chama [`writing-for-agents`](../mattpocock-skills/writing-for-agents/SKILL.md).
 3. **Prompt para o OpenCode:**
 
 ```text
@@ -298,8 +298,8 @@ Analise esta sessão de implementação da feature de reserva de ingressos e lis
      2. criar um `AGENTS.md` mínimo apontando para [`docs/agents/issue-tracker.md`](../docs/agents/issue-tracker.md) e para a convenção de `app/` (sem `@Transactional` em testes de integração, uso de `.\gradlew.bat`);
      3. registrar decisões recorrentes de estilo (como o contrato `ProblemDetail` em [`ApiExceptionHandler`](../app/src/main/java/br/dev/eventos/web/ApiExceptionHandler.java)) em um futuro `CODING_STANDARDS.md`.
 5. **Arquivos reais referenciados:**
-   - [retro/SKILL.md](../mattpocock-skills-ptbr/retro/SKILL.md)
-   - [writing-for-agents/SKILL.md](../mattpocock-skills-ptbr/writing-for-agents/SKILL.md)
+   - [retro/SKILL.md](../mattpocock-skills/retro/SKILL.md)
+   - [writing-for-agents/SKILL.md](../mattpocock-skills/writing-for-agents/SKILL.md)
    - [issue-tracker.md](../docs/agents/issue-tracker.md)
 6. **Adaptação para GitHub Issues/PRs via `gh` CLI:**
    - Os aprendizados da `/retro` viram commits no próprio repositório (em `AGENTS.md`, `CODING_STANDARDS.md`, scripts de check ou workflows em `.github/workflows/`) em um PR separado ou no próximo ciclo.

@@ -1,6 +1,6 @@
 # 04 — Catálogo completo de todas as 40 skills
 
-Este capítulo é o guia de referência do monorepo. Aqui estão catalogadas **todas as 40 skills** traduzidas em `mattpocock-skills-ptbr/`, organizadas por fluxo de uso e acompanhadas de orientação prática, dependência de issue tracker e um prompt pronto para aplicar diretamente na **Plataforma de Eventos e Ingressos** (`app/` e `docs/`).
+Este capítulo é o guia de referência do monorepo. Aqui estão catalogadas **todas as 40 skills** traduzidas em `mattpocock-skills/`, organizadas por fluxo de uso e acompanhadas de orientação prática, dependência de issue tracker e um prompt pronto para aplicar diretamente na **Plataforma de Eventos e Ingressos** (`app/` e `docs/`).
 
 Você não precisa ler este arquivo de ponta a ponta antes de começar a praticar. Use a tabela-resumo na seção 2 para localizar a skill certa no momento em que o trabalho pedir e pule direto para a ficha dela.
 
@@ -100,7 +100,7 @@ Cada ficha abaixo informa exatamente se a skill depende de tracker/GitHub ou se 
 ```
 
 - **O que o agente produz:** uma recomendação objetiva do caminho no fluxo de skills (por exemplo, começar em `/grill-with-docs` para alinhar termos e eventual ADR, avaliar se a máquina de estados de checkout pede um `/prototype`, depois `/to-spec` e `/to-tickets`), lendo o `SKILL.md` das skills citadas antes de recomendar pular qualquer etapa.
-- **Arquivo da skill:** [`../mattpocock-skills-ptbr/ask-matt/SKILL.md`](../mattpocock-skills-ptbr/ask-matt/SKILL.md)
+- **Arquivo da skill:** [`../mattpocock-skills/ask-matt/SKILL.md`](../mattpocock-skills/ask-matt/SKILL.md)
 
 ---
 
@@ -117,7 +117,7 @@ Cada ficha abaixo informa exatamente se a skill depende de tracker/GitHub ou se 
 ```
 
 - **O que o agente produz:** um diagnóstico do estado atual do repositório, confirmação em rodadas curtas com você e a criação/atualização de `docs/agents/issue-tracker.md`, `docs/agents/domain.md`, `docs/agents/triage-labels.md` (se `triage` estiver instalada e você optar) e da seção `## Agent skills` em `CLAUDE.md` ou `AGENTS.md`.
-- **Arquivo da skill:** [`../mattpocock-skills-ptbr/setup-matt-pocock-skills/SKILL.md`](../mattpocock-skills-ptbr/setup-matt-pocock-skills/SKILL.md)
+- **Arquivo da skill:** [`../mattpocock-skills/setup-matt-pocock-skills/SKILL.md`](../mattpocock-skills/setup-matt-pocock-skills/SKILL.md)
 
 ---
 
@@ -136,7 +136,7 @@ Cada ficha abaixo informa exatamente se a skill depende de tracker/GitHub ou se 
 ```
 
 - **O que o agente produz:** uma entrevista estruturada em rodadas numeradas com respostas recomendadas (investigando fatos no código por conta própria), consolidando um entendimento compartilhado e atualizando `GLOSSARY.md` / ADRs em `docs/decisions/` quando houver decisões arquiteturais relevantes.
-- **Arquivo da skill:** [`../mattpocock-skills-ptbr/grill-with-docs/SKILL.md`](../mattpocock-skills-ptbr/grill-with-docs/SKILL.md)
+- **Arquivo da skill:** [`../mattpocock-skills/grill-with-docs/SKILL.md`](../mattpocock-skills/grill-with-docs/SKILL.md)
 
 ---
 
@@ -153,7 +153,7 @@ Cada ficha abaixo informa exatamente se a skill depende de tracker/GitHub ou se 
 ```
 
 - **O que o agente produz:** proposta e validação das seams de teste com você e geração da spec completa (Problema, Solução, Histórias de usuário, Decisões de implementação sem snippets frágeis, Decisões de teste com prior art em `ReservaApiIntegrationTest`/`LoteApiIntegrationTest`, Fora de escopo) salva no tracker (`docs/specs/`).
-- **Arquivo da skill:** [`../mattpocock-skills-ptbr/to-spec/SKILL.md`](../mattpocock-skills-ptbr/to-spec/SKILL.md)
+- **Arquivo da skill:** [`../mattpocock-skills/to-spec/SKILL.md`](../mattpocock-skills/to-spec/SKILL.md)
 
 ---
 
@@ -170,7 +170,7 @@ Cada ficha abaixo informa exatamente se a skill depende de tracker/GitHub ou se 
 ```
 
 - **O que o agente produz:** uma proposta iterativa da quebra em fatias verticais (validada com você antes da publicação) e, após aprovação, um arquivo Markdown por ticket em `docs/tickets/NNN-*.md` (ou issues no tracker externo) com arestas `Blocked by` e critérios de aceite testáveis.
-- **Arquivo da skill:** [`../mattpocock-skills-ptbr/to-tickets/SKILL.md`](../mattpocock-skills-ptbr/to-tickets/SKILL.md)
+- **Arquivo da skill:** [`../mattpocock-skills/to-tickets/SKILL.md`](../mattpocock-skills/to-tickets/SKILL.md)
 
 ---
 
@@ -187,7 +187,7 @@ Cada ficha abaixo informa exatamente se a skill depende de tracker/GitHub ou se 
 ```
 
 - **O que o agente produz:** atualização do código de produção e testes em `app/` guiada por ciclos red-green de `/tdd`, verificação completa da suíte de testes, commit no branch atual e relatório de revisão em dois eixos via `/code-review` (com eventuais correções commitadas por cima).
-- **Arquivo da skill:** [`../mattpocock-skills-ptbr/implement/SKILL.md`](../mattpocock-skills-ptbr/implement/SKILL.md)
+- **Arquivo da skill:** [`../mattpocock-skills/implement/SKILL.md`](../mattpocock-skills/implement/SKILL.md)
 
 ---
 
@@ -204,7 +204,7 @@ Revise minhas mudanças na branch atual desde main ("review since main") compara
 ```
 
 - **O que o agente produz:** dois subagentes paralelos em contexto limpo cujos relatórios são exibidos lado a lado sob `## Standards` (conformidade com padrões e convenções do repo) e `## Spec` (requisitos ausentes, *scope creep* ou implementação incorreta citando linhas da spec), encerrando com contagem e pior achado por eixo.
-- **Arquivo da skill:** [`../mattpocock-skills-ptbr/code-review/SKILL.md`](../mattpocock-skills-ptbr/code-review/SKILL.md)
+- **Arquivo da skill:** [`../mattpocock-skills/code-review/SKILL.md`](../mattpocock-skills/code-review/SKILL.md)
 
 ---
 
@@ -221,7 +221,7 @@ Revise minhas mudanças na branch atual desde main ("review since main") compara
 ```
 
 - **O que o agente produz:** uma lista priorizada por gravidade de candidatos de melhoria no ambiente (Navegação, Checagens automatizadas, Padrões de código, `AGENTS.md` global, Economia de ferramentas, No-ops, Acesso à informação), separando claramente o que deve virar guardrail determinístico do que é decisão de julgamento para revisão.
-- **Arquivo da skill:** [`../mattpocock-skills-ptbr/retro/SKILL.md`](../mattpocock-skills-ptbr/retro/SKILL.md)
+- **Arquivo da skill:** [`../mattpocock-skills/retro/SKILL.md`](../mattpocock-skills/retro/SKILL.md)
 
 ---
 
@@ -240,7 +240,7 @@ Revise minhas mudanças na branch atual desde main ("review since main") compara
 ```
 
 - **O que o agente produz:** no modo "Traçar o mapa", fixa o destino com `/grilling` + `/domain-modeling`, cria o mapa (`Destination`, `Notes`, `Decisions so far`, `Not yet specified`), gera os primeiros tickets de decisão ligados por `Blocked by` e dispara subagentes paralelos de `/research` para tickets de pesquisa na fronteira; em sessões seguintes, resolve um ticket da fronteira por vez.
-- **Arquivo da skill:** [`../mattpocock-skills-ptbr/wayfinder/SKILL.md`](../mattpocock-skills-ptbr/wayfinder/SKILL.md)
+- **Arquivo da skill:** [`../mattpocock-skills/wayfinder/SKILL.md`](../mattpocock-skills/wayfinder/SKILL.md)
 
 ---
 
@@ -257,7 +257,7 @@ Construa um protótipo descartável de lógica (não altere ainda as classes de 
 ```
 
 - **O que o agente produz:** um artefato descartável e claramente marcado como protótipo, trivial de rodar em memória sem persistência real (conforme `LOGIC.md` ou `UI.md`), exibindo o estado completo a cada ação para validar a decisão antes de incorporá-la ao código real.
-- **Arquivo da skill:** [`../mattpocock-skills-ptbr/prototype/SKILL.md`](../mattpocock-skills-ptbr/prototype/SKILL.md)
+- **Arquivo da skill:** [`../mattpocock-skills/prototype/SKILL.md`](../mattpocock-skills/prototype/SKILL.md)
 
 ---
 
@@ -274,7 +274,7 @@ Pesquise em background contra fontes primárias (Spring Boot 4.2.0, Hibernate/JP
 ```
 
 - **O que o agente produz:** delega a pesquisa a um subagente em contexto novo e grava um documento Markdown estruturado no repositório (seguindo a convenção local ou local sugerido) onde cada afirmação é rastreável à sua fonte primária.
-- **Arquivo da skill:** [`../mattpocock-skills-ptbr/research/SKILL.md`](../mattpocock-skills-ptbr/research/SKILL.md)
+- **Arquivo da skill:** [`../mattpocock-skills/research/SKILL.md`](../mattpocock-skills/research/SKILL.md)
 
 ---
 
@@ -293,7 +293,7 @@ Pesquise em background contra fontes primárias (Spring Boot 4.2.0, Hibernate/JP
 ```
 
 - **O que o agente produz:** notas de exploração (quando necessárias), uma integration branch reunindo os worktrees de cada ticket implementado via `/tdd`, atualização de status dos tickets conforme o tracker e revisão final consolidada na integration branch (e draft PR, se aplicável).
-- **Arquivo da skill:** [`../mattpocock-skills-ptbr/implement-spec/SKILL.md`](../mattpocock-skills-ptbr/implement-spec/SKILL.md)
+- **Arquivo da skill:** [`../mattpocock-skills/implement-spec/SKILL.md`](../mattpocock-skills/implement-spec/SKILL.md)
 
 ---
 
@@ -310,7 +310,7 @@ Pesquise em background contra fontes primárias (Spring Boot 4.2.0, Hibernate/JP
 ```
 
 - **O que o agente produz:** diagnóstico de redundância/escopo contra o código e `.out-of-scope/`, verificação reproduzível da alegação, recomendação de categoria (`bug`/`enhancement`) e estado (`needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`), além de comentário padronizado com aviso de IA e agent brief durável quando aplicável.
-- **Arquivo da skill:** [`../mattpocock-skills-ptbr/triage/SKILL.md`](../mattpocock-skills-ptbr/triage/SKILL.md)
+- **Arquivo da skill:** [`../mattpocock-skills/triage/SKILL.md`](../mattpocock-skills/triage/SKILL.md)
 
 ---
 
@@ -327,7 +327,7 @@ Diagnostique este bug na Plataforma de Eventos e Ingressos: após chamar DELETE 
 ```
 
 - **O que o agente produz:** execução disciplinada das 6 fases (Loop de feedback apertado → Reproduzir e minimizar → Hipóteses → Instrumentação temporária → Teste de regressão + correção → Limpeza removendo logs `[DEBUG-...]` e provando que o loop original ficou verde), respeitando redação de eventuais segredos.
-- **Arquivo da skill:** [`../mattpocock-skills-ptbr/diagnosing-bugs/SKILL.md`](../mattpocock-skills-ptbr/diagnosing-bugs/SKILL.md)
+- **Arquivo da skill:** [`../mattpocock-skills/diagnosing-bugs/SKILL.md`](../mattpocock-skills/diagnosing-bugs/SKILL.md)
 
 ---
 
@@ -344,7 +344,7 @@ Diagnostique este bug na Plataforma de Eventos e Ingressos: após chamar DELETE 
 ```
 
 - **O que o agente produz:** um relatório HTML visual (seguindo `HTML-REPORT.md`) com cards de candidatos, diagramas Antes/Depois, benefícios em *locality* e *leverage*, badges de força da recomendação (`Strong`, `Worth exploring`, `Speculative`) e indicação da recomendação principal, seguido de sessão de grilling sobre o candidato escolhido.
-- **Arquivo da skill:** [`../mattpocock-skills-ptbr/improve-codebase-architecture/SKILL.md`](../mattpocock-skills-ptbr/improve-codebase-architecture/SKILL.md)
+- **Arquivo da skill:** [`../mattpocock-skills/improve-codebase-architecture/SKILL.md`](../mattpocock-skills/improve-codebase-architecture/SKILL.md)
 
 ---
 
@@ -361,7 +361,7 @@ Precisamos preparar um wizard interativo em scripts/setup-pagamento-sandbox.sh p
 ```
 
 - **O que o agente produz:** levantamento prévio dos estágios e valores esperados, confirmação da jornada de telas/URLs com você, criação do script bash baseado em `template.sh` (com `open_url`, `ask_secret`, `write_env`, `set_secret` quando aplicável), validação estática (`bash -n` / `shellcheck`) e instruções de execução.
-- **Arquivo da skill:** [`../mattpocock-skills-ptbr/wizard/SKILL.md`](../mattpocock-skills-ptbr/wizard/SKILL.md)
+- **Arquivo da skill:** [`../mattpocock-skills/wizard/SKILL.md`](../mattpocock-skills/wizard/SKILL.md)
 
 ---
 
@@ -380,7 +380,7 @@ Precisamos preparar um wizard interativo em scripts/setup-pagamento-sandbox.sh p
 ```
 
 - **O que o agente produz:** uma sequência de rodadas de perguntas numeradas na fronteira da árvore de design (cada uma com resposta recomendada para aceitar com "sim"), fechando todos os ramos até atingir entendimento compartilhado sem escrever arquivos.
-- **Arquivo da skill:** [`../mattpocock-skills-ptbr/grill-me/SKILL.md`](../mattpocock-skills-ptbr/grill-me/SKILL.md)
+- **Arquivo da skill:** [`../mattpocock-skills/grill-me/SKILL.md`](../mattpocock-skills/grill-me/SKILL.md)
 
 ---
 
@@ -397,7 +397,7 @@ Precisamos preparar um wizard interativo em scripts/setup-pagamento-sandbox.sh p
 ```
 
 - **O que o agente produz:** um arquivo Markdown datado no diretório temporário do SO contendo o estado atual verificável, ponteiros de contexto para arquivos/artefatos relevantes, alertas para checar estado vivo antes de agir, segredos redigidos e a seção `suggested skills` para a próxima sessão.
-- **Arquivo da skill:** [`../mattpocock-skills-ptbr/handoff/SKILL.md`](../mattpocock-skills-ptbr/handoff/SKILL.md)
+- **Arquivo da skill:** [`../mattpocock-skills/handoff/SKILL.md`](../mattpocock-skills/handoff/SKILL.md)
 
 ---
 
@@ -414,7 +414,7 @@ Precisamos preparar um wizard interativo em scripts/setup-pagamento-sandbox.sh p
 ```
 
 - **O que o agente produz:** estrutura inicial de aprendizado alinhada à sua missão (`MISSION.md`, `RESOURCES.md`), lições HTML autocontidas em `./lessons/`, fichas rápidas em `./reference/*.html` e registros incrementais em `./learning-records/0001-*.md` calibrados para sua zona de desenvolvimento proximal.
-- **Arquivo da skill:** [`../mattpocock-skills-ptbr/teach/SKILL.md`](../mattpocock-skills-ptbr/teach/SKILL.md)
+- **Arquivo da skill:** [`../mattpocock-skills/teach/SKILL.md`](../mattpocock-skills/teach/SKILL.md)
 
 ---
 
@@ -431,7 +431,7 @@ Precisamos preparar um wizard interativo em scripts/setup-pagamento-sandbox.sh p
 ```
 
 - **O que o agente produz:** após duas trocas rápidas para mapear destinatário e decisões necessárias, cria `to-questionnaire-<slug>.md` estruturado por tema, ordenado por prioridade, com contexto enxuto, espaço direto para resposta e nota de *"Por que isso importa"* onde necessário.
-- **Arquivo da skill:** [`../mattpocock-skills-ptbr/to-questionnaire/SKILL.md`](../mattpocock-skills-ptbr/to-questionnaire/SKILL.md)
+- **Arquivo da skill:** [`../mattpocock-skills/to-questionnaire/SKILL.md`](../mattpocock-skills/to-questionnaire/SKILL.md)
 
 ---
 
@@ -448,7 +448,7 @@ Precisamos preparar um wizard interativo em scripts/setup-pagamento-sandbox.sh p
 ```
 
 - **O que o agente produz:** uma reapresentação da última explicação em linguagem direta, simples e contextualizada (inspirada em ASD-STE100 Simplified Technical English e no vocabulário do domínio do projeto), eliminando saltos lógicos.
-- **Arquivo da skill:** [`../mattpocock-skills-ptbr/wait-what/SKILL.md`](../mattpocock-skills-ptbr/wait-what/SKILL.md)
+- **Arquivo da skill:** [`../mattpocock-skills/wait-what/SKILL.md`](../mattpocock-skills/wait-what/SKILL.md)
 
 ---
 
@@ -465,7 +465,7 @@ Revise o arquivo docs/agents/issue-tracker.md (e rascunhe um AGENTS.md enxuto na
 ```
 
 - **O que o agente produz:** revisão ou redação de documentos para agentes com ponteiros de contexto afiados no topo, steps ordenados, ausência de duplicações/sedimentação e frontmatter adequado (consultando `SKILL-MECHANICS.md` quando o alvo for uma skill).
-- **Arquivo da skill:** [`../mattpocock-skills-ptbr/writing-for-agents/SKILL.md`](../mattpocock-skills-ptbr/writing-for-agents/SKILL.md)
+- **Arquivo da skill:** [`../mattpocock-skills/writing-for-agents/SKILL.md`](../mattpocock-skills/writing-for-agents/SKILL.md)
 
 ---
 
@@ -484,7 +484,7 @@ Faça grilling comigo sobre a ideia de permitir atualizar a quantidade de uma re
 ```
 
 - **O que o agente produz:** rodadas estruturadas no formato `❓ **Q1** ... ➡️ <resposta recomendada>`, expandindo a fronteira da árvore de decisões conforme você responde, sem agir nem assumir premissas ocultas até o entendimento completo.
-- **Arquivo da skill:** [`../mattpocock-skills-ptbr/grilling/SKILL.md`](../mattpocock-skills-ptbr/grilling/SKILL.md)
+- **Arquivo da skill:** [`../mattpocock-skills/grilling/SKILL.md`](../mattpocock-skills/grilling/SKILL.md)
 
 ---
 
@@ -501,7 +501,7 @@ Modele o domínio atual da Plataforma de Eventos e Ingressos cruzando docs/specs
 ```
 
 - **O que o agente produz:** confrontação de inconsistências entre código e conversa com cenários concretos de borda, criação/atualização imediata de `GLOSSARY.md` e criação criteriosa de ADRs (somente quando difíceis de reverter, surpreendentes sem contexto e fruto de trade-off real).
-- **Arquivo da skill:** [`../mattpocock-skills-ptbr/domain-modeling/SKILL.md`](../mattpocock-skills-ptbr/domain-modeling/SKILL.md)
+- **Arquivo da skill:** [`../mattpocock-skills/domain-modeling/SKILL.md`](../mattpocock-skills/domain-modeling/SKILL.md)
 
 ---
 
@@ -518,7 +518,7 @@ Usando o vocabulário exato de codebase-design (e o padrão de DESIGN-IT-TWICE.m
 ```
 
 - **O que o agente produz:** análise comparativa de design (inclusive com subagentes paralelos via `DESIGN-IT-TWICE.md` quando solicitado) usando estritamente os termos canônicos da skill e recomendando seams testáveis sem vazamento de implementação.
-- **Arquivo da skill:** [`../mattpocock-skills-ptbr/codebase-design/SKILL.md`](../mattpocock-skills-ptbr/codebase-design/SKILL.md)
+- **Arquivo da skill:** [`../mattpocock-skills/codebase-design/SKILL.md`](../mattpocock-skills/codebase-design/SKILL.md)
 
 ---
 
@@ -535,7 +535,7 @@ Use TDD (red-green-refactor em fatias verticais) para implementar uma validaçã
 ```
 
 - **O que o agente produz:** proposta explícita das seams com nota do que cada uma captura/perde, confirmação prévia com você e execução disciplinada de ciclos 1-teste-falhando → código-mínimo-passando (consultando `tests.md` e `mocking.md` para evitar mocks de internos e testes tautológicos).
-- **Arquivo da skill:** [`../mattpocock-skills-ptbr/tdd/SKILL.md`](../mattpocock-skills-ptbr/tdd/SKILL.md)
+- **Arquivo da skill:** [`../mattpocock-skills/tdd/SKILL.md`](../mattpocock-skills/tdd/SKILL.md)
 
 ---
 
@@ -552,14 +552,14 @@ Escreva o corpo de um PR para a entrega de reserva temporária implementada em R
 ```
 
 - **O que o agente produz:** um corpo de PR padronizado com `## Summary` (menor representação visual útil), `## Evidence` (antes/depois concreto de testes/saídas) e `## Merge Danger` (`Door: one-way` devido à migration `V2__create_reservations.sql` no schema validado pelo Hibernate, além do `Blast Radius`).
-- **Arquivo da skill:** [`../mattpocock-skills-ptbr/pr/SKILL.md`](../mattpocock-skills-ptbr/pr/SKILL.md)
+- **Arquivo da skill:** [`../mattpocock-skills/pr/SKILL.md`](../mattpocock-skills/pr/SKILL.md)
 
 ---
 
 ### In-Progress
 
 > [!IMPORTANT]
-> As 9 skills abaixo pertencem ao bucket experimental `in-progress` do repositório oficial do Matt Pocock. Elas não aparecem nos 6 grupos principais do `aihero.dev`, mas estão 100% traduzidas e disponíveis em `mattpocock-skills-ptbr/`.
+> As 9 skills abaixo pertencem ao bucket experimental `in-progress` do repositório oficial do Matt Pocock. Elas não aparecem nos 6 grupos principais do `aihero.dev`, mas estão 100% traduzidas e disponíveis em `mattpocock-skills/`.
 
 #### chief-of-staff
 
@@ -574,7 +574,7 @@ Escreva o corpo de um PR para a entrega de reserva temporária implementada em R
 ```
 
 - **O que o agente produz:** delegação limpa com ponteiros de contexto para subagentes em background, resumo executivo focado em decisões para você e atualização histórica/datada das páginas e do `index.md` do wiki (operações *Ingerir*, *Consultar* e *Lint*).
-- **Arquivo da skill:** [`../mattpocock-skills-ptbr/chief-of-staff/SKILL.md`](../mattpocock-skills-ptbr/chief-of-staff/SKILL.md)
+- **Arquivo da skill:** [`../mattpocock-skills/chief-of-staff/SKILL.md`](../mattpocock-skills/chief-of-staff/SKILL.md)
 
 ---
 
@@ -591,7 +591,7 @@ Escreva o corpo de um PR para a entrega de reserva temporária implementada em R
 ```
 
 - **O que o agente produz:** um arquivo de resumo no diretório temporário do SO (sem segredos e sem duplicar `docs/`) com `suggested skills` e a execução de `claude --bg --name "<nome descritivo>"` para assumir imediatamente a continuação da tarefa.
-- **Arquivo da skill:** [`../mattpocock-skills-ptbr/claude-handoff/SKILL.md`](../mattpocock-skills-ptbr/claude-handoff/SKILL.md)
+- **Arquivo da skill:** [`../mattpocock-skills/claude-handoff/SKILL.md`](../mattpocock-skills/claude-handoff/SKILL.md)
 
 ---
 
@@ -608,7 +608,7 @@ Escreva o corpo de um PR para a entrega de reserva temporária implementada em R
 ```
 
 - **O que o agente produz:** entrevista em rodadas pelo método de `/grilling` mirando o vocabulário de loops (`Trigger`, `Checkpoint`, `Push right`, `Brief`), atualização de `NOTES.md` com ferramentas/termos do seu ambiente e um spec pronto para implementação em `workflows/*.md`.
-- **Arquivo da skill:** [`../mattpocock-skills-ptbr/loop-me/SKILL.md`](../mattpocock-skills-ptbr/loop-me/SKILL.md)
+- **Arquivo da skill:** [`../mattpocock-skills/loop-me/SKILL.md`](../mattpocock-skills/loop-me/SKILL.md)
 
 ---
 
@@ -625,7 +625,7 @@ Audite a estrutura atual da pasta tutorial/ (00-visao-geral.md, 01-setup-e-arqui
 ```
 
 - **O que o agente produz:** diagnóstico detalhado por seção (*Quick starts*, *Learn*, *Guides*, *Reference*), identificação de quebras no grafo de aprendizagem, violações de casa única (*Home*), problemas de estilo (`style.md`) e especificação das 5 checagens automatizadas aplicáveis ao projeto.
-- **Arquivo da skill:** [`../mattpocock-skills-ptbr/perfect-docs/SKILL.md`](../mattpocock-skills-ptbr/perfect-docs/SKILL.md)
+- **Arquivo da skill:** [`../mattpocock-skills/perfect-docs/SKILL.md`](../mattpocock-skills/perfect-docs/SKILL.md)
 
 ---
 
@@ -642,7 +642,7 @@ Audite a estrutura atual da pasta tutorial/ (00-visao-geral.md, 01-setup-e-arqui
 ```
 
 - **O que o agente produz:** configuração completa do `dependency-cruiser` (4 regras: fronteira de entry-point, liberdade intra-pacote, testes pelos entry points, sem ciclos), script `lint:boundaries`, pacote exemplo, prova de falha/sucesso em deep import, `README.md` na pasta de pacotes e ponteiro em `AGENTS.md`/`CLAUDE.md`.
-- **Arquivo da skill:** [`../mattpocock-skills-ptbr/setup-ts-deep-modules/SKILL.md`](../mattpocock-skills-ptbr/setup-ts-deep-modules/SKILL.md)
+- **Arquivo da skill:** [`../mattpocock-skills/setup-ts-deep-modules/SKILL.md`](../mattpocock-skills/setup-ts-deep-modules/SKILL.md)
 
 ---
 
@@ -659,7 +659,7 @@ Audite a estrutura atual da pasta tutorial/ (00-visao-geral.md, 01-setup-e-arqui
 ```
 
 - **O que o agente produz:** desenho arquitetural da factory usando estritamente o vocabulário canônico (`Task`, `Trigger`, `Run`, `Runner`, `Ticket tracker`, `Ticket source`, `Git host`, `Orchestrator`, `Observability platform`), escolha justificada de produtos por slot e validação das 5 perguntas de disparo, concorrência/idempotência e retorno humano por task.
-- **Arquivo da skill:** [`../mattpocock-skills-ptbr/software-factory/SKILL.md`](../mattpocock-skills-ptbr/software-factory/SKILL.md)
+- **Arquivo da skill:** [`../mattpocock-skills/software-factory/SKILL.md`](../mattpocock-skills/software-factory/SKILL.md)
 
 ---
 
@@ -676,7 +676,7 @@ Audite a estrutura atual da pasta tutorial/ (00-visao-geral.md, 01-setup-e-arqui
 ```
 
 - **O que o agente produz:** definição inicial dos conceitos já fundamentados, apresentação de 2–3 beats candidatos por etapa mostrando o que cada um requer e fundamenta, e escrita incremental no arquivo de destino (um beat por vez, relendo o disco antes de cada escrita para preservar suas edições).
-- **Arquivo da skill:** [`../mattpocock-skills-ptbr/writing-beats/SKILL.md`](../mattpocock-skills-ptbr/writing-beats/SKILL.md)
+- **Arquivo da skill:** [`../mattpocock-skills/writing-beats/SKILL.md`](../mattpocock-skills/writing-beats/SKILL.md)
 
 ---
 
@@ -693,7 +693,7 @@ Audite a estrutura atual da pasta tutorial/ (00-visao-geral.md, 01-setup-e-arqui
 ```
 
 - **O que o agente produz:** entrevista investigativa sobre suas ideias, captura imediata e silenciosa de fragmentos separados por `---` no arquivo Markdown informado (preservando sempre quaisquer edições suas no disco) até você ter material rico suficiente para `/writing-shape` ou `/writing-beats`.
-- **Arquivo da skill:** [`../mattpocock-skills-ptbr/writing-fragments/SKILL.md`](../mattpocock-skills-ptbr/writing-fragments/SKILL.md)
+- **Arquivo da skill:** [`../mattpocock-skills/writing-fragments/SKILL.md`](../mattpocock-skills/writing-fragments/SKILL.md)
 
 ---
 
@@ -710,7 +710,7 @@ Audite a estrutura atual da pasta tutorial/ (00-visao-geral.md, 01-setup-e-arqui
 ```
 
 - **O que o agente produz:** alinhamento dos pré-requisitos, proposta de 2–3 aberturas com teses distintas, construção progressiva bloco a bloco discutindo o trade-off de formato de cada trecho e gravação imediata no arquivo de artigo (preservando edições feitas no disco entre turnos).
-- **Arquivo da skill:** [`../mattpocock-skills-ptbr/writing-shape/SKILL.md`](../mattpocock-skills-ptbr/writing-shape/SKILL.md)
+- **Arquivo da skill:** [`../mattpocock-skills/writing-shape/SKILL.md`](../mattpocock-skills/writing-shape/SKILL.md)
 
 ---
 
@@ -732,7 +732,7 @@ Adicione git guardrails neste repositório matt-skills-ptbr apenas no escopo do 
 ```
 
 - **O que o agente produz:** confirmação do escopo (projeto vs. global), cópia e permissão de execução (`chmod +x`) de `block-dangerous-git.sh`, registro do hook `PreToolUse` no `settings.json` correspondente e verificação de que comandos perigosos são bloqueados.
-- **Arquivo da skill:** [`../mattpocock-skills-ptbr/git-guardrails-claude-code/SKILL.md`](../mattpocock-skills-ptbr/git-guardrails-claude-code/SKILL.md)
+- **Arquivo da skill:** [`../mattpocock-skills/git-guardrails-claude-code/SKILL.md`](../mattpocock-skills/git-guardrails-claude-code/SKILL.md)
 
 ---
 
@@ -749,7 +749,7 @@ Suponha que criamos uma suíte de testes de contrato em TypeScript (tests-ts/res
 ```
 
 - **O que o agente produz:** instalação de `@total-typescript/shoehorn` (se ainda não presente no projeto TS), substituição sistemática de `as Type` por `fromPartial(...)` e `as unknown as Type` por `fromAny(...)` apenas em arquivos de teste, validando com typecheck e execução dos testes.
-- **Arquivo da skill:** [`../mattpocock-skills-ptbr/migrate-to-shoehorn/SKILL.md`](../mattpocock-skills-ptbr/migrate-to-shoehorn/SKILL.md)
+- **Arquivo da skill:** [`../mattpocock-skills/migrate-to-shoehorn/SKILL.md`](../mattpocock-skills/migrate-to-shoehorn/SKILL.md)
 
 ---
 
@@ -766,7 +766,7 @@ Crie um scaffold de exercícios na pasta exercises/01-reservas-concorrentes/ ens
 ```
 
 - **O que o agente produz:** árvore de diretórios `XX-section-name/XX.YY-exercise-name/{problem,solution,explainer}/readme.md` seguindo estritamente a numeração zero-padded em dash-case e regras de lint (e execução de `pnpm ai-hero-cli internal lint` + `git commit` quando o ambiente possuir a CLI).
-- **Arquivo da skill:** [`../mattpocock-skills-ptbr/scaffold-exercises/SKILL.md`](../mattpocock-skills-ptbr/scaffold-exercises/SKILL.md)
+- **Arquivo da skill:** [`../mattpocock-skills/scaffold-exercises/SKILL.md`](../mattpocock-skills/scaffold-exercises/SKILL.md)
 
 ---
 
@@ -783,4 +783,4 @@ Vamos adicionar um painel web em frontend/ (Next.js/TypeScript) consumindo os en
 ```
 
 - **O que o agente produz:** detecção do package manager pelo lockfile, instalação de `husky`, `lint-staged` e `prettier`, inicialização de `.husky/pre-commit`, criação de `.lintstagedrc` e `.prettierrc` (se ausente), inclusão dos scripts de `typecheck` e `test` no hook e validação prática antes do commit.
-- **Arquivo da skill:** [`../mattpocock-skills-ptbr/setup-pre-commit/SKILL.md`](../mattpocock-skills-ptbr/setup-pre-commit/SKILL.md)
+- **Arquivo da skill:** [`../mattpocock-skills/setup-pre-commit/SKILL.md`](../mattpocock-skills/setup-pre-commit/SKILL.md)

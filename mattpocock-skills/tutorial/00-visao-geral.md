@@ -23,7 +23,7 @@ Aqui convivem três artefatos. Cada um explica os outros dois.
 
 | Artefato | Onde fica | Por que existe |
 | --- | --- | --- |
-| Tradução das skills | `mattpocock-skills-ptbr/` | Tornar o método de trabalho do Matt Pocock legível e utilizável em português do Brasil. |
+| Tradução das skills | `mattpocock-skills/` | Tornar o método de trabalho do Matt Pocock legível e utilizável em português do Brasil. |
 | Aplicação de exemplo | `app/` | Servir de campo de prova: um domínio pequeno o suficiente para não competir com o processo. |
 | Tutorial | `tutorial/` | Registrar o caminho, na ordem em que faz sentido percorrê-lo. |
 
@@ -52,9 +52,9 @@ A raiz contém estas entradas. Os nomes abaixo foram lidos da raiz do monorepo, 
 | Entrada | Tipo | Propósito |
 | --- | --- | --- |
 | `app/` | diretório | Projeto Java de exemplo (Plataforma de Eventos e Ingressos). |
-| `mattpocock-skills-ptbr/` | diretório | As 40 skills traduzidas. Cada subpasta é uma skill. |
+| `mattpocock-skills/` | diretório | As 40 skills traduzidas. Cada subpasta é uma skill. |
 | `.opencode/` | diretório | Configuração local do agente. Contém apenas a junção `skills`. |
-| `.opencode/skills/` | junção | Ponto de descoberta de skills do OpenCode; aponta para `mattpocock-skills-ptbr/`. |
+| `.opencode/skills/` | junção | Ponto de descoberta de skills do OpenCode; aponta para `mattpocock-skills/`. |
 | `docs/` | diretório | Artefatos de processo: `specs/`, `tickets/` e `decisions/`. |
 | `tutorial/` | diretório | Este capítulo e os demais capítulos do roteiro. |
 | `.tmp-mattpocock-skills/` | diretório | Clone de referência do projeto upstream, usado na preparação da tradução. Ignorado pelo `.gitignore`. |
@@ -66,7 +66,7 @@ Em forma de árvore, ignorando o conteúdo interno das skills:
 ```text
 matt-skills-ptbr/
 ├── .opencode/
-│   └── skills/                  -> junção para mattpocock-skills-ptbr/
+│   └── skills/                  -> junção para mattpocock-skills/
 ├── app/
 │   ├── build.gradle.kts
 │   ├── settings.gradle.kts
@@ -77,7 +77,7 @@ matt-skills-ptbr/
 │   ├── decisions/
 │   ├── specs/
 │   └── tickets/
-├── mattpocock-skills-ptbr/      (40 pastas de skills)
+├── mattpocock-skills/      (40 pastas de skills)
 ├── tutorial/
 ├── .gitignore
 ├── .tmp-inventory.json          (temporário, ignorado)
@@ -86,7 +86,7 @@ matt-skills-ptbr/
 
 As duas entradas temporárias merecem uma palavra. Elas documentam de onde veio a tradução, mas não são parte do que você deve editar ou copiar. O `.gitignore` as exclui justamente para que o conteúdo entregue seja só o que importa.
 
-Leia a árvore como um mapa de responsabilidades, não como uma hierarquia de dependências. `app/` não depende de `mattpocock-skills-ptbr/` em tempo de execução. A ligação entre eles acontece no seu fluxo de trabalho, mediada pelo agente.
+Leia a árvore como um mapa de responsabilidades, não como uma hierarquia de dependências. `app/` não depende de `mattpocock-skills/` em tempo de execução. A ligação entre eles acontece no seu fluxo de trabalho, mediada pelo agente.
 
 ### Dentro de `app/`
 
@@ -142,7 +142,7 @@ O ID da skill vem do nome da pasta, não do campo `name`. Por isso os nomes das 
 
 ### As 40 skills traduzidas
 
-São 40 pastas diretamente dentro de `mattpocock-skills-ptbr/`. Elas ficam em um único nível; os grupos abaixo são uma classificação funcional, não subdiretórios no disco.
+São 40 pastas diretamente dentro de `mattpocock-skills/`. Elas ficam em um único nível; os grupos abaixo são uma classificação funcional, não subdiretórios no disco.
 
 | Grupo funcional | Qtd. | O que o grupo cobre |
 | --- | --- | --- |
@@ -182,7 +182,7 @@ writing-for-agents
 
 Algumas skills são decorrentes de um fluxo maior. A sequência típica de uma ideia até a entrega passa por afiar a ideia, escrever um spec, dividir em tickets, implementar, revisar e registrar a retro. Outras são independentes: você as chama quando a necessidade aparece. Há ainda skills que são camadas de vocabulário, usadas por baixo para manter a conversa consistente. Você não precisa memorizar o mapa agora; o capítulo 04 é a referência.
 
-Repare que os rótulos dos grupos não são pastas. Se você procurar `mattpocock-skills-ptbr/engineering/`, não vai encontrar. A classificação ajuda a entender a função; o disco é plano.
+Repare que os rótulos dos grupos não são pastas. Se você procurar `mattpocock-skills/engineering/`, não vai encontrar. A classificação ajuda a entender a função; o disco é plano.
 
 ### Quem aciona a skill: você ou o agente
 
@@ -205,7 +205,7 @@ Se você for escrever uma skill nova, decida primeiro o modo. Uma regra útil: s
 
 ## 4. Como elas aparecem no seu agente
 
-O OpenCode descobre skills de projeto em `.opencode/skills`. Aqui essa pasta não é uma cópia: é uma **junção** (junction) do Windows que aponta para `mattpocock-skills-ptbr/`.
+O OpenCode descobre skills de projeto em `.opencode/skills`. Aqui essa pasta não é uma cópia: é uma **junção** (junction) do Windows que aponta para `mattpocock-skills/`.
 
 Confira a partir da raiz do monorepo:
 
@@ -218,14 +218,14 @@ Saída esperada:
 ```text
 LinkType Target
 -------- ------
-Junction C:\Users\danie\dev\matt-skills-ptbr\mattpocock-skills-ptbr
+Junction C:\Users\danie\dev\matt-skills-ptbr\mattpocock-skills
 ```
 
 O campo `LinkType` é a prova. Se ele trouxer outro valor, você não está diante da junção esperada e vale parar para investigar antes de editar qualquer tradução.
 
-O efeito prático é o que importa. Quando você edita `mattpocock-skills-ptbr\tdd\SKILL.md`, está editando o mesmo arquivo que o agente lê em `.opencode\skills\tdd\SKILL.md`. Não há cópia, não há etapa de sincronização e não há risco de as duas versões divergirem. A junção é uma entrada de diretório que aponta para outro diretório no mesmo volume.
+O efeito prático é o que importa. Quando você edita `mattpocock-skills\tdd\SKILL.md`, está editando o mesmo arquivo que o agente lê em `.opencode\skills\tdd\SKILL.md`. Não há cópia, não há etapa de sincronização e não há risco de as duas versões divergirem. A junção é uma entrada de diretório que aponta para outro diretório no mesmo volume.
 
-Isso também define onde editar. Use sempre o caminho `mattpocock-skills-ptbr/...` como endereço canônico. O caminho `.opencode/skills/...` existe para o agente, não para você escrever nele.
+Isso também define onde editar. Use sempre o caminho `mattpocock-skills/...` como endereço canônico. O caminho `.opencode/skills/...` existe para o agente, não para você escrever nele.
 
 ### Como confirmar o que está carregado
 
@@ -251,7 +251,7 @@ Um detalhe de horizonte: o agente monta a lista de skills disponíveis a cada pa
 | Sintoma | Primeira verificação |
 | --- | --- |
 | Uma skill não aparece na lista do agente. | O `SKILL.md` está diretamente na pasta da skill e tem `description` no frontmatter? |
-| O agente carrega uma versão antiga do texto. | Você editou em `mattpocock-skills-ptbr/` e a junção aponta para lá? |
+| O agente carrega uma versão antiga do texto. | Você editou em `mattpocock-skills/` e a junção aponta para lá? |
 | Duas skills com o mesmo ID competem. | IDs vêm do nome da pasta; procure pastas com o mesmo nome em outras origens de skills. |
 | A skill existe mas nunca é sugerida. | Ela tem `disable-model-invocation: true`; nesse caso, chame pelo ID. |
 
@@ -354,7 +354,7 @@ Você já tem um codebase e quer aplicar o método nele.
 
 Copie apenas:
 
-- `mattpocock-skills-ptbr/` — as 40 skills traduzidas.
+- `mattpocock-skills/` — as 40 skills traduzidas.
 - A configuração de descoberta de skills do seu agente — por exemplo, no OpenCode, faça `.opencode/skills` apontar para essa pasta ou coloque as skills nesse diretório.
 
 Não copie `app/`. A aplicação de eventos é o laboratório deste tutorial; ela não faz parte do pacote de skills e não tem valor no seu projeto. Não copie `tutorial/`, `docs/`, `.tmp-mattpocock-skills/` nem `.tmp-inventory.json` — o primeiro é o roteiro, os outros são artefatos temporários.
@@ -380,7 +380,7 @@ A vantagem é o ciclo curto: você vê o efeito de cada skill em código que cab
 | Critério | Caminho A | Caminho B |
 | --- | --- | --- |
 | Objetivo | Aplicar o método no seu código. | Aprender o método antes de aplicar. |
-| O que levar | `mattpocock-skills-ptbr/` e configuração do agente. | Raiz completa do monorepo. |
+| O que levar | `mattpocock-skills/` e configuração do agente. | Raiz completa do monorepo. |
 | Papel da app | Nenhum; não copiar. | Campo de prova das missões. |
 | Onde registrar artefatos | No seu repositório. | Em `docs/` deste monorepo. |
 | Pré-requisito | Um agente que descubra skills de projeto. | Terminal, JDK 25 e o wrapper do Gradle. |
@@ -399,7 +399,7 @@ Seguem algumas convenções para você não precisar decidir o que já foi decid
 - **Chaves de configuração são código.** `disable-model-invocation`, `name` e `description` no frontmatter mantêm o nome original, mesmo com a descrição em PT-BR.
 - **`docs/` é o destino dos artefatos de processo.** As pastas `docs/specs/`, `docs/tickets/` e `docs/decisions/` existem e já contêm o spec, os quatro tickets e a decisão da reserva temporária. Elas são o lugar para specs, tickets e decisões produzidos pelas skills. Não crie uma estrutura paralela.
 - **Temporários ficam fora da entrega.** `.tmp-mattpocock-skills/` e `.tmp-inventory.json` são ignorados pelo `.gitignore`. Trate-os como histórico da preparação, não como fonte a editar.
-- **A junção é infraestrutura.** `.opencode/skills` existe para o agente descobrir as skills. Conteúdo novo entra sempre em `mattpocock-skills-ptbr/`.
+- **A junção é infraestrutura.** `.opencode/skills` existe para o agente descobrir as skills. Conteúdo novo entra sempre em `mattpocock-skills/`.
 
 ### Antes de editar uma tradução
 
@@ -408,7 +408,7 @@ Use esta checagem curta:
 1. O texto está em PT-BR e o título da skill permanece legível como instrução?
 2. O frontmatter manteve `name`, `description` e, quando aplicável, `disable-model-invocation`?
 3. Os nomes de arquivos auxiliares citados no corpo continuam batendo com os arquivos da pasta?
-4. Você editou em `mattpocock-skills-ptbr/` e não em uma cópia?
+4. Você editou em `mattpocock-skills/` e não em uma cópia?
 
 Os quatro itens existem porque os erros mais comuns em tradução não são de língua. São de referência quebrada: um `tests.md` renomeado, uma chave de frontmatter perdida, uma edição feita em outro caminho.
 
@@ -416,8 +416,8 @@ Os quatro itens existem porque os erros mais comuns em tradução não são de l
 
 Você deve conseguir responder sim a estas três perguntas:
 
-1. Sei dizer, em uma frase, o papel de `mattpocock-skills-ptbr/`, `app/` e `tutorial/`?
-2. Sei por que editar uma skill em `mattpocock-skills-ptbr/` muda o que o agente carrega?
+1. Sei dizer, em uma frase, o papel de `mattpocock-skills/`, `app/` e `tutorial/`?
+2. Sei por que editar uma skill em `mattpocock-skills/` muda o que o agente carrega?
 3. Sei qual parte do monorepo levo para outro projeto e qual fica aqui?
 
 Se alguma resposta ficou incerta, releia a seção correspondente. O próximo capítulo presume essas três respostas.

@@ -1,6 +1,6 @@
 # 03 — Evoluindo a app na prática (exercícios)
 
-Nos capítulos anteriores você conheceu a estrutura do monorepo em [00 — Visão geral](00-visao-geral.md) e subiu a aplicação entendendo suas camadas em [01 — Setup e arquitetura](01-setup-e-arquitetura.md). Agora é hora de sair da leitura e evoluir a **Plataforma de Eventos e Ingressos** no **OpenCode** e no **T3 Code** usando as skills em `mattpocock-skills-ptbr/`.
+Nos capítulos anteriores você conheceu a estrutura do monorepo em [00 — Visão geral](00-visao-geral.md) e subiu a aplicação entendendo suas camadas em [01 — Setup e arquitetura](01-setup-e-arquitetura.md). Agora é hora de sair da leitura e evoluir a **Plataforma de Eventos e Ingressos** no **OpenCode** e no **T3 Code** usando as skills em `mattpocock-skills/`.
 
 Este capítulo traz **três missões práticas ainda não implementadas no código**:
 
@@ -32,7 +32,7 @@ Confirme estes quatro pontos antes de abrir a primeira sessão no OpenCode ou no
 
 ### Como invocar as skills no OpenCode e no T3 Code
 
-Conforme explicado em [00 — Visão geral](00-visao-geral.md), as skills ficam em `mattpocock-skills-ptbr/` e são descobertas pelo agente via junção `.opencode/skills/`.
+Conforme explicado em [00 — Visão geral](00-visao-geral.md), as skills ficam em `mattpocock-skills/` e são descobertas pelo agente via junção `.opencode/skills/`.
 
 - **Skills `user-invoked`** (`grill-with-docs`, `to-spec`, `to-tickets`, `wayfinder`, `triage`, `implement`, `implement-spec`, `improve-codebase-architecture`, `retro`): têm `disable-model-invocation: true` e devem ser chamadas explicitamente por você usando `@nome-da-skill` (ex.: `@grill-with-docs`) ou `/nome-da-skill`.
 - **Skills `model-invoked`** (`tdd`, `code-review`, `codebase-design`, `diagnosing-bugs`, `domain-modeling`): o agente pode carregá-las sozinho pelo contexto, mas nos prompts abaixo nós as nomeamos explicitamente com `@nome-da-skill` para garantir que entrem na janela de contexto no momento exato.
@@ -407,4 +407,4 @@ Ao concluir as três missões deste capítulo, você terá percorrido o ciclo co
 - **Missão 2** exercitou planejamento com névoa (`wayfinder`), triagem, emissão de ingressos e prova objetiva de exclusão mútua sob Virtual Threads (`Executors.newVirtualThreadPerTaskExecutor()` + `CountDownLatch`).
 - **Missão 3** fechou o ciclo com análise visual de arquitetura (`improve-codebase-architecture` + `codebase-design`), debugging científico (`diagnosing-bugs`), revisão em dois eixos (`code-review`) e melhoria contínua do ambiente (`retro`).
 
-Consulte a pasta `mattpocock-skills-ptbr/` sempre que quiser inspecionar os detalhes internos de qualquer skill utilizada nestes exercícios.
+Consulte a pasta `mattpocock-skills/` sempre que quiser inspecionar os detalhes internos de qualquer skill utilizada nestes exercícios.
