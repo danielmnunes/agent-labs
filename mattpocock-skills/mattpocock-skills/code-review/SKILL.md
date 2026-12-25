@@ -63,13 +63,13 @@ Emita as duas chamadas de sub-agente juntas, em primeiro plano, e agregue os rel
 
 - Ambos os comandos de diff e a lista de commits.
 - A lista de arquivos de fontes de padrões encontrados no passo 3, **mais a linha de base de smells do passo 3** colada por completo (o sub-agente não tem outro acesso a ela).
-- A tarefa: "Reporte, por arquivo/hunk quando relevante, (a) todo lugar onde o diff viola um padrão documentado: cite o padrão (arquivo + a regra); e (b) qualquer smell da linha de base que você identificar: nomeie-o e cite o hunk. Distinga violações rígidas de decisões de julgamento: quebras de padrão documentado podem ser rígidas, mas smells da linha de base são sempre decisões de julgamento, e um padrão documentado do repo prevalece sobre a linha de base. Ignore o que as ferramentas já aplicam. Em menos de 400 palavras."
+- A tarefa: "Reporte, por arquivo/hunk quando relevante, (a) todo lugar onde o diff viola um padrão documentado: cite o padrão (arquivo + a regra); e (b) qualquer smell da linha de base que você identificar: nomeie-o e cite o hunk. Distinga violações rígidas de decisões de julgamento: quebras de padrão documentado podem ser rígidas, mas smells da linha de base são sempre decisões de julgamento, e um padrão documentado do repo prevalece sobre a linha de base. Ignore o que as ferramentas já aplicam."
 
 **O prompt do sub-agente de Spec** deve incluir:
 
 - Ambos os comandos de diff e a lista de commits.
 - O caminho ou o conteúdo buscado da spec.
-- A tarefa: "Reporte: (a) requisitos pedidos pela spec que estão ausentes ou parciais; (b) comportamento no diff que não foi pedido (scope creep); (c) requisitos que parecem implementados, mas cuja implementação parece errada. Cite a linha da spec para cada achado. Em menos de 400 palavras."
+- A tarefa: "Reporte: (a) requisitos pedidos pela spec que estão ausentes ou parciais; (b) comportamento no diff que não foi pedido (scope creep); (c) requisitos que parecem implementados, mas cuja implementação parece errada. Cite a linha da spec para cada achado."
 
 Se a spec estiver ausente, pule o sub-agente de Spec e registre isso no relatório final.
 

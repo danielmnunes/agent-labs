@@ -14,4 +14,4 @@ Rode typechecking com frequência, arquivos de teste individuais com frequência
 
 Uma vez terminado, faça commit do seu trabalho no branch atual.
 
-Depois chame a Skill tool com "code-review" para revisar o trabalho. Faça commit de quaisquer correções por cima.
+Depois chame a Skill tool com "code-review" para revisar todos os commits feitos nesta sessão. Faça commit de quaisquer correções por cima.

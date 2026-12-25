@@ -47,4 +47,4 @@ Usadas por `/wayfinder`. O **mapa** é uma única issue com issues **filhas** co
 - **Bloqueio**: veja **Bloqueio** em Convenções.
 - **Consulta de fronteira**: liste as sub-issues abertas do mapa sem responsável e sem bloqueador aberto, na ordem do mapa; a primeira vence. `gh api --paginate repos/{owner}/{repo}/issues/<map>/sub_issues --jq '.[] | select(.state == "open" and (.assignees | length) == 0 and .issue_dependencies_summary.blocked_by == 0) | "#\(.number) \(.title)"'`. Sem sub-issues, leia os filhos da lista de tarefas do mapa em vez disso, e descarte qualquer um com responsável ou uma issue aberta em sua linha `Blocked by`.
 - **Reivindicar**: `gh issue edit <n> --add-assignee @me`, a primeira escrita da sessão.
-- **Resolver**: `gh issue comment <n> --body "<answer>"`, depois `gh issue close <n>`, depois acrescente um ponteiro de contexto (gist + link) às Decisions-so-far do mapa.
+- **Resolver**: `gh issue comment <n> --body "<answer>"`, depois `gh issue close <n>`, depois adicione um ponteiro de contexto (gist + link) sob o título `## Decisions so far` do mapa.

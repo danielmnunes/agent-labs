@@ -1,6 +1,6 @@
-# 04 — Catálogo completo de todas as 40 skills
+# 04 — Catálogo completo de todas as 36 skills
 
-Este capítulo é o guia de referência do monorepo. Aqui estão catalogadas **todas as 40 skills** traduzidas em `mattpocock-skills/`, organizadas por fluxo de uso e acompanhadas de orientação prática, dependência de issue tracker e um prompt pronto para aplicar diretamente na **Plataforma de Eventos e Ingressos** (`app/` e `docs/`).
+Este capítulo é o guia de referência do monorepo. Aqui estão catalogadas **todas as 36 skills** traduzidas em `mattpocock-skills/`, organizadas por fluxo de uso e acompanhadas de orientação prática, dependência de issue tracker e um prompt pronto para aplicar diretamente na **Plataforma de Eventos e Ingressos** (`app/` e `docs/`).
 
 Você não precisa ler este arquivo de ponta a ponta antes de começar a praticar. Use a tabela-resumo na seção 2 para localizar a skill certa no momento em que o trabalho pedir e pule direto para a ficha dela.
 
@@ -63,7 +63,7 @@ Cada ficha abaixo informa exatamente se a skill depende de tracker/GitHub ou se 
 | [`codebase-design`](#codebase-design) | Reference Skills | `model-invoked` | Vocabulário compartilhado de deep modules (`module`, `interface`, `depth`, `seam`, `adapter`). |
 | [`tdd`](#tdd) | Reference Skills | `model-invoked` | Referência de red-green-refactor em fatias verticais testadas apenas em seams pré-acordadas. |
 | [`pr`](#pr) | Reference Skills | `model-invoked` | Template padronizado de corpo de PR/MR com visual, evidência antes/depois e Merge Danger. |
-| [`chief-of-staff`](#chief-of-staff) | In-Progress | `user-invoked` (`/chief-of-staff`) | Delega tarefas a subagentes e registra aprendizado durável em um wiki Markdown datado. |
+| [`ea`](#ea) | In-Progress | `user-invoked` (`/ea`) | Delega tarefas a subagentes e registra aprendizado durável em um wiki Markdown datado. |
 | [`claude-handoff`](#claude-handoff) | In-Progress | `user-invoked` (`/claude-handoff`) | Gera resumo de handoff no temp do SO e inicia imediatamente um agente `claude --bg`. |
 | [`loop-me`](#loop-me) | In-Progress | `user-invoked` (`/loop-me`) | Faz grilling focado em transformar rotinas repetitivas em specs de `workflows/*.md`. |
 | [`perfect-docs`](#perfect-docs) | In-Progress | `model-invoked` | Define o alvo completo e checagens de CI para sites de documentação (Learn, Guides, Reference). |
@@ -72,10 +72,6 @@ Cada ficha abaixo informa exatamente se a skill depende de tracker/GitHub ou se 
 | [`writing-beats`](#writing-beats) | In-Progress | `user-invoked` (`/writing-beats`)* | Constrói artigos a partir de material bruto em beats estilo escolha-sua-aventura. |
 | [`writing-fragments`](#writing-fragments) | In-Progress | `user-invoked` (`/writing-fragments`)* | Sessão de exploração para minerar fragmentos de texto brutos sem impor estrutura. |
 | [`writing-shape`](#writing-shape) | In-Progress | `user-invoked` (`/writing-shape`)* | Transforma material bruto em artigo parágrafo por parágrafo, negociando cada formato. |
-| [`git-guardrails-claude-code`](#git-guardrails-claude-code) | Misc | `model-invoked` | Instala hook `PreToolUse` no Claude Code bloqueando comandos git destrutivos. |
-| [`migrate-to-shoehorn`](#migrate-to-shoehorn) | Misc | `model-invoked` | Migra asserções `as` em testes TypeScript para `@total-typescript/shoehorn`. |
-| [`scaffold-exercises`](#scaffold-exercises) | Misc | `model-invoked` | Cria diretórios de exercícios (`problem/`, `solution/`, `explainer/`) com lint válido. |
-| [`setup-pre-commit`](#setup-pre-commit) | Misc | `model-invoked` | Configura Husky, `lint-staged`, Prettier, typecheck e testes em projetos JS/TS. |
 
 *\* Nota: `writing-beats`, `writing-fragments` e `writing-shape` têm `disable-model-invocation: true` em seus `SKILL.md` (invocação manual), embora figurem como `model-invoked` no `.tmp-inventory.json`.*
 
@@ -561,20 +557,20 @@ Escreva o corpo de um PR para a entrega de reserva temporária implementada em R
 > [!IMPORTANT]
 > As 9 skills abaixo pertencem ao bucket experimental `in-progress` do repositório oficial do Matt Pocock. Elas não aparecem nos 6 grupos principais do `aihero.dev`, mas estão 100% traduzidas e disponíveis em `mattpocock-skills/`.
 
-#### chief-of-staff
+#### ea
 
-- **Invocação:** `/chief-of-staff` (`user-invoked` — `disable-model-invocation: true`)
+- **Invocação:** `/ea` (`user-invoked` — `disable-model-invocation: true`)
 - **Fluxo / Categoria:** `In-Progress` (`repoCategory`: `in-progress` | arquivos auxiliares: `agents/openai.yaml`)
 - **Quando usar:** quando você quer um agente coordenador que mantém o contexto principal livre para conversar com você, delega toda execução pesada a subagentes em background (incluindo `/retro` periódico e pipelines `to-spec` → `to-tickets` → `implement-spec`) e mantém um **wiki Markdown datado** (`index.md` + páginas interligadas) com memória histórica entre sessões.
 - **Dependência de tracker / GitHub:** **Indireta (quando delega fluxos de engenharia).** O wiki em si é 100% Markdown local; ao delegar `to-spec`, `to-tickets` ou `implement-spec`, os subagentes seguem o tracker configurado em `docs/agents/issue-tracker.md`.
 - **Prompt real contextualizado (Plataforma de Eventos e Ingressos):**
 
 ```text
-/chief-of-staff Assuma a coordenação técnica da Plataforma de Eventos e Ingressos. Crie ou atualize um wiki em docs/wiki/ (com index.md) ingerindo as decisões já tomadas em docs/specs/01-reserva-ingressos.md e docs/decisions/01-reserva-ingressos.md (com datas e referência ao estado atual do repo), e delegue a um subagente em background uma varredura de cobertura entre os critérios CA-01..CA-20 e os testes em app/src/test/.
+/ea Assuma a coordenação técnica da Plataforma de Eventos e Ingressos. Crie ou atualize um wiki em docs/wiki/ (com index.md) ingerindo as decisões já tomadas em docs/specs/01-reserva-ingressos.md e docs/decisions/01-reserva-ingressos.md (com datas e referência ao estado atual do repo), e delegue a um subagente em background uma varredura de cobertura entre os critérios CA-01..CA-20 e os testes em app/src/test/.
 ```
 
 - **O que o agente produz:** delegação limpa com ponteiros de contexto para subagentes em background, resumo executivo focado em decisões para você e atualização histórica/datada das páginas e do `index.md` do wiki (operações *Ingerir*, *Consultar* e *Lint*).
-- **Arquivo da skill:** [`../mattpocock-skills/chief-of-staff/SKILL.md`](../mattpocock-skills/chief-of-staff/SKILL.md)
+- **Arquivo da skill:** [`../mattpocock-skills/ea/SKILL.md`](../mattpocock-skills/ea/SKILL.md)
 
 ---
 
@@ -711,76 +707,3 @@ Audite a estrutura atual da pasta tutorial/ (00-visao-geral.md, 01-setup-e-arqui
 
 - **O que o agente produz:** alinhamento dos pré-requisitos, proposta de 2–3 aberturas com teses distintas, construção progressiva bloco a bloco discutindo o trade-off de formato de cada trecho e gravação imediata no arquivo de artigo (preservando edições feitas no disco entre turnos).
 - **Arquivo da skill:** [`../mattpocock-skills/writing-shape/SKILL.md`](../mattpocock-skills/writing-shape/SKILL.md)
-
----
-
-### Misc
-
-> [!NOTE]
-> As 4 skills abaixo pertencem ao bucket utilitário `misc` do repositório oficial. Todas são `model-invoked` e trazem automações específicas (hooks de Git, ferramentas Node/TypeScript ou estrutura de cursos).
-
-#### git-guardrails-claude-code
-
-- **Invocação:** `git-guardrails-claude-code` (`model-invoked` — carregada automaticamente quando você pede para bloquear comandos git destrutivos ou adicionar hooks de segurança no Claude Code)
-- **Fluxo / Categoria:** `Misc` (`repoCategory`: `misc` | arquivos auxiliares: `agents/openai.yaml`, `scripts/block-dangerous-git.sh`)
-- **Quando usar:** quando você usa o Claude Code e quer impedir por hook (`PreToolUse`) que o agente execute comandos git destrutivos ou irreversíveis como `git push`, `git reset --hard`, `git clean -f`, `git branch -D`, `git checkout .` ou `git restore .`.
-- **Dependência de tracker / GitHub:** **Independente de tracker; específica do Claude Code** (configura `.claude/hooks/block-dangerous-git.sh` e `.claude/settings.json` local do projeto ou `~/.claude/settings.json` global). Embora bloqueie `git push`, não depende da CLI `gh` nem de repositório remoto.
-- **Prompt real contextualizado (Plataforma de Eventos e Ingressos):**
-
-```text
-Adicione git guardrails neste repositório matt-skills-ptbr apenas no escopo do projeto (.claude/settings.json e .claude/hooks/block-dangerous-git.sh) para impedir que o Claude Code rode git reset --hard, git clean -fd ou git push por acidente enquanto experimentamos evoluções na app/ e em docs/. Pergunte se quero customizar algum comando adicional e verifique o hook ao final.
-```
-
-- **O que o agente produz:** confirmação do escopo (projeto vs. global), cópia e permissão de execução (`chmod +x`) de `block-dangerous-git.sh`, registro do hook `PreToolUse` no `settings.json` correspondente e verificação de que comandos perigosos são bloqueados.
-- **Arquivo da skill:** [`../mattpocock-skills/git-guardrails-claude-code/SKILL.md`](../mattpocock-skills/git-guardrails-claude-code/SKILL.md)
-
----
-
-#### migrate-to-shoehorn
-
-- **Invocação:** `migrate-to-shoehorn` (`model-invoked` — carregada automaticamente ao mencionar `shoehorn`, substituição de asserções `as` em testes TypeScript ou dados parciais de teste)
-- **Fluxo / Categoria:** `Misc` (`repoCategory`: `misc` | arquivos auxiliares: `agents/openai.yaml`)
-- **Quando usar:** exclusivamente em suítes de testes **TypeScript**, quando os testes estão cheios de `as Tipo` ou `as unknown as Tipo` para passar objetos parciais e você quer migrá-los para `fromPartial()` e `fromAny()` de `@total-typescript/shoehorn`.
-- **Dependência de tracker / GitHub:** **Independente de tracker; específica de TypeScript.** *(Observação: os testes atuais da Plataforma de Eventos e Ingressos em `app/src/test/` são Java/JUnit 5; esta skill se aplica caso exista um frontend ou suite de testes TypeScript consumindo a API.)*
-- **Prompt real contextualizado (Plataforma de Eventos e Ingressos):**
-
-```text
-Suponha que criamos uma suíte de testes de contrato em TypeScript (tests-ts/reserva-api.test.ts) para testar os payloads de EventoResponse, LoteResponse, ReservaResponse e ProblemDetail da Plataforma de Eventos e Ingressos, e ela ficou cheia de casts `as ReservaResponse` e `as unknown as LoteResponse`. Migre esses mocks parciais de teste usando @total-typescript/shoehorn (fromPartial e fromAny), mantendo o tipo estrito no código de produção.
-```
-
-- **O que o agente produz:** instalação de `@total-typescript/shoehorn` (se ainda não presente no projeto TS), substituição sistemática de `as Type` por `fromPartial(...)` e `as unknown as Type` por `fromAny(...)` apenas em arquivos de teste, validando com typecheck e execução dos testes.
-- **Arquivo da skill:** [`../mattpocock-skills/migrate-to-shoehorn/SKILL.md`](../mattpocock-skills/migrate-to-shoehorn/SKILL.md)
-
----
-
-#### scaffold-exercises
-
-- **Invocação:** `scaffold-exercises` (`model-invoked` — carregada automaticamente ao pedir scaffold/stubs de exercícios ou nova seção de curso compatível com o linter do AI Hero)
-- **Fluxo / Categoria:** `Misc` (`repoCategory`: `misc` | arquivos auxiliares: `agents/openai.yaml`)
-- **Quando usar:** quando você está montando módulos de treinamento ou workshops práticos no padrão `exercises/XX-secao/XX.YY-exercicio/` com subpastas `problem/`, `solution/` e `explainer/` e validação por `pnpm ai-hero-cli internal lint`.
-- **Dependência de tracker / GitHub:** **Independente de tracker; específica da convenção de exercícios do AI Hero.** Cria diretórios e `readme.md` locais e faz commit das mudanças.
-- **Prompt real contextualizado (Plataforma de Eventos e Ingressos):**
-
-```text
-Crie um scaffold de exercícios na pasta exercises/01-reservas-concorrentes/ ensinando o fluxo de reserva da Plataforma de Eventos e Ingressos com 3 exercícios: 01.01-decremento-atomico-lote (explainer sobre LoteRepository.decrementarDisponibilidade), 01.02-expiracao-preguicosa (problem/solution baseado em ReservaService.consultar) e 01.03-corrida-virtual-threads (problem/solution inspirado em ReservaConcorrenciaTest), garantindo readmes não vazios e sem links quebrados.
-```
-
-- **O que o agente produz:** árvore de diretórios `XX-section-name/XX.YY-exercise-name/{problem,solution,explainer}/readme.md` seguindo estritamente a numeração zero-padded em dash-case e regras de lint (e execução de `pnpm ai-hero-cli internal lint` + `git commit` quando o ambiente possuir a CLI).
-- **Arquivo da skill:** [`../mattpocock-skills/scaffold-exercises/SKILL.md`](../mattpocock-skills/scaffold-exercises/SKILL.md)
-
----
-
-#### setup-pre-commit
-
-- **Invocação:** `setup-pre-commit` (`model-invoked` — carregada automaticamente ao pedir hooks pre-commit com Husky, `lint-staged`, Prettier, typecheck e testes em time de commit)
-- **Fluxo / Categoria:** `Misc` (`repoCategory`: `misc` | arquivos auxiliares: `agents/openai.yaml`)
-- **Quando usar:** em repositórios com ecossistema **Node/JS/TS** (`package.json` com npm, pnpm, yarn ou bun) onde você quer bloquear commits fora do padrão rodando Prettier nos arquivos staged, typecheck e testes via Husky.
-- **Dependência de tracker / GitHub:** **Independente de tracker; voltada a projetos Node/JS/TS.** *(Observação: no monorepo atual `app/` usa Gradle e Java 25, sem `package.json` na raiz; caso você adicione um frontend/CLI Node no projeto — ou queira adaptar o conceito para rodar `.\gradlew.bat test` no hook — deixe isso explícito no pedido.)*
-- **Prompt real contextualizado (Plataforma de Eventos e Ingressos):**
-
-```text
-Vamos adicionar um painel web em frontend/ (Next.js/TypeScript) consumindo os endpoints de EventoController, LoteController e ReservaController da Plataforma de Eventos e Ingressos. Assim que o package.json estiver em frontend/, configure Husky, lint-staged com Prettier, typecheck e execução dos testes no hook pre-commit, verificando em um arquivo de teste que a formatação e os checks disparam no commit.
-```
-
-- **O que o agente produz:** detecção do package manager pelo lockfile, instalação de `husky`, `lint-staged` e `prettier`, inicialização de `.husky/pre-commit`, criação de `.lintstagedrc` e `.prettierrc` (se ausente), inclusão dos scripts de `typecheck` e `test` no hook e validação prática antes do commit.
-- **Arquivo da skill:** [`../mattpocock-skills/setup-pre-commit/SKILL.md`](../mattpocock-skills/setup-pre-commit/SKILL.md)

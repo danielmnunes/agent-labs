@@ -1,12 +1,12 @@
 # Matt Pocock Skills em Português (PT-BR) + Laboratório Java/Spring Boot
 
-Este monorepo reúne a tradução completa para português do Brasil das **40 skills** do repositório de [Matt Pocock](https://github.com/mattpocock/skills), um **projeto laboratório em Java 25 e Spring Boot 4.2.0** (Plataforma de Eventos e Ingressos) e um **tutorial modular em 5 capítulos** para aprender e praticar o fluxo de engenharia orientado por agentes.
+Este monorepo reúne a tradução completa para português do Brasil das **36 skills** do repositório de [Matt Pocock](https://github.com/mattpocock/skills), um **projeto laboratório em Java 25 e Spring Boot 4.2.0** (Plataforma de Eventos e Ingressos) e um **tutorial modular em 5 capítulos** para aprender e praticar o fluxo de engenharia orientado por agentes.
 
 ## Visão geral
 
 O repositório combina três pilares no mesmo workspace para que você possa estudar o método e aplicá-lo imediatamente em código real:
 
-1. **Skills traduzidas (`mattpocock-skills/`)**: 40 skills organizadas em pastas planas (`kebab-case`), com `SKILL.md` e arquivos auxiliares traduzidos para PT-BR, mantendo identificadores, frontmatter e comandos técnicos intactos.
+1. **Skills traduzidas (`mattpocock-skills/`)**: 36 skills organizadas em pastas planas (`kebab-case`), com `SKILL.md` e arquivos auxiliares traduzidos para PT-BR, mantendo identificadores, frontmatter e comandos técnicos intactos.
 2. **Aplicação laboratório (`app/`)**: API REST da **Plataforma de Eventos e Ingressos**, construída com **Java 25**, **Spring Boot 4.2.0**, **Gradle Wrapper 9.9.3** (Kotlin DSL), **H2 em memória**, **Flyway**, **JPA/Hibernate** (`ddl-auto=validate`), **Virtual Threads** (`spring.threads.virtual.enabled=true`) e tratamento de erros em **ProblemDetail (RFC 9457)**.
 3. **Tutorial e artefatos de processo (`tutorial/` e `docs/`)**: roteiro passo a passo em português conectado ao issue tracker local em Markdown (`docs/specs/`, `docs/tickets/`, `docs/decisions/`).
 
@@ -16,8 +16,8 @@ O repositório combina três pilares no mesmo workspace para que você possa est
 
 | Caminho | Papel no monorepo | Detalhes verificados |
 | --- | --- | --- |
-| `.opencode/skills/` | Ponto de descoberta de skills do OpenCode / T3 Code | Neste workspace, é uma **Junction** do Windows apontando para `mattpocock-skills/` (40 diretórios visíveis; ignorada no `.gitignore` e recriada após o clone) |
-| `mattpocock-skills/` | Fonte canônica das skills traduzidas em PT-BR | 40 pastas de skills em nível único (ex.: `tdd/`, `to-spec/`, `to-tickets/`, `code-review/`, `implement/`) |
+| `.opencode/skills/` | Ponto de descoberta de skills do OpenCode / T3 Code | Neste workspace, é uma **Junction** do Windows apontando para `mattpocock-skills/` (36 diretórios visíveis; ignorada no `.gitignore` e recriada após o clone) |
+| `mattpocock-skills/` | Fonte canônica das skills traduzidas em PT-BR | 36 pastas de skills em nível único (ex.: `tdd/`, `to-spec/`, `to-tickets/`, `code-review/`, `implement/`) |
 | `app/` | Aplicação laboratório Java 25 / Spring Boot 4.2.0 | Projeto Gradle `eventos` com `gradlew` / `gradlew.bat`, Flyway (`V1`, `V2`), H2 em memória e suíte de testes |
 | `docs/` | Artefatos locais de engenharia e issue tracker | Contém `agents/issue-tracker.md`, `decisions/`, `specs/` e `tickets/` |
 | `tutorial/` | Guia modular com exemplo vivo | 5 capítulos progressivos (`00-visao-geral.md` até `04-catalogo-completo-todas-as-skills.md`) |
@@ -60,7 +60,7 @@ New-Item -ItemType Junction -Path .opencode\skills -Target (Resolve-Path mattpoc
 mkdir -p .opencode && ln -s ../mattpocock-skills .opencode/skills
 ```
 
-3. Confirme no terminal (a partir da raiz) que `.opencode/skills/` expõe todas as **40** pastas de skills:
+3. Confirme no terminal (a partir da raiz) que `.opencode/skills/` expõe todas as **36** pastas de skills:
 
 ```powershell
 # PowerShell (Windows)
@@ -132,7 +132,7 @@ Erros de validação, domínio, conflito de estoque (`409`), reserva expirada (`
 | 01 | [`01-setup-e-arquitetura.md`](tutorial/01-setup-e-arquitetura.md) | Setup do JDK 25 e Gradle Wrapper, execução dos testes, camadas e schema Flyway |
 | 02 | [`02-fluxo-principal-ponta-a-ponta.md`](tutorial/02-fluxo-principal-ponta-a-ponta.md) | Fluxo completo ponta a ponta com as skills, da ideia e spec até implementação e revisão |
 | 03 | [`03-evoluindo-a-app-exercicios.md`](tutorial/03-evoluindo-a-app-exercicios.md) | Missões práticas guiadas sobre a Plataforma de Eventos e Ingressos |
-| 04 | [`04-catalogo-completo-todas-as-skills.md`](tutorial/04-catalogo-completo-todas-as-skills.md) | Catálogo completo das 40 skills traduzidas com descrição e exemplos de uso |
+| 04 | [`04-catalogo-completo-todas-as-skills.md`](tutorial/04-catalogo-completo-todas-as-skills.md) | Catálogo completo das 36 skills traduzidas com descrição e exemplos de uso |
 
 ### Documentação de processo e engenharia (`docs/`)
 
@@ -199,9 +199,9 @@ A saída esperada deve indicar `LinkType : Junction` e `Target` apontando para o
 
 ## Créditos
 
-Todas as 40 skills traduzidas neste repositório são adaptações para português do Brasil do trabalho original de **Matt Pocock**:
+Todas as 36 skills traduzidas neste repositório são adaptações para português do Brasil do trabalho original de **Matt Pocock**:
 
-- Repositório upstream: [github.com/mattpocock/skills](https://github.com/mattpocock/skills) (referência sincronizada no commit `b2fb44151ea2afdfc7a15b5928eff495285e2dc4`)
+- Repositório upstream: [github.com/mattpocock/skills](https://github.com/mattpocock/skills) (referência sincronizada no commit `688f28b1fffc493a91d0d92f4a41ec1a8a853194`)
 - Guia e taxonomia original: [aihero.dev/skills](https://www.aihero.dev/skills)
 
 ## Licença

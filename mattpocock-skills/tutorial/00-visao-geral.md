@@ -52,7 +52,7 @@ A raiz contém estas entradas. Os nomes abaixo foram lidos da raiz do monorepo, 
 | Entrada | Tipo | Propósito |
 | --- | --- | --- |
 | `app/` | diretório | Projeto Java de exemplo (Plataforma de Eventos e Ingressos). |
-| `mattpocock-skills/` | diretório | As 40 skills traduzidas. Cada subpasta é uma skill. |
+| `mattpocock-skills/` | diretório | As 36 skills traduzidas. Cada subpasta é uma skill. |
 | `.opencode/` | diretório | Configuração local do agente. Contém apenas a junção `skills`. |
 | `.opencode/skills/` | junção | Ponto de descoberta de skills do OpenCode; aponta para `mattpocock-skills/`. |
 | `docs/` | diretório | Artefatos de processo: `specs/`, `tickets/` e `decisions/`. |
@@ -77,7 +77,7 @@ matt-skills-ptbr/
 │   ├── decisions/
 │   ├── specs/
 │   └── tickets/
-├── mattpocock-skills/      (40 pastas de skills)
+├── mattpocock-skills/      (36 pastas de skills)
 ├── tutorial/
 ├── .gitignore
 ├── .tmp-inventory.json          (temporário, ignorado)
@@ -140,18 +140,17 @@ Algumas skills guardam apoio em arquivos separados. A skill `tdd` tem `tests.md`
 
 O ID da skill vem do nome da pasta, não do campo `name`. Por isso os nomes das pastas são `kebab-case` em inglês: `to-spec`, `code-review`, `writing-for-agents`. O `name` é apenas o rótulo de exibição.
 
-### As 40 skills traduzidas
+### As 36 skills traduzidas
 
-São 40 pastas diretamente dentro de `mattpocock-skills/`. Elas ficam em um único nível; os grupos abaixo são uma classificação funcional, não subdiretórios no disco.
+São 36 pastas diretamente dentro de `mattpocock-skills/`. Elas ficam em um único nível; os grupos abaixo são uma classificação funcional, não subdiretórios no disco.
 
 | Grupo funcional | Qtd. | O que o grupo cobre |
 | --- | --- | --- |
 | Engenharia | 20 | Desenvolvimento, revisão, design de codebase, modelagem de domínio, specs e tickets. |
 | Em progresso (`in-progress`) | 9 | Escrita, entrega contínua de software, configuração de ambientes e documentação. |
-| Utilitários (`misc`) | 4 | Guardrails de git, migração de asserções, scaffold de exercícios, hooks de commit. |
 | Produtividade | 7 | Entrevistas, questionários, ensino, repasse de contexto e escrita para agentes. |
 
-A soma fecha em 40. Se você contar as pastas no disco, deve encontrar o mesmo número.
+A soma fecha em 36. Se você contar as pastas no disco, deve encontrar o mesmo número.
 
 Os nomes, agrupados pela mesma classificação:
 
@@ -166,13 +165,9 @@ to-spec                   to-tickets                triage
 wayfinder                 wizard
 
 Em progresso (9)
-chief-of-staff            claude-handoff            loop-me
+claude-handoff            ea                        loop-me
 perfect-docs              setup-ts-deep-modules     software-factory
 writing-beats             writing-fragments         writing-shape
-
-Utilitários (4)
-git-guardrails-claude-code  migrate-to-shoehorn     scaffold-exercises
-setup-pre-commit
 
 Produtividade (7)
 grill-me                  grilling                  handoff
@@ -235,7 +230,7 @@ No disco, liste as pastas vistas pelo agente:
 Get-ChildItem .opencode\skills -Directory | Select-Object -ExpandProperty Name
 ```
 
-A lista deve trazer os 40 nomes da seção 3. Se alguma pasta estiver faltando, verifique a junção antes de suspeitar da skill.
+A lista deve trazer os 36 nomes da seção 3. Se alguma pasta estiver faltando, verifique a junção antes de suspeitar da skill.
 
 Junto ao agente, há duas formas de observar o que foi carregado:
 
@@ -334,7 +329,7 @@ Os capítulos formam uma sequência. Leitura vem antes de prática, e a referên
 | [`01-setup-e-arquitetura.md`](01-setup-e-arquitetura.md) | Leitura + verificação | Faz o projeto subir e mostra as camadas da app antes de qualquer mudança. |
 | [`02-fluxo-principal-ponta-a-ponta.md`](02-fluxo-principal-ponta-a-ponta.md) | Leitura + prática guiada | Percorre um ciclo completo de trabalho com as skills, da ideia à entrega. |
 | [`03-evoluindo-a-app-exercicios.md`](03-evoluindo-a-app-exercicios.md) | Prática | Três missões para aplicar o método sobre a Plataforma de Eventos e Ingressos. |
-| [`04-catalogo-completo-todas-as-skills.md`](04-catalogo-completo-todas-as-skills.md) | Referência | Cataloga as 40 skills com descrição e prompts de exemplo. |
+| [`04-catalogo-completo-todas-as-skills.md`](04-catalogo-completo-todas-as-skills.md) | Referência | Cataloga as 36 skills com descrição e prompts de exemplo. |
 
 A ordem recomendada é a da tabela. O capítulo 01 depende deste mapa. O capítulo 02 depende da app funcionando. O capítulo 03 depende do fluxo do capítulo 02. O capítulo 04 você consulta quando precisar, sem precisar ler de ponta a ponta.
 
@@ -354,7 +349,7 @@ Você já tem um codebase e quer aplicar o método nele.
 
 Copie apenas:
 
-- `mattpocock-skills/` — as 40 skills traduzidas.
+- `mattpocock-skills/` — as 36 skills traduzidas.
 - A configuração de descoberta de skills do seu agente — por exemplo, no OpenCode, faça `.opencode/skills` apontar para essa pasta ou coloque as skills nesse diretório.
 
 Não copie `app/`. A aplicação de eventos é o laboratório deste tutorial; ela não faz parte do pacote de skills e não tem valor no seu projeto. Não copie `tutorial/`, `docs/`, `.tmp-mattpocock-skills/` nem `.tmp-inventory.json` — o primeiro é o roteiro, os outros são artefatos temporários.

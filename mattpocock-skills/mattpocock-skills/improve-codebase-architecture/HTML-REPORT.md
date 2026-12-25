@@ -39,7 +39,7 @@ Nome do repositório, data e uma legenda compacta: caixa sólida = module, linha
 
 ## Card do candidato
 
-Os diagramas carregam o peso. A prosa é escassa, simples, e usa os termos do glossário (da skill `/codebase-design`) sem cerimônia.
+Os diagramas carregam o peso. A prosa é escassa, simples, e usa os termos do glossário (da skill `codebase-design`) sem cerimônia.
 
 Cada candidato é um `<article>`:
 
@@ -105,7 +105,7 @@ Um card maior. Nome do candidato, uma frase sobre o porquê, link âncora para s
 
 ## Tom
 
-Inglês simples, conciso, mas os substantivos e verbos arquiteturais vêm direto da skill `/codebase-design`. Concisão não é desculpa para desviar.
+Inglês simples, conciso, mas os substantivos e verbos arquiteturais vêm direto da skill `codebase-design`. Concisão não é desculpa para desviar.
 
 **Use exatamente:** module, interface, implementation, depth, deep, shallow, seam, adapter, leverage, locality.
 
@@ -120,4 +120,4 @@ Inglês simples, conciso, mas os substantivos e verbos arquiteturais vêm direto
 
 **Bullets de ganhos** nomeiam o ganho em termos do glossário: *"locality: bugs concentrate in one module"*, *"leverage: one interface, N call sites"*, *"interface shrinks; implementation absorbs the wrappers"*. Não escreva *"easier to maintain"* nem *"cleaner code"*, porque esses termos não estão no glossário e não merecem seu lugar.
 
-Sem hesitação, sem enrolação, sem "it's worth noting that...". Se uma frase pode ser um bullet, faça-a um bullet. Se um bullet pode ser cortado, corte-o. Se um termo não está no glossário de `/codebase-design`, recorra a um que esteja antes de inventar um novo.
+Sem hesitação, sem enrolação, sem "it's worth noting that...". Se uma frase pode ser um bullet, faça-a um bullet. Se um bullet pode ser cortado, corte-o. Se um termo não está no glossário de `codebase-design`, recorra a um que esteja antes de inventar um novo.

@@ -51,7 +51,7 @@ Para cada candidato, renderize um card com:
 
 Termine o relatório com uma seção **Recomendação principal (Top recommendation)**: qual candidato você atacaria primeiro e por quê.
 
-**Use o vocabulário de GLOSSARY.md para o domínio, e o vocabulário de `/codebase-design` para a arquitetura.** Se `GLOSSARY.md` define "Order", fale sobre "o módulo de intake de Order", não "o FooBarHandler", e não "o serviço de Order".
+**Use o vocabulário de GLOSSARY.md para o domínio, e o vocabulário da skill `codebase-design` para a arquitetura.** Se `GLOSSARY.md` define "Order", fale sobre "o módulo de intake de Order", não "o FooBarHandler", e não "o serviço de Order".
 
 **Conflitos com ADR**: se um candidato contradisser um ADR existente, só o apresente quando a fricção for real o bastante para justificar revisitar o ADR. Marque-o claramente no card (ex.: um aviso em destaque: _"contradiz ADR-0007, mas vale reabrir porque..."_). Não liste todo refactor teórico que um ADR proíbe.
 

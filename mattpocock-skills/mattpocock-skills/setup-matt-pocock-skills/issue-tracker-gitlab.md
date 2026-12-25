@@ -10,7 +10,7 @@ Issues e specs deste repositório vivem como issues do GitLab. Use a CLI [`glab`
 - **Comentar em uma issue**: `glab issue note <number> --message "..."`. O GitLab chama comentários de "notes".
 - **Aplicar / remover labels**: `glab issue update <number> --label "..."` / `--unlabel "..."`. Várias labels podem ser separadas por vírgula ou repetindo a flag.
 - **Fechar**: `glab issue close <number>`. `glab issue close` não aceita um comentário de encerramento, então poste a explicação primeiro com `glab issue note <number> --message "..."`, depois feche.
-- **Merge requests**: O GitLab chama PRs de "merge requests". Use `glab mr create`, `glab mr view`, `glab mr note`, etc., na mesma forma que `gh pr ...`, com `mr` no lugar de `pr` e `note`/`--message` no lugar de `comment`/`--body`.
+- **Merge requests**: O GitLab chama PRs de "merge requests". Use `glab mr create`, `glab mr view`, `glab mr note create`, etc.: `gh pr ...` com `mr` no lugar de `pr`, e `note create --message` no lugar de `comment --body`.
 
 Infira o repositório de `git remote -v`; o `glab` faz isso automaticamente quando executado dentro de um clone.
 
@@ -22,7 +22,7 @@ Quando definido como `yes`, os MRs passam pelas mesmas labels e estados que as i
 
 - **Ler um MR**: `glab mr view <number> --comments` e `glab mr diff <number>` para o diff.
 - **Listar MRs externos para triage**: `glab mr list -O json`, depois mantenha apenas os MRs cujo autor não é membro/proprietário do projeto (o MR de um contribuidor, não trabalho em andamento de um mantenedor).
-- **Comentar / rotular / fechar**: `glab mr note`, `glab mr update --label`/`--unlabel`, `glab mr close`.
+- **Comentar / rotular / fechar**: `glab mr note create`, `glab mr update --label`/`--unlabel`, `glab mr close`.
 
 Ao contrário do GitHub, o GitLab numera issues e MRs separadamente, então `#42` é inequívoco uma vez que você saiba qual superfície o mantenedor quer dizer.
 
@@ -43,4 +43,4 @@ Usadas por `/wayfinder`. O **mapa** é uma única issue com issues **filhas** co
 - **Bloqueio**: o **link de bloqueio nativo** do GitLab, a representação canônica e visível na UI. Adicione-o com a quick action `/blocked_by #<n>`, postada como uma note (`glab issue note <child> --message "/blocked_by #<blocker>"`). Links de bloqueio nativos são uma feature Premium/Ultimate; no tier gratuito (ou onde indisponível), recorra a uma linha `Blocked by: #<n>, #<n>` no topo da descrição. Um ticket está desbloqueado quando cada bloqueador está fechado.
 - **Consulta de fronteira**: liste os filhos do mapa com `glab api projects/:id/issues/<map>/links`, mantendo issues abertas que carreguem uma label `wayfinder:<type>`; descarte qualquer uma com um bloqueador aberto: um link nativo `blocked_by` para uma issue aberta (`glab api projects/:id/issues/<child-iid>/links`), ou uma issue aberta na linha `Blocked by`, ou um responsável; o primeiro na ordem do mapa vence.
 - **Reivindicar**: `glab issue update <n> --assignee @me`, a primeira escrita da sessão.
-- **Resolver**: `glab issue note <n> --message "<answer>"`, depois `glab issue close <n>`, depois acrescente um ponteiro de contexto (gist + link) às Decisions-so-far do mapa.
+- **Resolver**: `glab issue note <n> --message "<answer>"`, depois `glab issue close <n>`, depois adicione um ponteiro de contexto (gist + link) sob o título `## Decisions so far` do mapa.

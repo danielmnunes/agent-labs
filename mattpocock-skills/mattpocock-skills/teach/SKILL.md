@@ -94,6 +94,8 @@ As lições devem ser projetadas em torno de uma skill que o usuário vai aprend
 
 O conhecimento deve primeiro ser reunido de recursos confiáveis. Use `RESOURCES.md` para acompanhá-los. As lições devem ser salpicadas de citações: links para recursos externos que sustentem qualquer alegação feita. Isso aumenta a confiabilidade da lição.
 
+Cite apenas URLs que você abriu nesta sessão.
+
 Para adquirir conhecimento, a dificuldade é o inimigo. Ela come a memória de trabalho de que você precisa para entender.
 
 ## Skills

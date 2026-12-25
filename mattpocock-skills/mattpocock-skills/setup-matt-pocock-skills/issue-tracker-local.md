@@ -27,4 +27,4 @@ Usadas por `/wayfinder`. O **mapa** é um arquivo com um arquivo **filho** por t
 - **Bloqueio**: uma linha `Blocked by: NN, NN` perto do topo. Um ticket está desbloqueado quando cada arquivo que ele lista está `resolved`.
 - **Fronteira**: varra `.scratch/<effort>/issues/` em busca de arquivos abertos, desbloqueados e não reivindicados; o primeiro por número vence.
 - **Reivindicar**: defina `Status: claimed` e salve antes de qualquer trabalho.
-- **Resolver**: acrescente a resposta sob um título `## Answer`, defina `Status: resolved`, depois acrescente um ponteiro de contexto (gist + link) às Decisions-so-far do mapa em `map.md`.
+- **Resolver**: acrescente a resposta sob um título `## Answer`, defina `Status: resolved`, depois adicione um ponteiro de contexto (gist + link) sob o título `## Decisions so far` em `map.md`.

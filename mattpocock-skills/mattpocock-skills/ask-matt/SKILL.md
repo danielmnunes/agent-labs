@@ -10,7 +10,7 @@ Você não lembra de todas as skills, então pergunte.
 
 Antes de afirmar o que uma skill faz ou recomendar pular um passo, leia o SKILL.md daquela skill: os resumos aqui servem apenas para orientação.
 
-Um **fluxo** é um caminho pelas skills. A maioria dos caminhos corre ao longo de um **fluxo principal**, e duas **rampas de entrada** se juntam a ele. Todo o resto é standalone, ou uma camada de vocabulário que roda por baixo.
+Um **fluxo** é um caminho pelas skills. A maioria dos caminhos corre ao longo de um **fluxo principal**, e três **rampas de entrada** se juntam a ele. Todo o resto é standalone, ou uma camada de vocabulário que roda por baixo.
 
 ## O fluxo principal: ideia → entrega
 

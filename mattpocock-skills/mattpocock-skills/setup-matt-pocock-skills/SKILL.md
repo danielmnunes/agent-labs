@@ -22,7 +22,7 @@ Olhe o repositório atual para entender seu estado inicial. Leia o que existir; 
 
 - `git remote -v` e `.git/config`: isto é um repositório GitHub? Qual?
 - `AGENTS.md` e `CLAUDE.md` na raiz do repositório: algum existe? Já há uma seção `## Agent skills` em algum deles?
-- `GLOSSARY.md` e `GLOSSARY-MAP.md` na raiz do repositório, e os legados `CONTEXT.md` / `CONTEXT-MAP.md`. Se um arquivo legado existir, ofereça-se para fazer `git mv` dele para seu nome `GLOSSARY` e reescrever esses nomes em `docs/agents/domain.md`.
+- `GLOSSARY.md` e `GLOSSARY-MAP.md` na raiz do repositório, e os legados `CONTEXT.md` / `CONTEXT-MAP.md`. Se um arquivo legado existir e for um glossário de termos de domínio (e não, por exemplo, o arquivo de contexto do agente para o qual o `CLAUDE.md` aponta), ofereça-se para fazer `git mv` dele para seu nome `GLOSSARY` e reescrever esses nomes em `docs/agents/domain.md`.
 - `docs/adr/` e quaisquer diretórios `src/*/docs/adr/`
 - `docs/agents/`: a saída anterior desta skill já existe?
 - `.scratch/`: um sinal de que uma convenção de issue tracker em markdown local já está em uso

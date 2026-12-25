@@ -49,6 +49,10 @@ Quando o usuário usar um termo que conflita com a linguagem existente em `GLOSS
 
 Quando o usuário usar termos vagos ou sobrecarregados, proponha um termo canônico preciso. "Você está dizendo 'account': quer dizer o Customer ou o User? São coisas diferentes."
 
+### Qualifique substantivos genéricos
+
+Quando um substantivo genérico (action, event, status, type) significaria duas coisas em um mesmo contexto, **qualifique-o** com o conceito que é dono dele: **Message Action**, não **Action**. Entre contextos diferentes, deixe-o sem qualificação: o contexto já o **qualifica**.
+
 ### Discuta cenários concretos
 
 Quando relações de domínio estiverem em discussão, faça teste de estresse com cenários específicos. Invente cenários que sondem casos de borda e forcem o usuário a ser preciso sobre as fronteiras entre conceitos.

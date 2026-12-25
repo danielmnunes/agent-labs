@@ -27,4 +27,4 @@ Cada rodada que o usuário responde remodela a árvore: decisões resolvidas emp
 
 Encontrar _fatos_ é seu trabalho, nunca o do usuário. Quando uma pergunta da fronteira precisar de um fato do ambiente (sistema de arquivos, ferramentas, etc.), despache um subagente com uma janela de contexto nova para encontrá-lo; não pergunte ao usuário algo que você poderia procurar por conta própria. As _decisões_ são do usuário: apresente cada uma a ele e aguarde.
 
-A sessão termina quando a fronteira estiver vazia: cada ramo da árvore de design visitado, nada deixado silenciosamente presumido. Não aja sobre isso até o usuário confirmar que vocês chegaram a um entendimento compartilhado.
+A sessão termina quando a fronteira estiver vazia: cada ramo da árvore de design visitado, cada fato verificado, nada deixado silenciosamente presumido. Não aja sobre isso até o usuário confirmar que vocês chegaram a um entendimento compartilhado.
