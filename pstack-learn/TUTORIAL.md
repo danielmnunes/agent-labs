@@ -1,6 +1,6 @@
 # Tutorial pstack no java-app
 
-O app fica em `java-app/`. É Spring Boot 4.1.2, Java 25 e Gradle. A classe `JavaAppApplication` responde `GET /` com o texto `Hello from java-app` na porta 8080. Para subir: `java-app\gradlew.bat bootRun`.
+O app fica em `java-app/`. É Spring Boot 4.2.1, Java 25 e Gradle. A classe `JavaAppApplication` responde `GET /` com o texto `Hello from java-app` na porta 8080. Para subir: `java-app\gradlew.bat bootRun`.
 
 Abra um chat novo nesta pasta, com o workspace confiável. No menu `/`, escolha o comando em inglês e cole o prompt em português.
 

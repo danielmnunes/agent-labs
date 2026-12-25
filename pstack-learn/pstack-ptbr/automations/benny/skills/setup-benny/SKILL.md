@@ -1,39 +1,39 @@
 ---
 name: setup-benny
-description: Configure Benny and prepare its triage and repro automations. Use when installing Benny or changing its Slack, tracker, repository, routing, control, model, or budget settings.
+description: Configure o Benny e prepare as automações de triagem e de reprodução. Use ao instalar o Benny ou ao mudar as configurações de Slack, tracker, repositório, roteamento, controle, modelo ou orçamento.
 disable-model-invocation: true
 ---
 
-# Set up Benny
+# Configurar o Benny
 
-Benny ships as a dormant automation pack inside pstack. The plugin manifest exposes only pstack's normal skill root; this file and the two operational files are not slash skills.
+O Benny vem como um pacote de automação inativo dentro do pstack. O manifesto do plugin expõe apenas a raiz normal de skills do pstack; este arquivo e os dois arquivos operacionais não são slash skills.
 
-The human enters setup by pointing Cursor at the pack's `FOR_AGENTS.md`. The bootstrap flow copies the whole pack into the target repository, then reads this file directly at `.cursor/automations/benny/skills/setup-benny/SKILL.md`.
+A pessoa entra no setup apontando o Cursor para o `FOR_AGENTS.md` do pacote. O fluxo de bootstrap copia o pacote inteiro para o repositório de destino e depois lê este arquivo diretamente em `.cursor/automations/benny/skills/setup-benny/SKILL.md`.
 
-Benny needs external configuration and two live Cursor automations.
+O Benny precisa de configuração externa e de duas Cursor automations ativas.
 
-Do not create or update an automation until the user explicitly asks. Never put a secret value in plugin files, prompts, or committed configuration.
+Não crie nem atualize uma automação até o usuário pedir explicitamente. Nunca coloque um valor secreto em arquivos de plugin, prompts ou configuração commitada.
 
-## 1. Copy the pack and enable shared pstack skills
+## 1. Copie o pacote e habilite as skills compartilhadas do pstack
 
-Do this before asking for Benny configuration and before invoking the built-in `/automate` skill.
+Faça isto antes de pedir a configuração do Benny e antes de invocar a skill embutida `/automate`.
 
-Ask which repository will run the automations. The source pack is the directory containing `FOR_AGENTS.md`. The destination is `<target-repository>/.cursor/automations/benny/`.
+Pergunte qual repositório vai rodar as automações. O pacote de origem é o diretório que contém o `FOR_AGENTS.md`. O destino é `<target-repository>/.cursor/automations/benny/`.
 
-Merge the entire source pack into the destination:
+Mescle o pacote de origem inteiro no destino:
 
-1. Create the destination when it is absent.
-2. Copy every source file to the same relative path.
-3. Preserve destination-only files. Never delete unrelated files during install or refresh.
-4. Keep user-owned configuration, feature maps, and routing maps outside the destination. Never overwrite them.
-5. When an existing source-managed file differs, inspect the diff and merge without discarding local edits. If ownership is ambiguous, stop and ask before replacing it.
-6. Verify that the destination contains `FOR_AGENTS.md`, this setup file, both operational files, their references, and the templates.
+1. Crie o destino se ele não existir.
+2. Copie cada arquivo de origem para o mesmo caminho relativo.
+3. Preserve os arquivos que só existem no destino. Nunca apague arquivos não relacionados durante a instalação ou a atualização.
+4. Mantenha configuração do usuário, mapas de funcionalidades e mapas de roteamento fora do destino. Nunca os sobrescreva.
+5. Quando um arquivo gerenciado pela origem for diferente, inspecione o diff e mescle sem descartar edições locais. Se a posse for ambígua, pare e pergunte antes de substituí-lo.
+6. Verifique que o destino contém o `FOR_AGENTS.md`, este arquivo de setup, os dois arquivos operacionais, as referências deles e os templates.
 
-If this file is already being read from the target destination, treat the copy as complete and run the same verification before continuing.
+Se este arquivo já estiver sendo lido no destino, considere a cópia concluída e rode a mesma verificação antes de continuar.
 
-Add pstack to the target repository's `.cursor/settings.json`. If the file or `.cursor` directory does not exist, create it.
+Adicione o pstack ao `.cursor/settings.json` do repositório de destino. Se o arquivo ou o diretório `.cursor` não existir, crie-o.
 
-Merge this entry into the existing JSON or JSONC:
+Mescle esta entrada no JSON ou JSONC existente:
 
 ```json
 {
@@ -43,9 +43,9 @@ Merge this entry into the existing JSON or JSONC:
 }
 ```
 
-Preserve every unrelated top-level setting and every other plugin entry. If `plugins.pstack` already exists, change only its `enabled` value. Preserve comments and valid JSONC syntax when the file uses JSONC. Validate the file after editing it.
+Preserve toda configuração de primeiro nível não relacionada e todas as outras entradas de plugin. Se `plugins.pstack` já existir, mude apenas o valor de `enabled`. Preserve comentários e a sintaxe JSONC válida quando o arquivo usar JSONC. Valide o arquivo depois de editá-lo.
 
-Reload the target project or start a fresh agent rooted there. Verify that these shared pstack skills resolve from project scope:
+Recarregue o projeto de destino ou inicie um agente novo com raiz nele. Verifique que estas skills compartilhadas do pstack resolvem a partir do escopo do projeto:
 
 - `why`
 - `tdd`
@@ -57,209 +57,209 @@ Reload the target project or start a fresh agent rooted there. Verify that these
 - `principle-fix-root-causes`
 - `principle-prove-it-works`
 
-Do not count a skill loaded from the current session or a user-scoped plugin. The check must show that a fresh agent in the target repository receives pstack through project settings.
+Não conte uma skill carregada da sessão atual nem de um plugin no escopo do usuário. A checagem precisa mostrar que um agente novo no repositório de destino recebe o pstack pelas configurações do projeto.
 
-If project-scoped plugin installation is unavailable or any shared dependency does not resolve, stop and explain the failure.
+Se a instalação de plugin no escopo do projeto não estiver disponível ou alguma dependência compartilhada não resolver, pare e explique a falha.
 
-The Benny files are read directly from `.cursor/automations/benny/`. Do not add that directory to a plugin manifest or expect its `SKILL.md` files to appear in the slash-skill list.
+Os arquivos do Benny são lidos diretamente de `.cursor/automations/benny/`. Não adicione esse diretório a um manifesto de plugin nem espere que os arquivos `SKILL.md` dele apareçam na lista de slash skills.
 
-Tell the user that `.cursor/settings.json`, `.cursor/automations/benny/`, and any referenced secret-free configuration must be committed before either automation is enabled. Do not commit them unless the user asks.
+Diga ao usuário que `.cursor/settings.json`, `.cursor/automations/benny/` e qualquer configuração sem segredos referenciada precisam ser commitados antes de habilitar qualquer uma das automações. Não faça commit deles a menos que o usuário peça.
 
-Once this check passes, live automation prompts may read the committed operational files by their stable repository-relative paths. They must not embed a plugin cache path or copy the file contents.
+Depois que esta checagem passar, os prompts das automações ativas podem ler os arquivos operacionais commitados pelos caminhos estáveis relativos ao repositório. Eles não devem embutir um caminho de cache de plugin nem copiar o conteúdo dos arquivos.
 
-## 2. Adapt the configuration
+## 2. Adapte a configuração
 
-Open these copied examples:
+Abra estes exemplos copiados:
 
 - `../../templates/configuration.example.yaml`
 - `../reproduce-and-fix-issues/references/feature-map.example.md`
 
-Create user-owned copies outside `.cursor/automations/benny/`. These are configuration files, not pack files. Example locations:
+Crie cópias do usuário fora de `.cursor/automations/benny/`. São arquivos de configuração, não arquivos do pacote. Exemplos de local:
 
-- Project config, such as `.cursor/benny/configuration.yaml`
-- Project feature map, such as `.cursor/benny/feature-map.md`
-- Project routing map, such as `.cursor/benny/routing.md`
-- User config, such as `~/.config/benny/configuration.yaml`
-- User feature map, such as `~/.config/benny/feature-map.md`
+- Configuração do projeto, como `.cursor/benny/configuration.yaml`
+- Mapa de funcionalidades do projeto, como `.cursor/benny/feature-map.md`
+- Mapa de roteamento do projeto, como `.cursor/benny/routing.md`
+- Configuração do usuário, como `~/.config/benny/configuration.yaml`
+- Mapa de funcionalidades do usuário, como `~/.config/benny/feature-map.md`
 
-Fill one feature-map section for every user-facing feature the automation may reproduce. Keep it at the user point of view. Do not freeze implementation details or current code paths in the map.
+Preencha uma seção do mapa para cada funcionalidade voltada ao usuário que a automação possa reproduzir. Mantenha o ponto de vista do usuário. Não congele detalhes de implementação nem caminhos de código atuais no mapa.
 
-Do not edit the copied examples. Pack refreshes may update source-managed files after conflict review, but they must never touch the user-owned copies.
+Não edite os exemplos copiados. Atualizações do pacote podem alterar arquivos gerenciados pela origem depois da revisão de conflitos, mas nunca podem tocar nas cópias do usuário.
 
-Prefer committed, secret-free files in the target repository when a fresh automation checkout must read them. Otherwise paraphrase the required values into the live prompt. Reference a repository file only after the built-in `/automate` skill confirms that the file is committed in the repository where the automation runs.
+Prefira arquivos commitados e sem segredos no repositório de destino quando um checkout novo da automação precisar lê-los. Caso contrário, parafraseie os valores necessários no prompt ativo. Só referencie um arquivo do repositório depois que a skill embutida `/automate` confirmar que ele está commitado no repositório onde a automação roda.
 
-Use stable repository-relative paths for committed pack and configuration files. Never reference the plugin source directory or a plugin cache path from a live automation.
+Use caminhos estáveis relativos ao repositório para o pacote e os arquivos de configuração commitados. Nunca referencie o diretório de origem do plugin nem um caminho de cache de plugin a partir de uma automação ativa.
 
-## 3. Fill the required choices
+## 3. Preencha as escolhas obrigatórias
 
-Ask for or confirm:
+Pergunte ou confirme:
 
-- Source Slack channel ID
-- Optional operations or status channel ID
-- Repository URL and default branch
-- Triage identity or Slack user ID
-- Issue tracker type, team, project, labels, and intake status
-- Tracker adapter skill or MCP actions
-- Optional routing map path
-- Required control skill name
-- Required user-facing feature-map path
-- Status emoji strings
-- Pull request URL format
-- Polling and effort budgets
-- Model slug for triage, repro, code work, and media review
+- ID do canal de origem do Slack
+- ID do canal de operações ou de status (opcional)
+- URL do repositório e branch padrão
+- Identidade de triagem ou ID de usuário do Slack
+- Tipo de issue tracker, time, projeto, labels e status de entrada
+- Skill adaptadora do tracker ou ações MCP
+- Caminho do mapa de roteamento (opcional)
+- Nome da skill de controle (obrigatório)
+- Caminho do mapa de funcionalidades voltadas ao usuário (obrigatório)
+- Textos de status com emoji
+- Formato de URL de pull request
+- Orçamentos de polling e de esforço
+- Slug de modelo para triagem, reprodução, código e revisão de mídia
 
-Use only model slugs shown as available in the user's Cursor model picker or supported model list. Do not guess a slug and do not carry over a private default.
+Use apenas slugs de modelo que apareçam como disponíveis no seletor de modelos do Cursor do usuário ou na lista de modelos suportados. Não adivinhe um slug nem carregue um padrão privado.
 
-The source channel, triage identity, repository, tracker adapter, control skill, and feature map must be explicit. Fail setup if any required value stays ambiguous.
+O canal de origem, a identidade de triagem, o repositório, o adaptador do tracker, a skill de controle e o mapa de funcionalidades precisam ser explícitos. Falhe o setup se algum valor obrigatório continuar ambíguo.
 
-Use pstack's `unslop` skill on the final automation names, descriptions, and prompt shims before saving them.
+Use a skill `unslop` do pstack nos nomes, descrições e shims de prompt finais das automações antes de salvá-los.
 
-## 4. Check integration capabilities
+## 4. Verifique as capacidades de integração
 
-The triage automation needs:
+A automação de triagem precisa de:
 
-- Read access to the configured source Slack channel and its threads
-- Thread-reply access in that channel
-- Attachment metadata and file download access when reports include media
-- Search, read, create, and update access through the configured issue-tracker adapter
+- Acesso de leitura ao canal de origem do Slack configurado e às threads dele
+- Acesso de resposta em thread nesse canal
+- Acesso aos metadados de anexos e ao download de arquivos quando os relatos incluírem mídia
+- Acesso de busca, leitura, criação e atualização pelo adaptador de issue tracker configurado
 
-The repro automation needs:
+A automação de reprodução precisa de:
 
-- Read access to the source thread
-- Thread-reply access in the source channel
-- Optional post and edit access in the configured operations channel
-- Repository read and history access
-- A pull request action that can open a draft pull request
-- The configured control-adapter skill
+- Acesso de leitura à thread de origem
+- Acesso de resposta em thread no canal de origem
+- Acesso opcional de postagem e edição no canal de operações configurado
+- Acesso de leitura ao repositório e ao histórico
+- Uma ação de pull request capaz de abrir um pull request em draft
+- A skill de adaptador de controle configurada
 
-Prefer configured Cursor Slack actions for reads and posts. The optional `BENNY_SLACK_BOT_TOKEN` may fill a narrow gap such as editing one operations status message or downloading an attachment. Store the value in a secret manager or environment, not in YAML.
+Prefira as ações de Slack configuradas no Cursor para leituras e postagens. O `BENNY_SLACK_BOT_TOKEN`, opcional, pode cobrir uma lacuna estreita, como editar uma mensagem de status de operações ou baixar um anexo. Guarde o valor em um gerenciador de segredos ou no ambiente, não em YAML.
 
-Do not use undocumented integration endpoints.
+Não use endpoints de integração não documentados.
 
-## 5. Prepare the routing map
+## 5. Prepare o mapa de roteamento
 
-If the user wants reroutes or owner pings:
+Se o usuário quiser redirecionamentos ou pings de dono:
 
-1. Copy `../triage-issue-reports/references/routing.example.md` outside `.cursor/automations/benny/`.
-2. Replace every placeholder with public or organization-local values.
-3. Keep owner pings off by default.
-4. Allow a ping only for a configured feature owner or a confirmed likely regression author.
+1. Copie `../triage-issue-reports/references/routing.example.md` para fora de `.cursor/automations/benny/`.
+2. Substitua cada marcador por valores públicos ou locais da organização.
+3. Mantenha os pings de dono desligados por padrão.
+4. Permita um ping apenas para um dono de funcionalidade configurado ou um autor provável e confirmado da regressão.
 
-If no routing map is configured, triage may classify a report but must not guess a destination or owner.
+Se nenhum mapa de roteamento estiver configurado, a triagem pode classificar um relato, mas não deve adivinhar destino nem dono.
 
-## 6. Verify the control adapter
+## 6. Verifique o adaptador de controle
 
-Read `../reproduce-and-fix-issues/references/control-adapter.md` and the user's completed feature map.
+Leia `../reproduce-and-fix-issues/references/control-adapter.md` e o mapa de funcionalidades preenchido pelo usuário.
 
-Confirm that the named skill can:
+Confirme que a skill nomeada consegue:
 
-- Bring up the target app
-- Navigate every mapped feature through the real UI
-- Exercise mapped states through declared adapter actions
-- Inspect state without forcing the result
-- Capture screenshots
-- Start and stop a recording
-- Clean up its processes and temporary data
+- Subir o app de destino
+- Navegar por toda funcionalidade mapeada pela UI real
+- Exercitar os estados mapeados por ações declaradas do adaptador
+- Inspecionar o estado sem forçar o resultado
+- Capturar screenshots
+- Iniciar e parar uma gravação
+- Limpar os processos e dados temporários dele
 
-If any capability is missing, leave the repro automation disabled. It must fail closed rather than claim a reproduction it did not perform.
+Se faltar alguma capacidade, deixe a automação de reprodução desabilitada. Ela deve falhar fechada em vez de alegar uma reprodução que não fez.
 
-## 7. Prepare the live automations
+## 7. Prepare as automações ativas
 
-Ask whether this is first-time creation or configuration of existing automations.
+Pergunte se esta é a criação pela primeira vez ou a configuração de automações existentes.
 
-Read `../../FOR_AGENTS.md` from the copied pack as the primary user-intent source for either path. Use it to understand the two triggers, tools, instructions, outcomes, and shared rules.
+Leia `../../FOR_AGENTS.md` do pacote copiado como fonte principal da intenção do usuário nos dois casos. Use-o para entender os dois gatilhos, as ferramentas, as instruções, os resultados e as regras compartilhadas.
 
-### First-time creation
+### Criação pela primeira vez
 
-Create one automation at a time.
+Crie uma automação por vez.
 
-For each automation:
+Para cada automação:
 
-1. Read the matching copied prompt template as secondary internal source material.
-2. Turn `FOR_AGENTS.md`, the finished Benny configuration, and the template intent into a complete natural-language request.
-3. Tell the live prompt to read and follow its exact committed operational file under `.cursor/automations/benny/`.
-4. Use the stable repository-relative path, not a plugin source or cache path. Do not copy the operational file contents into the live prompt.
-5. Read and follow the built-in `automate` skill.
-6. Let `automate` discover Slack channels, the repository, and connected integrations.
-7. Let `automate` confirm that the copied pack and any referenced configuration files are committed in the same repository where the automation will run.
-8. Let `automate` show its draft table, obtain approval, ask readiness, and open the Automations editor.
-9. Finish the editor handoff for this automation before starting the next one.
+1. Leia o template de prompt copiado correspondente como material de origem interno e secundário.
+2. Transforme o `FOR_AGENTS.md`, a configuração finalizada do Benny e a intenção do template em um pedido completo em linguagem natural.
+3. Diga ao prompt ativo para ler e seguir o arquivo operacional commitado exato em `.cursor/automations/benny/`.
+4. Use o caminho estável relativo ao repositório, não um caminho de origem ou de cache de plugin. Não copie o conteúdo do arquivo operacional para o prompt ativo.
+5. Leia e siga a skill embutida `automate`.
+6. Deixe o `automate` descobrir os canais do Slack, o repositório e as integrações conectadas.
+7. Deixe o `automate` confirmar que o pacote copiado e os arquivos de configuração referenciados estão commitados no mesmo repositório onde a automação vai rodar.
+8. Deixe o `automate` mostrar a tabela de draft, obter aprovação, perguntar sobre a prontidão e abrir o editor de Automations.
+9. Conclua o repasse ao editor desta automação antes de começar a próxima.
 
-Give `automate` this complete triage intent, filled from configuration:
+Entregue ao `automate` esta intenção completa de triagem, preenchida com a configuração:
 
-- Name `benny-triage`.
-- Read and follow `.cursor/automations/benny/skills/triage-issue-reports/SKILL.md` for every run.
-- Trigger on each new top-level report in the configured source Slack channel.
-- Read the triggering thread and reply only inside it.
-- Use the configured issue-tracker integration.
-- Classify, inspect evidence, trace cause, dedupe, and create only clear new bugs.
-- End one thread-only verdict with the configured `[benny:bug]`, `[benny:performance]`, or `[benny:other]` marker and optional tracker URL.
-- Never post a source-channel root message.
+- Nome `benny-triage`.
+- Ler e seguir `.cursor/automations/benny/skills/triage-issue-reports/SKILL.md` em toda execução.
+- Disparar em cada novo relato de primeiro nível no canal de origem do Slack configurado.
+- Ler a thread que disparou e responder somente dentro dela.
+- Usar a integração de issue tracker configurada.
+- Classificar, inspecionar evidências, rastrear a causa, deduplicar e criar apenas bugs novos e claros.
+- Encerrar com um único veredito, só em thread, com o marcador configurado `[benny:bug]`, `[benny:performance]` ou `[benny:other]` e a URL opcional do tracker.
+- Nunca publicar uma mensagem raiz no canal de origem.
 
-After the triage editor handoff is complete, give `automate` this complete repro and fix intent:
+Depois de concluir o repasse ao editor da triagem, entregue ao `automate` esta intenção completa de reprodução e fix:
 
-- Name `benny-reproduce`.
-- Read and follow `.cursor/automations/benny/skills/reproduce-and-fix-issues/SKILL.md` for every run.
-- Trigger on the same new top-level reports in the configured source Slack channel.
-- Use the configured repository and default branch.
-- Read the source thread and reply only inside it.
-- Include pull request creation and the configured tracker, control-adapter, and feature-map requirements. Paraphrase mapped user paths and states unless `automate` confirms an eligible committed file in the same repository.
-- Wait for a trusted triage marker before acting.
-- Reproduce the exact symptom twice through the mapped real UI and capture evidence.
-- Verify an existing fix without authoring over it.
-- Attempt an optional bounded fix only after confirmed repro, then open a draft pull request when proof and checks pass.
-- Never post a source-channel root message.
+- Nome `benny-reproduce`.
+- Ler e seguir `.cursor/automations/benny/skills/reproduce-and-fix-issues/SKILL.md` em toda execução.
+- Disparar nos mesmos novos relatos de primeiro nível no canal de origem do Slack configurado.
+- Usar o repositório e o branch padrão configurados.
+- Ler a thread de origem e responder somente dentro dela.
+- Incluir a criação de pull request e os requisitos configurados de tracker, adaptador de controle e mapa de funcionalidades. Parafraseie os caminhos e estados de usuário mapeados, a menos que o `automate` confirme um arquivo commitado elegível no mesmo repositório.
+- Esperar um marcador de triagem confiável antes de agir.
+- Reproduzir o sintoma exato duas vezes pela UI real mapeada e capturar evidências.
+- Verificar um fix existente sem escrever por cima dele.
+- Tentar um fix limitado opcional somente após reprodução confirmada, e então abrir um pull request em draft quando a prova e as checagens passarem.
+- Nunca publicar uma mensagem raiz no canal de origem.
 
-Do not duplicate `automate`'s Slack, repository, integration, completeness, authentication, draft-review, approval, readiness, or editor-handoff work.
+Não duplique o trabalho do `automate` com Slack, repositório, integrações, completude, autenticação, revisão do draft, aprovação, prontidão ou repasse ao editor.
 
-### Existing automations
+### Automações existentes
 
-The built-in `automate` skill is creation-only. Do not use it to search for, inspect, or update existing automations.
+A skill embutida `automate` serve apenas para criação. Não a use para procurar, inspecionar ou atualizar automações existentes.
 
-Finish configuration, routing, control-adapter, and feature-map validation. Then give the user this concise editor checklist.
+Conclua a validação da configuração, do roteamento, do adaptador de controle e do mapa de funcionalidades. Depois entregue ao usuário este checklist conciso do editor.
 
-For the existing triage automation, update:
+Na automação de triagem existente, atualize:
 
-- Name and description
-- Direct instruction to read `.cursor/automations/benny/skills/triage-issue-reports/SKILL.md`
-- New top-level Slack report trigger and source channel
-- Slack thread read and reply capabilities
-- Issue-tracker integration
-- Paraphrased triage instructions, thread-only rule, and Benny verdict markers
+- Nome e descrição
+- Instrução direta para ler `.cursor/automations/benny/skills/triage-issue-reports/SKILL.md`
+- Gatilho de novo relato de primeiro nível no Slack e canal de origem
+- Capacidades de leitura e resposta em threads do Slack
+- Integração com o issue tracker
+- Instruções de triagem parafraseadas, regra de somente thread e marcadores de veredito do Benny
 
-For the existing repro automation, update:
+Na automação de reprodução existente, atualize:
 
-- Name and description
-- Direct instruction to read `.cursor/automations/benny/skills/reproduce-and-fix-issues/SKILL.md`
-- Matching Slack trigger and source channel
-- Repository and default branch
-- Slack thread read and reply capabilities
-- Pull request action
-- Tracker, control-adapter, and feature-map requirements
-- Paraphrased marker wait, evidence, verification, and bounded-fix instructions
+- Nome e descrição
+- Instrução direta para ler `.cursor/automations/benny/skills/reproduce-and-fix-issues/SKILL.md`
+- Gatilho do Slack e canal de origem correspondentes
+- Repositório e branch padrão
+- Capacidades de leitura e resposta em threads do Slack
+- Ação de pull request
+- Requisitos de tracker, adaptador de controle e mapa de funcionalidades
+- Instruções parafraseadas de espera do marcador, evidência, verificação e fix limitado
 
-Ask the user to update each existing automation directly in its Automations editor. Do not create replacements or duplicates.
+Peça ao usuário para atualizar cada automação existente diretamente no editor de Automations dela. Não crie substitutas nem duplicatas.
 
-### Creation boundary
+### Limite da criação
 
-Never call a direct automation backend service or backend automation tool. Never use a browser URL that carries draft fields. Never build or open a Cursor protocol deep link. For new automations, the only finish path is the built-in `automate` skill's reviewed Automations editor handoff.
+Nunca chame diretamente um serviço de backend ou uma ferramenta de backend de automação. Nunca use uma URL de navegador que carregue campos do draft. Nunca monte nem abra um deep link de protocolo do Cursor. Para automações novas, o único caminho de conclusão é o repasse revisado ao editor de Automations feito pela skill embutida `automate`.
 
-Do not enable either automation until the thread-safety test passes after the editor save.
+Não habilite nenhuma das automações até o teste de segurança de thread passar, depois de salvar no editor.
 
-## 8. Test thread safety
+## 8. Teste a segurança de thread
 
-Use a test channel or a harmless test report.
+Use um canal de teste ou um relato de teste inofensivo.
 
-Before testing, confirm that the target repository's `.cursor/settings.json`, `.cursor/automations/benny/`, and every referenced secret-free configuration file are committed on the branch used by the automation checkout. Confirm that both live prompts point at their exact committed operational files. If any check fails, stop. Tell the user that the automation cannot be enabled yet.
+Antes de testar, confirme que o `.cursor/settings.json`, o `.cursor/automations/benny/` e todo arquivo de configuração sem segredos referenciado no repositório de destino estão commitados no branch usado pelo checkout da automação. Confirme que os dois prompts ativos apontam para os arquivos operacionais commitados exatos. Se alguma checagem falhar, pare. Diga ao usuário que a automação ainda não pode ser habilitada.
 
-Verify:
+Verifique:
 
-1. Triage stores the root `thread_ts` and posts exactly one verdict as a reply.
-2. The verdict contains one configured marker.
-3. Repro accepts the marker only from the configured triage identity.
-4. Repro keeps the same immutable source coordinates.
-5. No source-channel root message appears.
-6. A delegated worker cannot use any Slack write action.
-7. Missing coordinates, a deleted parent, or a failed preflight produces no post and no tracker issue.
+1. A triagem guarda o `thread_ts` raiz e publica exatamente um veredito como resposta.
+2. O veredito contém um marcador configurado.
+3. A reprodução aceita o marcador somente da identidade de triagem configurada.
+4. A reprodução mantém as mesmas coordenadas de origem imutáveis.
+5. Nenhuma mensagem raiz aparece no canal de origem.
+6. Um worker delegado não consegue usar nenhuma ação de escrita no Slack.
+7. Coordenadas ausentes, mensagem pai apagada ou preflight com falha não geram postagem nem issue no tracker.
 
-Enable normal traffic only after all seven checks pass.
+Habilite o tráfego normal somente depois que as sete checagens passarem.

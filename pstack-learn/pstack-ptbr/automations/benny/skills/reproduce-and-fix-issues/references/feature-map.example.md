@@ -1,205 +1,205 @@
-# Feature-map example
+# Exemplo de mapa de funcionalidades
 
-Map every user-facing feature Benny may reproduce. Read the relevant section before driving the app. Keep this map at the user point of view. Discover internals and current code paths at runtime instead of freezing them here.
+Mapeie toda funcionalidade voltada ao usuário que o Benny possa reproduzir. Leia a seção relevante antes de operar o app. Mantenha o mapa no ponto de vista do usuário. Descubra os detalhes internos e os caminhos de código em tempo de execução em vez de congelá-los aqui.
 
-Copy this file outside `.cursor/automations/benny/`, for example to `.cursor/benny/feature-map.md`, and set `control.feature_map_path` to the copy. Pack refreshes must not overwrite it.
+Copie este arquivo para fora de `.cursor/automations/benny/`, por exemplo para `.cursor/benny/feature-map.md`, e defina `control.feature_map_path` com o caminho da cópia. Atualizações do pacote não podem sobrescrevê-la.
 
-## Per-feature template
+## Template por funcionalidade
 
 ### `<feature name>`
 
-`<one-line user-visible purpose>`
+`<propósito visível ao usuário em uma linha>`
 
-#### How a user gets there
+#### Como o usuário chega lá
 
-- Click path: `<screen> -> <menu, tab, or panel> -> <control>`
-- Keyboard shortcut: `<shortcut or none>`
+- Caminho por cliques: `<screen> -> <menu, tab, or panel> -> <control>`
+- Atalho de teclado: `<shortcut or none>`
 
-#### How the control adapter drives it
+#### Como o adaptador de controle a opera
 
-- `<adapter action>` with `<inputs>` should `<visible result>`.
-- Reset: `<how the adapter returns to a fresh state>`.
+- `<adapter action>` com `<inputs>` deve `<visible result>`.
+- Redefinição: `<como o adaptador volta a um estado novo>`.
 
-#### Stable selectors
+#### Seletores estáveis
 
 - `<role and accessible name>`
 - `<ARIA relationship>`
 - `<data-component or purpose-named data attribute>`
 
-Never use generated CSS or StyleX classes, dynamic hashes, child indexes, or brittle DOM position.
+Nunca use classes CSS ou StyleX geradas, hashes dinâmicos, índices de filhos nem posição frágil no DOM.
 
-#### States to exercise
+#### Estados a exercitar
 
 - Default, hover, focus-visible, active, disabled
 - Loading, empty, error
 - Selected, open, expanded
-- `<relevant feature-specific variants>`
+- `<variantes relevantes específicas da funcionalidade>`
 
-Mark states that do not apply.
+Marque os estados que não se aplicam.
 
-#### Preconditions and setup
+#### Precondições e setup
 
-- Auth: `<account state>`
-- Data: `<fixture>`
-- Permissions: `<role>`
+- Autenticação: `<account state>`
+- Dados: `<fixture>`
+- Permissões: `<role>`
 - Flags: `<flag or none>`
-- Services: `<required availability>`
+- Serviços: `<required availability>`
 
-#### Evidence and cross-check
+#### Evidência e conferência
 
-- Screenshot: `<app identity, feature, and discriminating state>`
-- Video: `<entry path, interaction, and final state>`
-- Cross-check: `<read-only state or value that confirms the UI>`
+- Screenshot: `<identidade do app, funcionalidade e estado discriminante>`
+- Vídeo: `<caminho de entrada, interação e estado final>`
+- Conferência: `<estado ou valor somente leitura que confirma a UI>`
 
-#### Gotchas
+#### Armadilhas
 
-- `<known dead end or wrong surface>`
-- `<safe environment translation>`
+- `<beco sem saída ou superfície errada conhecidos>`
+- `<tradução de ambiente segura>`
 
-## Fictional example
+## Exemplo fictício
 
-These features belong to a fictional task app. They are examples, not required Benny features.
+Estas funcionalidades pertencem a um app de tarefas fictício. São exemplos, não funcionalidades exigidas pelo Benny.
 
-### Sign in
+### Entrar (Sign in)
 
-Lets a user enter the task app.
+Permite ao usuário entrar no app de tarefas.
 
-#### How a user gets there
+#### Como o usuário chega lá
 
-- Open the app and choose `Sign in`. No shortcut.
+- Abrir o app e escolher `Sign in`. Sem atalho.
 
-#### How the control adapter drives it
+#### Como o adaptador de controle a opera
 
-- `open_app`, `click Sign in`, `fill credentials`, and `click Continue` should open the item list.
-- Reset by signing out and clearing the disposable session.
+- `open_app`, `click Sign in`, `fill credentials` e `click Continue` devem abrir a lista de itens.
+- Redefina saindo da conta e limpando a sessão descartável.
 
-#### Stable selectors
+#### Seletores estáveis
 
-- Button `Sign in`, textboxes `Email` and `Password`, `data-component="sign-in-form"`
+- Botão `Sign in`, caixas de texto `Email` e `Password`, `data-component="sign-in-form"`
 
-#### States to exercise
+#### Estados a exercitar
 
 - Default, focus-visible, submitting, disabled, loading, error
 
-#### Preconditions and setup
+#### Precondições e setup
 
-- Disposable account and available authentication service
+- Conta descartável e serviço de autenticação disponível
 
-#### Evidence and cross-check
+#### Evidência e conferência
 
-- Record landing page through item list. Check read-only session state.
+- Grave da página inicial até a lista de itens. Confira o estado da sessão em modo somente leitura.
 
-#### Gotchas
+#### Armadilhas
 
-- A marketing page is the wrong surface. A missing auth service is a block.
+- Uma página de marketing é a superfície errada. A falta do serviço de autenticação é um bloqueio.
 
-### Item list and detail
+### Lista e detalhe de item
 
-Lets a user browse items and open one.
+Permite ao usuário navegar pelos itens e abrir um.
 
-#### How a user gets there
+#### Como o usuário chega lá
 
-- Open the `Items` tab, then choose a row.
+- Abrir a aba `Items` e escolher uma linha.
 
-#### How the control adapter drives it
+#### Como o adaptador de controle a opera
 
-- `select_tab Items` and `click <fixture item>` should open its detail.
-- Reset by closing the detail and clearing selection.
+- `select_tab Items` e `click <fixture item>` devem abrir o detalhe.
+- Redefina fechando o detalhe e limpando a seleção.
 
-#### Stable selectors
+#### Seletores estáveis
 
-- Tab and list named `Items`, fixture-named row, `data-component="item-detail"`
+- Aba e lista chamadas `Items`, linha nomeada pela fixture, `data-component="item-detail"`
 
-#### States to exercise
+#### Estados a exercitar
 
 - Loading, empty, error, selected, open, expanded
 
-#### Preconditions and setup
+#### Precondições e setup
 
-- Named fixture items, read permission, available item service
+- Itens de fixture nomeados, permissão de leitura, serviço de itens disponível
 
-#### Evidence and cross-check
+#### Evidência e conferência
 
-- Show selection and matching detail title. Check selected-item ID.
+- Mostre a seleção e o título correspondente no detalhe. Confira o ID do item selecionado.
 
-#### Gotchas
+#### Armadilhas
 
-- Search results may look similar but use a different path.
+- Resultados de busca podem parecer iguais, mas usam outro caminho.
 
-### Item editor
+### Editor de item
 
-Lets a user create or edit an item.
+Permite ao usuário criar ou editar um item.
 
-#### How a user gets there
+#### Como o usuário chega lá
 
-- Choose `Edit` from detail or `New item` from the list.
+- Escolher `Edit` no detalhe ou `New item` na lista.
 
-#### How the control adapter drives it
+#### Como o adaptador de controle a opera
 
-- `click Edit`, `fill <field>`, and `click Save` should update detail.
-- Reset by restoring the fixture.
+- `click Edit`, `fill <field>` e `click Save` devem atualizar o detalhe.
+- Redefina restaurando a fixture.
 
-#### Stable selectors
+#### Seletores estáveis
 
-- Buttons `Edit`, `New item`, `Save`, form `Item editor`, label-linked fields
+- Botões `Edit`, `New item`, `Save`, formulário `Item editor`, campos ligados a labels
 
-#### States to exercise
+#### Estados a exercitar
 
 - Default, focus-visible, dirty, validating, disabled, saving, error, success
 
-#### Preconditions and setup
+#### Precondições e setup
 
-- Editable fixture, write permission, available save service
+- Fixture editável, permissão de escrita, serviço de gravação disponível
 
-#### Evidence and cross-check
+#### Evidência e conferência
 
-- Show field change through updated detail. Check the stored item value read-only.
+- Mostre a mudança do campo no detalhe atualizado. Confira o valor armazenado do item em modo somente leitura.
 
-#### Gotchas
+#### Armadilhas
 
-- Do not inject form state. A read-only detail field is not the editor.
+- Não injete estado no formulário. Um campo de detalhe somente leitura não é o editor.
 
-### Settings
+### Configurações (Settings)
 
-Lets a user change personal preferences.
+Permite ao usuário mudar preferências pessoais.
 
-#### How a user gets there
+#### Como o usuário chega lá
 
-- Open the profile menu, then choose `Settings`.
+- Abrir o menu do perfil e escolher `Settings`.
 
-#### How the control adapter drives it
+#### Como o adaptador de controle a opera
 
-- `open_menu Profile`, `click Settings`, and `toggle <preference>` should update the control.
-- Reset by restoring the starting preference.
+- `open_menu Profile`, `click Settings` e `toggle <preference>` devem atualizar o controle.
+- Redefina restaurando a preferência inicial.
 
-#### Stable selectors
+#### Seletores estáveis
 
-- Button `Profile`, menu item `Settings`, region `Settings`, purpose-named preference attribute
+- Botão `Profile`, item de menu `Settings`, região `Settings`, atributo de preferência nomeado pelo propósito
 
-#### States to exercise
+#### Estados a exercitar
 
 - Closed, open, selected, focus-visible, disabled, loading, error
 
-#### Preconditions and setup
+#### Precondições e setup
 
-- Signed-in test account, known preferences, available preference service
+- Conta de teste autenticada, preferências conhecidas, serviço de preferências disponível
 
-#### Evidence and cross-check
+#### Evidência e conferência
 
-- Show the menu path and final control state. Check the preference value read-only.
+- Mostre o caminho pelo menu e o estado final do controle. Confira o valor da preferência em modo somente leitura.
 
-#### Gotchas
+#### Armadilhas
 
-- Operating-system settings are a different surface.
+- As configurações do sistema operacional são outra superfície.
 
-## Completeness checklist
+## Checklist de completude
 
-- Every reproducible user-facing feature has a section.
-- Every section names a user path, adapter actions, and reset.
-- Selectors use roles, names, ARIA, stable component markers, or purpose-named attributes.
-- No selector uses generated classes or DOM position.
-- Relevant interaction, loading, empty, error, selected, and expanded states are covered.
-- Auth, fixtures, permissions, flags, and services are explicit.
-- Screenshot, video, and underlying cross-check requirements are explicit.
-- Wrong surfaces, dead ends, and safe environment translations are listed.
-- Implementation details remain runtime discoveries.
+- Toda funcionalidade reproduzível voltada ao usuário tem uma seção.
+- Toda seção nomeia um caminho de usuário, ações do adaptador e a redefinição.
+- Os seletores usam roles, nomes, ARIA, marcadores estáveis de componente ou atributos nomeados pelo propósito.
+- Nenhum seletor usa classes geradas ou posição no DOM.
+- Os estados relevantes de interação, loading, empty, error, selected e expanded estão cobertos.
+- Autenticação, fixtures, permissões, flags e serviços estão explícitos.
+- Os requisitos de screenshot, vídeo e conferência estão explícitos.
+- Superfícies erradas, becos sem saída e traduções de ambiente seguras estão listados.
+- Os detalhes de implementação continuam sendo descobertos em tempo de execução.

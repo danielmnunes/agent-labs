@@ -1,14 +1,14 @@
 # benny
 
-benny gives you two cursor automations for slack issue reports. one triages each report. the other reproduces confirmed bugs and may prepare a small draft fix.
+o benny entrega duas cursor automations para relatos de problemas no slack. uma faz a triagem de cada relato. a outra reproduz bugs confirmados e pode preparar um pequeno fix em draft.
 
-the files in this directory are dormant setup and automation sources. they do not appear as slash skills.
+os arquivos deste diretório são fontes inativas de setup e de automação. eles não aparecem como slash skills.
 
-## set it up
+## como configurar
 
-1. point cursor at [`FOR_AGENTS.md`](./FOR_AGENTS.md) and name the target repository.
-2. let setup merge this whole directory into the target at `.cursor/automations/benny/`. it must preserve destination-only files and review conflicts instead of overwriting local edits.
-3. let setup enable pstack in the target repository's `.cursor/settings.json` for shared dependencies:
+1. aponte o cursor para [`FOR_AGENTS.md`](./FOR_AGENTS.md) e informe o repositório de destino.
+2. deixe o setup mesclar este diretório inteiro no destino, em `.cursor/automations/benny/`. ele precisa preservar os arquivos que só existem no destino e revisar conflitos em vez de sobrescrever edições locais.
+3. deixe o setup habilitar o pstack no `.cursor/settings.json` do repositório de destino para as dependências compartilhadas:
 
 ```json
 {
@@ -18,6 +18,6 @@ the files in this directory are dormant setup and automation sources. they do no
 }
 ```
 
-4. keep user-owned configuration outside the copied pack, for example in `.cursor/benny/`. adapt [`configuration.example.yaml`](./templates/configuration.example.yaml) and [`feature-map.example.md`](./skills/reproduce-and-fix-issues/references/feature-map.example.md).
-5. commit `.cursor/settings.json`, `.cursor/automations/benny/`, and any secret-free configuration before enabling either automation.
-6. review each new automation draft or update existing automations in their editors. then send a harmless test report and verify every source-channel post stays in the original thread.
+4. mantenha a configuração do usuário fora do pacote copiado, por exemplo em `.cursor/benny/`. adapte [`configuration.example.yaml`](./templates/configuration.example.yaml) e [`feature-map.example.md`](./skills/reproduce-and-fix-issues/references/feature-map.example.md).
+5. faça commit de `.cursor/settings.json`, de `.cursor/automations/benny/` e de qualquer configuração sem segredos antes de habilitar qualquer uma das automações.
+6. revise cada draft de automação nova ou atualize as automações existentes nos editores delas. depois envie um relato de teste inofensivo e verifique que toda postagem no canal de origem fica na thread original.

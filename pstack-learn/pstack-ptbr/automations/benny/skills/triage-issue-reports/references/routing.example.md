@@ -1,8 +1,8 @@
-# Routing map example
+# Exemplo de mapa de roteamento
 
-Copy this file outside `.cursor/automations/benny/`, for example to `.cursor/benny/routing.md`, and replace every placeholder. Point `routing.map_path` at the copy. Pack refreshes must not overwrite it.
+Copie este arquivo para fora de `.cursor/automations/benny/`, por exemplo para `.cursor/benny/routing.md`, e substitua cada marcador. Aponte `routing.map_path` para a cópia. Atualizações do pacote não podem sobrescrevê-la.
 
-The triage skill treats this as data. A route needs evidence from the report or cause trace. A keyword match alone is not enough.
+A skill de triagem trata isto como dado. Uma rota precisa de evidência vinda do relato ou do rastreio da causa. Só a correspondência de palavra-chave não basta.
 
 ```yaml
 routes:
@@ -51,11 +51,11 @@ ping_policy:
     - "unverified-owner"
 ```
 
-## Rules
+## Regras
 
-- Leave `fallback.destination` empty unless one team accepts all unmatched reports.
-- Use stable product areas, code paths, and error signatures.
-- Do not include private data in a public copy.
-- Do not paste raw user or channel IDs into an example that will be published.
-- Keep feature-owner pings off until the target team agrees to them.
-- A reroute tells the reporter where to go. The automation never cross-posts.
+- Deixe `fallback.destination` vazio, a menos que um time aceite todos os relatos sem correspondência.
+- Use áreas de produto, caminhos de código e assinaturas de erro estáveis.
+- Não inclua dados privados em uma cópia pública.
+- Não cole IDs brutos de usuário ou canal em um exemplo que será publicado.
+- Mantenha os pings de dono de funcionalidade desligados até o time de destino concordar.
+- Um redirecionamento diz a quem relatou para onde ir. A automação nunca faz crosspost.

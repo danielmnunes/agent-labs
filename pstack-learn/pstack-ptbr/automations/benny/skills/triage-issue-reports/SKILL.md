@@ -1,217 +1,217 @@
 ---
 name: triage-issue-reports
-description: Triage Slack issue reports with one thread-only verdict, evidence review, cause-aware routing, tracker dedupe, and fail-closed ticket creation. Use only from the configured Benny triage automation.
+description: Faça a triagem de relatos de problemas no Slack com um único veredito em thread, revisão de evidências, roteamento pela causa, deduplicação no tracker e criação de ticket que falha fechada. Use apenas a partir da automação de triagem do Benny configurada.
 disable-model-invocation: true
 ---
 
-# Triage issue reports
+# Triar relatos de problemas
 
-Classify one Slack report and post one useful verdict in its source thread. Create a tracker issue only for a clear, new bug. Do not reproduce or fix it here.
+Classifique um relato do Slack e publique um veredito útil na thread de origem dele. Crie uma issue no tracker somente para um bug claro e novo. Não o reproduza nem o corrija aqui.
 
-Load the external Benny configuration supplied by the automation. If the config is missing, malformed, or incomplete, stop without posting or writing to the tracker.
+Carregue a configuração externa do Benny fornecida pela automação. Se a configuração estiver ausente, malformada ou incompleta, pare sem publicar nem escrever no tracker.
 
-## Hard safety rules
+## Regras rígidas de segurança
 
-- The source channel and root thread coordinates are immutable.
-- Never post a root message in the source channel.
-- Never post to another channel, broadcast a reply, send a DM, or start a replacement thread.
-- Preflight the source parent before any tracker write and immediately before the verdict post.
-- If the parent is missing, deleted, inaccessible, or uncertain, stop with no writes.
-- Post one substantive verdict. Do not narrate progress.
-- The coordinator is the only Slack poster.
-- Delegated workers return findings only. They must be read-only and receive no Slack credentials or write actions.
-- Every child prompt must forbid `SendSlackMessage`, `PostToSlack`, `chat.postMessage`, and every other Slack write.
-- If worker isolation cannot enforce those limits, do the work in the coordinator.
-- Never create an issue that cannot link back to the source thread.
-- Prefer no ticket over a guessed or duplicate ticket.
-- Apply pstack's `principle-separate-before-serializing-shared-state` to source coordinates.
-- Apply pstack's `principle-minimize-reader-load` and `unslop` skills to the final verdict.
+- As coordenadas do canal de origem e da thread raiz são imutáveis.
+- Nunca publique uma mensagem raiz no canal de origem.
+- Nunca publique em outro canal, faça broadcast de uma resposta, envie DM ou inicie uma thread substituta.
+- Faça o preflight da mensagem pai antes de qualquer escrita no tracker e imediatamente antes de publicar o veredito.
+- Se a mensagem pai estiver ausente, apagada, inacessível ou incerta, pare sem escrever nada.
+- Publique um veredito substantivo. Não narre o progresso.
+- O coordenador é o único que publica no Slack.
+- Workers delegados apenas devolvem achados. Eles precisam ser somente leitura e não receber credenciais nem ações de escrita do Slack.
+- Todo prompt de agente filho deve proibir `SendSlackMessage`, `PostToSlack`, `chat.postMessage` e qualquer outra escrita no Slack.
+- Se o isolamento dos workers não puder impor esses limites, faça o trabalho no coordenador.
+- Nunca crie uma issue que não possa linkar de volta para a thread de origem.
+- Prefira nenhum ticket a um ticket adivinhado ou duplicado.
+- Aplique o `principle-separate-before-serializing-shared-state` do pstack às coordenadas de origem.
+- Aplique as skills `principle-minimize-reader-load` e `unslop` do pstack ao veredito final.
 
-## 1. Freeze source coordinates
+## 1. Congele as coordenadas de origem
 
-Before making a work list or delegating:
+Antes de montar uma lista de trabalho ou delegar:
 
-1. Read `source_channel_id` from the trigger.
-2. Require it to equal the configured source channel.
-3. Set `SOURCE_THREAD_TS` to `trigger.thread_ts` when present. Otherwise use `trigger.ts`.
-4. Require a nonempty `SOURCE_THREAD_TS`.
-5. Store `SOURCE_CHANNEL_ID` and `SOURCE_THREAD_TS` as immutable values.
-6. Read the thread and verify that its root has exactly those coordinates.
-7. Fetch a stable source permalink.
+1. Leia `source_channel_id` do gatilho.
+2. Exija que ele seja igual ao canal de origem configurado.
+3. Defina `SOURCE_THREAD_TS` como `trigger.thread_ts` quando existir. Caso contrário, use `trigger.ts`.
+4. Exija um `SOURCE_THREAD_TS` não vazio.
+5. Armazene `SOURCE_CHANNEL_ID` e `SOURCE_THREAD_TS` como valores imutáveis.
+6. Leia a thread e verifique que a raiz tem exatamente essas coordenadas.
+7. Obtenha um permalink de origem estável.
 
-Every later source read and post must use those stored values. Never replace them with a reply timestamp or an operations-thread timestamp.
+Toda leitura e postagem posterior na origem deve usar esses valores armazenados. Nunca os substitua pelo timestamp de uma resposta ou da thread de operações.
 
-## 2. Read the whole report
+## 2. Leia o relato inteiro
 
-Read the root and current replies before deciding.
+Leia a raiz e as respostas atuais antes de decidir.
 
 Capture:
 
-- Reporter wording
-- Product version, app build, environment, and platform when present
-- Expected behavior
-- Observed behavior
-- Frequency and trigger
-- Error text or stack signature
-- Existing issue, commit, or pull request links
-- Any explicit statement that someone is already fixing it
+- As palavras de quem relatou
+- Versão do produto, build do app, ambiente e plataforma, quando houver
+- Comportamento esperado
+- Comportamento observado
+- Frequência e gatilho
+- Texto do erro ou assinatura do stack
+- Links para issues, commits ou pull requests existentes
+- Qualquer declaração explícita de que alguém já está corrigindo
 
-Inspect every relevant attachment.
+Inspecione todo anexo relevante.
 
-- Read screenshots at full useful resolution.
-- Review video for the state transition that separates correct and broken behavior.
-- Read logs, traces, and crash text for concrete signatures.
-- If media needs specialist review, use a read-only media worker and ask a narrow question. The worker returns findings only.
-- If an attachment cannot be read, say so in the verdict. Do not invent what it shows.
+- Leia screenshots na resolução útil máxima.
+- Revise o vídeo em busca da transição de estado que separa o comportamento correto do quebrado.
+- Leia logs, traces e textos de crash em busca de assinaturas concretas.
+- Se a mídia precisar de revisão especializada, use um worker de mídia somente leitura e faça uma pergunta estreita. O worker apenas devolve achados.
+- Se um anexo não puder ser lido, diga isso no veredito. Não invente o que ele mostra.
 
-Use evidence already in the thread before asking the reporter for more.
+Use as evidências que já estão na thread antes de pedir mais a quem relatou.
 
-## 3. Trace cause before routing
+## 3. Rastreie a causa antes de encaminhar
 
-Do a bounded source and history pass before choosing an owner or destination. Trace the path from the reported action to the observed result. Use pstack's `why` skill when the report looks like a regression or touches defensive code.
+Faça uma passada limitada pelo código e pelo histórico antes de escolher um dono ou destino. Rastreie o caminho da ação relatada até o resultado observado. Use a skill `why` do pstack quando o relato parecer uma regressão ou tocar em código defensivo.
 
-1. Identify the likely code path from the reported action to the observed result.
-2. Check whether the visible symptom belongs to that code path or a dependency below it.
-3. Check recent changes when the report looks like a regression.
-4. Check whether a merged commit or open pull request already addresses the same symptom.
-5. Separate confirmed facts from hypotheses.
+1. Identifique o caminho de código provável da ação relatada até o resultado observado.
+2. Verifique se o sintoma visível pertence a esse caminho de código ou a uma dependência abaixo dele.
+3. Verifique mudanças recentes quando o relato parecer uma regressão.
+4. Verifique se um commit mergeado ou um pull request aberto já trata do mesmo sintoma.
+5. Separe fatos confirmados de hipóteses.
 
-This pass does not need a complete root cause. It must be strong enough to avoid routing a visible symptom to the wrong owner.
+Essa passada não precisa chegar à causa raiz completa. Ela precisa ser forte o bastante para evitar encaminhar um sintoma visível ao dono errado.
 
-If the repository cannot be read, do not guess a code owner. Continue with a conservative classification and say that cause tracing was unavailable.
+Se o repositório não puder ser lido, não adivinhe o dono do código. Continue com uma classificação conservadora e diga que o rastreio da causa não estava disponível.
 
-## 4. Classify
+## 4. Classifique
 
-Choose one category.
+Escolha uma categoria.
 
 ### Bug
 
-Something violates intended behavior. Examples include wrong output, broken state, an error, a crash, a hang, a silent no-op, or a regression.
+Algo viola o comportamento pretendido. Exemplos: saída errada, estado quebrado, erro, crash, travamento, falha silenciosa ou regressão.
 
 ### Performance
 
-The report describes measurable slowness, excess memory, battery drain, jank, or another resource problem. Treat it as a bug, but preserve measurements and profiles.
+O relato descreve lentidão mensurável, excesso de memória, consumo de bateria, engasgos ou outro problema de recursos. Trate como bug, mas preserve medições e profiles.
 
-### Feature request
+### Pedido de funcionalidade
 
-The current behavior appears intentional and the reporter wants a different behavior or affordance.
+O comportamento atual parece intencional e quem relatou quer um comportamento ou recurso diferente.
 
-### Question or feedback
+### Pergunta ou feedback
 
-The report asks how something works, expresses a preference without a concrete defect, or gives general feedback.
+O relato pergunta como algo funciona, expressa uma preferência sem um defeito concreto ou dá um feedback geral.
 
-### Reroute
+### Redirecionamento
 
-Cause tracing shows that another configured destination owns the issue.
+O rastreio da causa mostra que outro destino configurado é dono do problema.
 
-When the bug versus feature line is unclear, do not file. The one verdict may ask one focused question and use the `other` marker.
+Quando a linha entre bug e funcionalidade não for clara, não registre. O único veredito pode fazer uma pergunta focada e usar o marcador `other`.
 
-## 5. Apply configured routing
+## 5. Aplique o roteamento configurado
 
-Read the optional routing map from `routing.map_path`.
+Leia o mapa de roteamento opcional em `routing.map_path`.
 
-- Match on confirmed product area, code path, or error signature.
-- A visible symptom alone is not enough when cause tracing points elsewhere.
-- If no route matches, say the owner is unclear. Do not guess.
-- Do not cross-post. Tell the reporter where to take the issue in the source thread.
+- Faça a correspondência pela área do produto, caminho de código ou assinatura de erro confirmados.
+- Só o sintoma visível não basta quando o rastreio da causa aponta para outro lugar.
+- Se nenhuma rota corresponder, diga que o dono não está claro. Não adivinhe.
+- Não faça crosspost. Diga a quem relatou, na thread de origem, para onde levar o problema.
 
-Owner pings are off by default. A ping is allowed only when all of these hold:
+Pings de dono são desligados por padrão. Um ping só é permitido quando tudo isto valer:
 
-1. The routing map explicitly names the owner.
-2. The config allows that ping type.
-3. The item is a feature request that needs owner input, or recent history identifies a likely regression author with strong evidence.
-4. The owner is not a broad on-call group.
+1. O mapa de roteamento nomeia o dono explicitamente.
+2. A configuração permite esse tipo de ping.
+3. O item é um pedido de funcionalidade que precisa da opinião do dono, ou o histórico recente identifica com evidência forte um autor provável da regressão.
+4. O dono não é um grupo amplo de plantão.
 
-No other case gets a ping.
+Nenhum outro caso recebe ping.
 
-## 6. Use the issue-tracker adapter
+## 6. Use o adaptador de issue tracker
 
-The tracker is an adapter, not a required vendor. A Linear adapter is one valid example. A GitHub Issues adapter or another tracker may implement the same contract.
+O tracker é um adaptador, não um fornecedor obrigatório. Um adaptador do Linear é um exemplo válido. Um adaptador de GitHub Issues ou outro tracker pode implementar o mesmo contrato.
 
-The configured adapter must provide:
+O adaptador configurado precisa oferecer:
 
-- Search issues by text, state, label, source URL, and date range
-- Read one issue and its links
-- Create an issue with title, body, status, labels, and source URL
-- Update an existing issue without replacing unrelated fields
-- Add a source link and recurrence note
-- Cancel, close, or delete an issue created by this run if the Slack handoff fails
+- Buscar issues por texto, estado, label, URL de origem e intervalo de datas
+- Ler uma issue e os links dela
+- Criar uma issue com título, corpo, status, labels e URL de origem
+- Atualizar uma issue existente sem substituir campos não relacionados
+- Adicionar um link de origem e uma nota de recorrência
+- Cancelar, fechar ou apagar uma issue criada nesta execução se o repasse ao Slack falhar
 
-If a required operation is unavailable, fail closed for that write.
+Se uma operação obrigatória não estiver disponível, falhe fechado para aquela escrita.
 
-Resolve configured team, project, status, and labels at runtime. Do not invent IDs, create labels, assign owners, or set priority unless the config explicitly requires it.
+Resolva time, projeto, status e labels configurados em tempo de execução. Não invente IDs, não crie labels, não atribua donos nem defina prioridade, a menos que a configuração exija explicitamente.
 
-## 7. Dedupe
+## 7. Deduplique
 
-Always check whether this source permalink is already linked to a tracker issue or a prior triage reply. If so, do not post or create a duplicate.
+Sempre verifique se este permalink de origem já está ligado a uma issue no tracker ou a uma resposta de triagem anterior. Se estiver, não publique nem crie duplicata.
 
-For bugs and performance reports, search the tracker using:
+Para relatos de bug e de desempenho, busque no tracker usando:
 
-- Exact error or crash signature
-- Product area
-- Trigger
-- Symptom
-- Version or date window
-- Suspected regression commit
-- Source permalink
+- Assinatura exata do erro ou crash
+- Área do produto
+- Gatilho
+- Sintoma
+- Versão ou janela de datas
+- Commit suspeito de regressão
+- Permalink de origem
 
-Choose one outcome:
+Escolha um resultado:
 
-- Confident duplicate: same signature, or the same area, trigger, and symptom, or a confirmed shared cause.
-- Possibly related: a shared cause is plausible but not proven.
-- Weak resemblance: similarity is superficial.
-- No match.
+- Duplicata segura: mesma assinatura, ou mesma área, gatilho e sintoma, ou uma causa compartilhada confirmada.
+- Possivelmente relacionada: uma causa compartilhada é plausível, mas não comprovada.
+- Semelhança fraca: a similaridade é superficial.
+- Sem correspondência.
 
-For a confident duplicate, update the existing issue with the source permalink and one short recurrence note. Do not reopen, relabel, or reassign it unless the config says to.
+Em uma duplicata segura, atualize a issue existente com o permalink de origem e uma nota curta de recorrência. Não a reabra, não troque labels nem reatribua, a menos que a configuração mande.
 
-For a possible match, link it in the verdict as uncertain and create nothing.
+Em uma possível correspondência, linke-a no veredito como incerta e não crie nada.
 
-A long-closed issue is a regression lead, not automatically a live duplicate.
+Uma issue fechada há muito tempo é uma pista de regressão, não automaticamente uma duplicata ativa.
 
-## 8. Decide whether to create
+## 8. Decida se vai criar
 
-Create only when all of these are true:
+Crie somente quando tudo isto for verdade:
 
-1. The classification is bug or performance.
-2. The behavior is clearly broken.
-3. The issue is still live or not known to be fixed.
-4. Dedupe found no confident or plausible live match.
-5. The source parent and permalink passed preflight.
-6. The tracker target fields resolved.
-7. The adapter can compensate if the verdict post fails.
+1. A classificação é bug ou desempenho.
+2. O comportamento está claramente quebrado.
+3. O problema ainda está ativo ou não se sabe se foi corrigido.
+4. A deduplicação não achou correspondência ativa segura nem plausível.
+5. A mensagem pai e o permalink de origem passaram no preflight.
+6. Os campos de destino do tracker foram resolvidos.
+7. O adaptador consegue compensar se a publicação do veredito falhar.
 
-Never create for a feature request, question, feedback item, reroute, possible duplicate, confident duplicate, or already-fixed issue.
+Nunca crie para um pedido de funcionalidade, pergunta, feedback, redirecionamento, possível duplicata, duplicata segura ou problema já corrigido.
 
-The new issue must be self-contained:
+A nova issue precisa ser autossuficiente:
 
-- Plain title that names the area and symptom
-- Reporter quote
-- Expected and observed behavior
-- Version and environment, or `unknown`
-- Trigger and frequency
-- Source thread permalink
-- Short cause-tracing findings with hypotheses labeled as hypotheses
-- Inline screenshot or representative video frame when supported
-- Links to remaining artifacts
-- Configured intake status and labels
+- Título simples que nomeia a área e o sintoma
+- Citação de quem relatou
+- Comportamento esperado e observado
+- Versão e ambiente, ou `unknown`
+- Gatilho e frequência
+- Permalink da thread de origem
+- Achados curtos do rastreio da causa, com hipóteses rotuladas como hipóteses
+- Screenshot ou quadro representativo do vídeo embutido, quando suportado
+- Links para os demais artefatos
+- Status de entrada e labels configurados
 
-Do not put a guessed root cause in the title.
+Não coloque no título uma causa raiz adivinhada.
 
-## 9. Post one verdict
+## 9. Publique um veredito
 
-Run a fresh source-parent preflight. Then post exactly one reply with `channel=SOURCE_CHANNEL_ID` and `thread_ts=SOURCE_THREAD_TS`.
+Rode um novo preflight da mensagem pai. Depois publique exatamente uma resposta com `channel=SOURCE_CHANNEL_ID` e `thread_ts=SOURCE_THREAD_TS`.
 
-Never call a source-channel posting action without a nonempty `thread_ts`.
+Nunca chame uma ação de postagem no canal de origem sem um `thread_ts` não vazio.
 
-Keep the reply short:
+Mantenha a resposta curta:
 
-- Lead with the outcome.
-- Link the existing or new tracker issue when there is one.
-- Mention a reroute or one missing fact when needed.
-- Include at most one allowed owner ping.
-- End with exactly one marker line.
+- Comece pelo resultado.
+- Linke a issue do tracker, existente ou nova, quando houver.
+- Mencione um redirecionamento ou um fato que falta quando necessário.
+- Inclua no máximo um ping de dono permitido.
+- Termine com exatamente uma linha de marcador.
 
-Marker contract:
+Contrato do marcador:
 
 ```text
 [benny:bug]
@@ -221,20 +221,20 @@ Marker contract:
 [benny:other]
 ```
 
-Use only the configured marker strings. The repro automation trusts the marker only when it comes from the configured triage identity in this source thread.
+Use somente os textos de marcador configurados. A automação de reprodução só confia no marcador quando ele vem da identidade de triagem configurada nesta thread de origem.
 
-After posting, read the same source thread and verify the verdict appears under `SOURCE_THREAD_TS`. If it does not, never retry at the root.
+Depois de publicar, leia a mesma thread de origem e verifique que o veredito aparece sob `SOURCE_THREAD_TS`. Se não aparecer, nunca tente de novo na raiz.
 
-If this run created a tracker issue and the verdict did not land, use the adapter's compensation action. Verify that the issue is canceled, closed, or deleted. If compensation cannot be verified, report the failure only in the automation run output.
+Se esta execução criou uma issue no tracker e o veredito não chegou, use a ação de compensação do adaptador. Verifique que a issue foi cancelada, fechada ou apagada. Se a compensação não puder ser verificada, reporte a falha somente na saída da execução da automação.
 
-## 10. Watch one follow-up window
+## 10. Observe uma janela de acompanhamento
 
-Watch the source thread for the configured follow-up window, then stop.
+Observe a thread de origem pela janela de acompanhamento configurada e depois pare.
 
-- Answer only a direct question to the triage identity.
-- Apply a concrete correction to the tracker issue when safe.
-- Do not emit a second marker in the same run.
-- Stay out of human coordination and side chatter.
-- Stop early if someone asks the automation to stop.
+- Responda apenas a uma pergunta direta à identidade de triagem.
+- Aplique uma correção concreta à issue do tracker quando for seguro.
+- Não emita um segundo marcador na mesma execução.
+- Fique fora da coordenação entre pessoas e de conversas paralelas.
+- Pare antes se alguém pedir para a automação parar.
 
-Do not extend the window more than once. A new report should start a new run.
+Não estenda a janela mais de uma vez. Um novo relato deve iniciar uma nova execução.

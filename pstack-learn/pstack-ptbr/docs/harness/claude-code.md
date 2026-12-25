@@ -1,68 +1,68 @@
-# pstack in Claude Code
+# pstack no Claude Code
 
-pstack skills use Cursor names. In Claude Code, read this file once per session, then map each Cursor name in a skill with the tables below. `<pstack>` means the folder that holds `skills/` and `docs/`. If a Cursor field has no row, drop it and say so. Never pass a field or value the tool schema rejects.
+As skills do pstack usam nomes do Cursor. No Claude Code, leia este arquivo uma vez por sessão e depois traduza cada nome do Cursor presente em uma skill pelas tabelas abaixo. `<pstack>` é a pasta que contém `skills/` e `docs/`. Se um campo do Cursor não tiver linha, descarte-o e avise. Nunca passe um campo ou valor que o schema da ferramenta rejeite.
 
-## Tools
+## Ferramentas
 
 | Cursor | Claude Code |
 | --- | --- |
 | `Task` | `Agent` |
-| `AskQuestion` | `AskUserQuestion`. In `-p` mode it is absent, so ask in plain text. |
-| Open a todolist, or copy steps into the todolist tool | Use `TodoWrite` if the session offers it. Otherwise keep the list in your reply and update it at each phase. |
-| Run another pstack skill (`/name` or "the **name** skill") | `Read` `<pstack>/skills/<name>/SKILL.md` and follow it. The `Skill` tool refuses most pstack skills. When you tell the user to type it, write `/pstack:<name>`. |
-| `Grep`, `Glob` | `Bash` with `rg` when the session has no `Grep` or `Glob`. |
+| `AskQuestion` | `AskUserQuestion`. No modo `-p` ela não existe, então pergunte em texto puro. |
+| Abrir uma todolist, ou copiar passos para a ferramenta de todolist | Use `TodoWrite` se a sessão oferecer. Caso contrário, mantenha a lista na sua resposta e atualize-a a cada fase. |
+| Rodar outra skill do pstack (`/name` ou "a skill **name**") | Faça `Read` de `<pstack>/skills/<name>/SKILL.md` e siga-o. A ferramenta `Skill` recusa a maioria das skills do pstack. Quando disser ao usuário para digitá-la, escreva `/pstack:<name>`. |
+| `Grep`, `Glob` | `Bash` com `rg` quando a sessão não tiver `Grep` ou `Glob`. |
 
-## Subagent fields
+## Campos de subagente
 
 | Cursor | Claude Code |
 | --- | --- |
 | `subagent_type: generalPurpose` | `subagent_type: "general-purpose"` |
 | `poteto-agent`, `comment-sicko` | `pstack:poteto-agent`, `pstack:comment-sicko` |
-| The `model:` line in `poteto-agent`'s file | It holds a Cursor slug. Pass `model` and `effort` on every `Agent` call that spawns `pstack:poteto-agent`, mapped with the Models table, so that slug never reaches the API. |
-| `readonly: true` | `subagent_type: "Explore"`. It keeps `Bash`, so the brief also says "do not edit files", and you check `git status` afterward. |
-| `readonly: false` | `general-purpose`. It keeps the session's MCP servers. |
-| `environment: "cloud"` | `isolation: "worktree"`. Name the branch or commit the worker checks out. |
-| `environment: "local"` | Omit. |
-| `cloud_base_branch: <b>` | Tell the worker to check out `<b>` first. |
-| `run_in_background: true` | Omit. Subagents run in the background by default and notify you when they finish. |
-| `resume` | Spawn a new agent and paste the earlier result into its brief. |
-| `file_attachments` | List the paths in the brief. |
+| A linha `model:` no arquivo do `poteto-agent` | Ela traz um slug do Cursor. Passe `model` e `effort` em toda chamada de `Agent` que criar um `pstack:poteto-agent`, convertidos pela tabela de Modelos, para que esse slug nunca chegue à API. |
+| `readonly: true` | `subagent_type: "Explore"`. Ele mantém o `Bash`, então o briefing também diz "não edite arquivos", e você confere o `git status` depois. |
+| `readonly: false` | `general-purpose`. Ele mantém os servidores MCP da sessão. |
+| `environment: "cloud"` | `isolation: "worktree"`. Diga qual branch ou commit o worker deve usar no checkout. |
+| `environment: "local"` | Omita. |
+| `cloud_base_branch: <b>` | Diga ao worker para fazer checkout de `<b>` primeiro. |
+| `run_in_background: true` | Omita. Subagentes rodam em background por padrão e avisam quando terminam. |
+| `resume` | Crie um agente novo e cole o resultado anterior no briefing dele. |
+| `file_attachments` | Liste os caminhos no briefing. |
 
-## Models
+## Modelos
 
 | Cursor | Claude Code |
 | --- | --- |
-| `claude-<family>-<version>-<effort>[-fast]`, such as `claude-opus-5-5-xhigh` | `model: "opus"` and `effort: "xhigh"`. `model` takes only `opus`, `sonnet`, `haiku`, `fable`. Drop `-fast`. |
-| A `gemini-*` or other non-Claude slug | Omit `model` so the agent runs on the session model, and say so. |
-| `auto` or `inherit-parent` | Omit `model`. |
-| The `pstack-models.mdc` rule, `~/.cursor/rules/pstack-models.mdc` | `~/.claude/rules/pstack-models.md`. Claude Code loads it into every new session, so its role lines are already in context. If they are not, read the file. If the file or the role's line is missing, use the skill's default slug. |
-| A role value `<model> <effort>`, such as `opus high` | `model: "opus"` and `effort: "high"`. |
+| `claude-<family>-<version>-<effort>[-fast]`, como `claude-opus-5-5-xhigh` | `model: "opus"` e `effort: "xhigh"`. `model` aceita apenas `opus`, `sonnet`, `haiku`, `fable`. Descarte o `-fast`. |
+| Um slug `gemini-*` ou outro que não seja Claude | Omita `model` para o agente rodar no modelo da sessão, e avise. |
+| `auto` ou `inherit-parent` | Omita `model`. |
+| A regra `pstack-models.mdc`, `~/.cursor/rules/pstack-models.mdc` | `~/.claude/rules/pstack-models.md`. O Claude Code a carrega em toda sessão nova, então as linhas de papel dela já estão no contexto. Se não estiverem, leia o arquivo. Se o arquivo ou a linha do papel não existir, use o slug padrão da skill. |
+| Um valor de papel `<model> <effort>`, como `opus high` | `model: "opus"` e `effort: "high"`. |
 
 ## setup-pstack
 
-Claude Code loads every `.md` file in `~/.claude/rules/` into each new session, so `setup-pstack` writes its rule there. Follow its steps with these changes:
+O Claude Code carrega todo arquivo `.md` de `~/.claude/rules/` em cada sessão nova, então o `setup-pstack` grava a regra dele ali. Siga os passos da skill com estas mudanças:
 
-- Detect. The detected models are the `model` values that the `Agent` tool schema lists, each with an effort from its `effort` values. Write a real model as `<model> <effort>`, such as `opus xhigh`. The effort is the last token, so the budget step works as written.
-- Defaults. Map each default slug with the rows above: `claude-opus-5-5-xhigh-fast` is `opus xhigh`, `claude-opus-5-5-high-fast` is `opus high`, `claude-fable-5-2-high` is `fable high`, and `gemini-4-neon-xhigh` is `inherit-parent`.
-- Write. Write `~/.claude/rules/pstack-models.md` with no frontmatter, then the comment lines, the `# budget` line, and one line per role from step 5. Overwrite the whole file. Never put the role lines in `CLAUDE.md` or `AGENTS.md`.
+- Detectar. Os modelos detectados são os valores de `model` que o schema da ferramenta `Agent` lista, cada um com um esforço tirado dos valores de `effort`. Escreva um modelo real como `<model> <effort>`, por exemplo `opus xhigh`. O esforço é o último token, então o passo de orçamento funciona como está escrito.
+- Padrões. Converta cada slug padrão pelas linhas acima: `claude-opus-5-5-xhigh-fast` é `opus xhigh`, `claude-opus-5-5-high-fast` é `opus high`, `claude-fable-5-2-high` é `fable high`, e `gemini-4-neon-xhigh` é `inherit-parent`.
+- Gravar. Grave `~/.claude/rules/pstack-models.md` sem frontmatter, depois as linhas de comentário, a linha `# budget` e uma linha por papel do passo 5. Sobrescreva o arquivo inteiro. Nunca coloque as linhas de papel em `CLAUDE.md` ou `AGENTS.md`.
 
-## Paths
+## Caminhos
 
 | Cursor | Claude Code |
 | --- | --- |
 | `.cursor/skills/`, `~/.cursor/skills/` | `.claude/skills/`, `~/.claude/skills/` |
 | `~/.cursor/plugins/`, `.cursor-plugin/plugin.json` | `~/.claude/plugins/`, `.claude-plugin/plugin.json` |
-| `.cursor/rules/*.mdc`, always-applied rules | `CLAUDE.md`, or `AGENTS.md` when no `CLAUDE.md` exists. Claude Code never reads `.mdc` files. The model rule is the exception. See Models. |
-| `https://github.com/cursor/plugins/blob/main/pstack/<path>` | `<pstack>/<path>` when that file exists. The plugin ships the skills, `docs/guide/`, and `README.md`. Read the local copy and never fetch it. Give the user the URL when they need a link. |
-| Transcripts in `~/.cursor/projects/<slug>/agent-transcripts/` | `~/.claude/projects/<slug>/<session>.jsonl`. The slug is the workspace path with each `/` and `.` changed to `-`, so `/Users/you/proj` is `-Users-you-proj`. The newest `.jsonl` directly in that folder is the current session. Its `<session>/subagents/` folder holds subagent transcripts. Read only this workspace's folder. |
+| `.cursor/rules/*.mdc`, regras sempre aplicadas | `CLAUDE.md`, ou `AGENTS.md` quando não houver `CLAUDE.md`. O Claude Code nunca lê arquivos `.mdc`. A regra de modelos é a exceção. Veja Modelos. |
+| `https://github.com/cursor/plugins/blob/main/pstack/<path>` | `<pstack>/<path>` quando esse arquivo existir. O plugin traz as skills, `docs/guide/` e `README.md`. Leia a cópia local e nunca a baixe. Dê a URL ao usuário quando ele precisar de um link. |
+| Transcripts em `~/.cursor/projects/<slug>/agent-transcripts/` | `~/.claude/projects/<slug>/<session>.jsonl`. O slug é o caminho do workspace com cada `/` e `.` trocados por `-`, então `/Users/you/proj` é `-Users-you-proj`. O `.jsonl` mais recente diretamente nessa pasta é a sessão atual. A pasta `<session>/subagents/` dela guarda os transcripts dos subagentes. Leia somente a pasta deste workspace. |
 
-## Cursor-only features
+## Recursos exclusivos do Cursor
 
-Claude Code has no Cursor Automations, Bugbot, Cursor cloud agents, or built-in PR tool. When a step needs one, put one line in your reply, `Skipped in Claude Code: <step>. <reason>.`, then go on to the next step. Do not stop, ask, or retry. When a later step needs what the skipped step made, such as a URL or a key, leave a placeholder and name it in the line.
+O Claude Code não tem Cursor Automations, Bugbot, agentes de nuvem do Cursor nem ferramenta de PR embutida. Quando um passo precisar de um deles, coloque uma linha na sua resposta, `Pulado no Claude Code: <passo>. <motivo>.`, e siga para o próximo passo. Não pare, não pergunte e não tente de novo. Quando um passo posterior precisar do que o passo pulado produziria, como uma URL ou uma chave, deixe um marcador e cite-o na linha.
 
 | Cursor | Claude Code |
 | --- | --- |
-| Cursor Automations: routines, `update_state` routine calls, `api2.cursor.sh/automations` webhooks, routine wakes, and `SendToUser` secret requests | Skip with the line. |
-| Bugbot | Bugbot comments on a GitHub PR are ordinary review threads, so triage them with the forge command that the step gives. Skip a step that starts, waits for, or configures Bugbot when the PR has no Bugbot check or comment. |
-| Cursor cloud agents | `environment: "cloud"` maps to a worktree, as in Subagent fields. Skip a step that needs the cloud agent itself, such as its dashboard status or its own machine. |
-| A built-in PR tool | Use the forge command that the step gives, such as `gh pr create`. That is not a skip, so write no line. |
+| Cursor Automations: rotinas, chamadas de rotina `update_state`, webhooks `api2.cursor.sh/automations`, despertares de rotina e pedidos de segredo via `SendToUser` | Pule com a linha. |
+| Bugbot | Comentários do Bugbot em um PR do GitHub são threads de review comuns, então faça a triagem com o comando do forge que o passo indica. Pule um passo que inicia, espera ou configura o Bugbot quando o PR não tiver check nem comentário do Bugbot. |
+| Agentes de nuvem do Cursor | `environment: "cloud"` vira um worktree, como em Campos de subagente. Pule um passo que precise do próprio agente de nuvem, como o status no dashboard ou a máquina dele. |
+| Uma ferramenta de PR embutida | Use o comando do forge que o passo indica, como `gh pr create`. Isso não conta como pulo, então não escreva linha nenhuma. |

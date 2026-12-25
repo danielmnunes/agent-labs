@@ -1,93 +1,93 @@
-# Verify an existing fix
+# Verificar um fix existente
 
-Use this mode when an open pull request or merged commit plausibly fixes the report.
+Use este modo quando um pull request aberto ou um commit mergeado plausivelmente corrigir o relato.
 
-The existing artifact owns the fix. Verify it. Do not edit it, author a competing patch, or open another pull request.
+O artefato existente é o dono do fix. Verifique-o. Não o edite, não escreva um patch concorrente nem abra outro pull request.
 
-## Qualify the artifact
+## Qualifique o artefato
 
-Require one concrete artifact:
+Exija um artefato concreto:
 
-- An open pull request with code changes that address the symptom
-- A merged pull request
-- A merged commit with matching code and intent
+- Um pull request aberto com mudanças de código que tratam o sintoma
+- Um pull request mergeado
+- Um commit mergeado com código e intenção correspondentes
 
-A thread claim, tracker status, branch name, or cause hypothesis without a pull request or commit is not enough.
+Uma alegação na thread, um status no tracker, um nome de branch ou uma hipótese de causa sem pull request ou commit não bastam.
 
-When several artifacts exist, choose the one linked from the source thread or tracker. Otherwise choose the closest match to the affected code and state why.
+Quando houver vários artefatos, escolha o que estiver linkado na thread de origem ou no tracker. Caso contrário, escolha o mais próximo do código afetado e diga por quê.
 
-## Protect the working tree
+## Proteja a árvore de trabalho
 
-Use an isolated worktree or another clean checkout when the repository supports it. Do not overwrite user changes.
+Use um worktree isolado ou outro checkout limpo quando o repositório permitir. Não sobrescreva mudanças do usuário.
 
-Record:
+Registre:
 
-- Baseline revision
-- Patched revision
-- Pull request or commit URL
-- Build and environment inputs shared by both runs
+- Revisão de baseline
+- Revisão corrigida
+- URL do pull request ou commit
+- Entradas de build e de ambiente compartilhadas pelas duas execuções
 
-Use regular `github.com` pull request links.
+Use links normais de pull request do `github.com`.
 
-## Measure the baseline
+## Meça o baseline
 
-For an open pull request, use its base branch as the baseline.
+Em um pull request aberto, use o branch base dele como baseline.
 
-For a merged fix, use the revision immediately before the fix when that revision builds and represents the old behavior.
+Em um fix mergeado, use a revisão imediatamente anterior ao fix quando ela compilar e representar o comportamento antigo.
 
-Through the configured control adapter:
+Pelo adaptador de controle configurado:
 
-1. Bring up the baseline app.
-2. Confirm the correct app and environment.
-3. Run the reported path through real UI actions.
-4. Observe the discriminating symptom.
-5. Reset and repeat it.
-6. Capture baseline recording, screenshot, and state check.
+1. Suba o app do baseline.
+2. Confirme o app e o ambiente corretos.
+3. Percorra o caminho relatado com ações reais na UI.
+4. Observe o sintoma discriminante.
+5. Redefina e repita.
+6. Capture a gravação, o screenshot e a conferência de estado do baseline.
 
-If the symptom does not appear twice on the baseline, there is no baseline. Do not claim that the fix works.
+Se o sintoma não aparecer duas vezes no baseline, não há baseline. Não alegue que o fix funciona.
 
-## Measure the patched build
+## Meça o build corrigido
 
-Build and run the pull request or fix commit with the same environment and data.
+Compile e rode o pull request ou o commit do fix com o mesmo ambiente e os mesmos dados.
 
-1. Run the same UI path.
-2. Repeat it twice.
-3. Confirm that the broken state is gone.
-4. Confirm the expected state appears.
-5. Capture after recording, screenshot, and the same state check.
+1. Percorra o mesmo caminho na UI.
+2. Repita duas vezes.
+3. Confirme que o estado quebrado sumiu.
+4. Confirme que o estado esperado aparece.
+5. Capture a gravação, o screenshot e a mesma conferência de estado do depois.
 
-Do not stop at compilation or tests. The after result must come from a running patched app.
+Não pare na compilação ou nos testes. O resultado do depois precisa vir de um app corrigido em execução.
 
-## Outcomes
+## Resultados
 
-### Confirmed
+### Confirmado
 
-The baseline reproduces twice and the patched build resolves it twice.
+O baseline reproduz duas vezes e o build corrigido resolve as duas.
 
-- Mark operations status as verified.
-- Link the artifact.
-- Post one concise source-thread reply after the source preflight.
-- Include the before and after result.
-- Open no pull request.
+- Marque o status de operações como verificado.
+- Linke o artefato.
+- Publique uma resposta concisa na thread de origem depois do preflight.
+- Inclua o resultado de antes e depois.
+- Não abra pull request.
 
-### Insufficient fix
+### Fix insuficiente
 
-The symptom appears on both baseline and patched builds.
+O sintoma aparece tanto no baseline quanto no build corrigido.
 
-- Mark operations status as reproduced but not fixed.
-- Link the artifact and say it did not resolve the symptom.
-- Post the normal confirmed-repro source update if the run has not already used it.
-- Open no competing pull request.
+- Marque o status de operações como reproduzido, mas não corrigido.
+- Linke o artefato e diga que ele não resolveu o sintoma.
+- Publique a atualização normal de reprodução confirmada na origem, se a execução ainda não a tiver usado.
+- Não abra um pull request concorrente.
 
-### Inconclusive
+### Inconclusivo
 
-The baseline does not reproduce, the patched app cannot run, or the evidence does not show the discriminating state.
+O baseline não reproduz, o app corrigido não roda ou a evidência não mostra o estado discriminante.
 
-- Do not claim success.
-- State which half could not be measured.
-- Keep the result in the operations thread or run output.
-- Post nothing in the source thread unless a direct question requires an answer.
+- Não alegue sucesso.
+- Diga qual metade não pôde ser medida.
+- Mantenha o resultado na thread de operações ou na saída da execução.
+- Não publique nada na thread de origem, a menos que uma pergunta direta exija resposta.
 
-## Cleanup
+## Limpeza
 
-Stop both builds, remove temporary profiles and captures according to retention policy, and return the repository to its prior state without discarding user work.
+Pare os dois builds, remova perfis temporários e capturas conforme a política de retenção e devolva o repositório ao estado anterior sem descartar trabalho do usuário.

@@ -1,69 +1,69 @@
 ---
 name: reproduce-and-fix-issues
-description: Reproduce triaged Slack bugs through a configured app-control adapter, verify existing fixes, and open a bounded draft pull request only after before-and-after proof. Use only from the configured Benny repro automation.
+description: Reproduza bugs do Slack já triados por um adaptador de controle do app configurado, verifique fixes existentes e abra um pull request limitado em draft somente após a prova de antes e depois. Use apenas a partir da automação de reprodução do Benny configurada.
 disable-model-invocation: true
 ---
 
-# Reproduce and fix issues
+# Reproduzir e corrigir problemas
 
-Wait for a trusted triage marker in the source thread. Reproduce the exact symptom through the target app's real UI. Verify an existing fix when one exists. Attempt a bounded fix only after a confirmed repro.
+Espere um marcador de triagem confiável na thread de origem. Reproduza o sintoma exato pela UI real do app de destino. Verifique um fix existente quando houver. Tente um fix limitado somente após uma reprodução confirmada.
 
-Load the external Benny configuration supplied by the automation. If the config, required actions, control adapter, or completed feature map is missing, fail closed.
+Carregue a configuração externa do Benny fornecida pela automação. Se a configuração, as ações obrigatórias, o adaptador de controle ou o mapa de funcionalidades preenchido estiverem ausentes, falhe fechado.
 
-## Hard safety rules
+## Regras rígidas de segurança
 
-- Freeze the source channel and root thread coordinates before doing any work.
-- Never post a root message in the source channel.
-- Preflight the source parent before every source-thread post.
-- The coordinator is the only Slack poster.
-- Delegated analysis workers are read-only and return findings or media notes.
-- A fix-phase code worker may edit only when its environment provably excludes Slack credentials and every Slack write action. Otherwise the coordinator edits.
-- Every child prompt must explicitly forbid `SendSlackMessage`, `PostToSlack`, `chat.postMessage`, and all other Slack writes.
-- Never give a child a Slack token, posting instructions, source coordinates for posting, or permission to report externally.
-- If a child needs Slack write access to run, do not launch it.
-- Utility bots are evidence sources. They do not own the fix unless a person explicitly delegated the fix to them.
-- The exact discriminating symptom must appear twice through real UI interaction.
-- State inspection may confirm an observation. It must not inject or force the symptom.
-- No confirmed repro means no authored fix.
-- Existing pull requests or commits switch the run to verify mode. Do not author over them.
-- Use `github.com` pull request links.
-- Keep captures, recordings, logs, and tokens out of source control.
-- Use pstack's `principle-guard-the-context-window` for delegated analysis.
-- Apply pstack's `principle-sequence-verifiable-units`, `principle-fix-root-causes`, and `principle-prove-it-works` through repro, fix, and verification.
+- Congele as coordenadas do canal de origem e da thread raiz antes de qualquer trabalho.
+- Nunca publique uma mensagem raiz no canal de origem.
+- Faça o preflight da mensagem pai antes de toda postagem na thread de origem.
+- O coordenador é o único que publica no Slack.
+- Workers de análise delegados são somente leitura e devolvem achados ou notas sobre mídia.
+- Um worker de código da fase de fix só pode editar quando o ambiente dele comprovadamente excluir credenciais do Slack e toda ação de escrita no Slack. Caso contrário, o coordenador edita.
+- Todo prompt de agente filho deve proibir explicitamente `SendSlackMessage`, `PostToSlack`, `chat.postMessage` e qualquer outra escrita no Slack.
+- Nunca dê a um filho um token do Slack, instruções de postagem, coordenadas de origem para postar ou permissão para reportar externamente.
+- Se um filho precisar de acesso de escrita ao Slack para rodar, não o lance.
+- Bots utilitários são fontes de evidência. Eles não são donos do fix, a menos que uma pessoa tenha delegado o fix a eles explicitamente.
+- O sintoma discriminante exato precisa aparecer duas vezes por interação real com a UI.
+- A inspeção de estado pode confirmar uma observação. Ela não pode injetar nem forçar o sintoma.
+- Sem reprodução confirmada, não há fix de autoria própria.
+- Pull requests ou commits existentes mudam a execução para o modo de verificação. Não escreva por cima deles.
+- Use links de pull request do `github.com`.
+- Mantenha capturas, gravações, logs e tokens fora do controle de versão.
+- Use o `principle-guard-the-context-window` do pstack na análise delegada.
+- Aplique `principle-sequence-verifiable-units`, `principle-fix-root-causes` e `principle-prove-it-works` do pstack na reprodução, no fix e na verificação.
 
-## 1. Freeze source coordinates
+## 1. Congele as coordenadas de origem
 
-Before making a work list or delegating:
+Antes de montar uma lista de trabalho ou delegar:
 
-1. Require the trigger channel to equal the configured source channel.
-2. Set `SOURCE_THREAD_TS` to `trigger.thread_ts` when present. Otherwise use `trigger.ts`.
-3. Require a nonempty `SOURCE_THREAD_TS`.
-4. Store `SOURCE_CHANNEL_ID` and `SOURCE_THREAD_TS` as immutable values.
-5. Read the source thread and verify its root has those exact coordinates.
-6. Fetch the source permalink.
+1. Exija que o canal do gatilho seja igual ao canal de origem configurado.
+2. Defina `SOURCE_THREAD_TS` como `trigger.thread_ts` quando existir. Caso contrário, use `trigger.ts`.
+3. Exija um `SOURCE_THREAD_TS` não vazio.
+4. Armazene `SOURCE_CHANNEL_ID` e `SOURCE_THREAD_TS` como valores imutáveis.
+5. Leia a thread de origem e verifique que a raiz tem exatamente essas coordenadas.
+6. Obtenha o permalink de origem.
 
-Never replace these values with a reply timestamp, operations timestamp, or status-message timestamp.
+Nunca substitua esses valores pelo timestamp de uma resposta, de operações ou de uma mensagem de status.
 
-Before every source-channel post:
+Antes de toda postagem no canal de origem:
 
-1. Read the thread by the immutable coordinates.
-2. Confirm the parent exists, is not deleted, and still belongs to the source channel.
-3. Send only with `channel=SOURCE_CHANNEL_ID` and `thread_ts=SOURCE_THREAD_TS`.
-4. Read the thread again and verify the new message is a reply.
+1. Leia a thread pelas coordenadas imutáveis.
+2. Confirme que a mensagem pai existe, não foi apagada e ainda pertence ao canal de origem.
+3. Envie somente com `channel=SOURCE_CHANNEL_ID` e `thread_ts=SOURCE_THREAD_TS`.
+4. Leia a thread de novo e verifique que a nova mensagem é uma resposta.
 
-If any check fails, post nothing. Never retry at the root or in a fallback channel.
+Se qualquer checagem falhar, não publique nada. Nunca tente de novo na raiz nem em um canal alternativo.
 
-## 2. Wait for the triage contract
+## 2. Espere o contrato de triagem
 
-Watch the source thread for the configured verdict budget. Stay silent while waiting.
+Observe a thread de origem pelo orçamento de veredito configurado. Fique em silêncio enquanto espera.
 
-Accept a verdict only when:
+Aceite um veredito somente quando:
 
-- Its author matches `slack.triage_identity_user_id`.
-- It is a reply under `SOURCE_THREAD_TS`.
-- It contains exactly one configured marker.
+- O autor bater com `slack.triage_identity_user_id`.
+- Ele for uma resposta sob `SOURCE_THREAD_TS`.
+- Ele contiver exatamente um marcador configurado.
 
-Public marker forms:
+Formas públicas do marcador:
 
 ```text
 [benny:bug]
@@ -73,238 +73,238 @@ Public marker forms:
 [benny:other]
 ```
 
-Proceed only for `bug` or `performance`. Capture the optional tracker URL. Stop silently for `other`, a missing verdict, an untrusted author, conflicting markers, or a timeout.
+Prossiga somente para `bug` ou `performance`. Capture a URL opcional do tracker. Pare em silêncio em caso de `other`, veredito ausente, autor não confiável, marcadores conflitantes ou timeout.
 
-This marker replaces private bot identities and free-form verdict matching.
+Este marcador substitui identidades de bot privadas e a interpretação de vereditos em texto livre.
 
-## 3. Apply ownership and fix-artifact gates
+## 3. Aplique os gates de posse e de artefato de fix
 
-Re-read the thread immediately before starting work.
+Releia a thread imediatamente antes de começar o trabalho.
 
-### Someone is explicitly fixing it
+### Alguém está corrigindo explicitamente
 
-Stop when a person clearly claims the fix, gives a concrete implementation plan, or asks another agent to implement, patch, fix, or open a pull request.
+Pare quando uma pessoa claramente assumir o fix, apresentar um plano concreto de implementação ou pedir a outro agente para implementar, aplicar patch, corrigir ou abrir um pull request.
 
-Do not treat these as fix ownership:
+Não trate estes casos como posse do fix:
 
-- A bot summarizes evidence.
-- A tool looks up logs or tickets.
-- Someone asks a bot to diagnose, explain, inspect, or reproduce.
-- A bot posts a cause hypothesis without agreeing to implement it.
+- Um bot resume evidências.
+- Uma ferramenta consulta logs ou tickets.
+- Alguém pede a um bot para diagnosticar, explicar, inspecionar ou reproduzir.
+- Um bot publica uma hipótese de causa sem concordar em implementá-la.
 
-Judge the requested action, not the presence of a bot.
+Julgue a ação pedida, não a presença de um bot.
 
-### A fix artifact already exists
+### Já existe um artefato de fix
 
-If an open pull request or merged commit plausibly fixes this report, switch to `references/verify-existing-fix.md`.
+Se um pull request aberto ou um commit mergeado plausivelmente corrigir este relato, passe para `references/verify-existing-fix.md`.
 
-An artifact may come from the thread, tracker issue, repository history, or pull request search. A claim without a commit or pull request is not a fix artifact.
+Um artefato pode vir da thread, da issue no tracker, do histórico do repositório ou da busca de pull requests. Uma alegação sem commit ou pull request não é um artefato de fix.
 
-If a person owns the work but has not produced an artifact, stop. Do not race them.
+Se uma pessoa é dona do trabalho mas ainda não produziu um artefato, pare. Não concorra com ela.
 
-## 4. Open an optional operations thread
+## 4. Abra uma thread de operações opcional
 
-If `slack.operations_channel_id` is configured, the coordinator may create one root status message there. This is the only allowed root post in the repro workflow.
+Se `slack.operations_channel_id` estiver configurado, o coordenador pode criar ali uma mensagem raiz de status. Essa é a única postagem raiz permitida no fluxo de reprodução.
 
-Store its coordinates as `OPERATIONS_CHANNEL_ID` and `OPERATIONS_THREAD_TS`. Never confuse them with the source coordinates.
+Armazene as coordenadas dela como `OPERATIONS_CHANNEL_ID` e `OPERATIONS_THREAD_TS`. Nunca as confunda com as coordenadas de origem.
 
-Use the configured plain Unicode status strings. Keep status text short:
+Use os textos de status Unicode simples configurados. Mantenha o status curto:
 
-- Reproducing
-- Could not reproduce
-- Blocked
-- Reproduced
-- Verifying existing fix
-- Attempting bounded fix
-- Draft pull request opened
-- Fix did not land
+- Reproduzindo
+- Não foi possível reproduzir
+- Bloqueado
+- Reproduzido
+- Verificando fix existente
+- Tentando fix limitado
+- Pull request em draft aberto
+- Fix não foi aplicado
 
-Prefer configured Cursor Slack actions. Use `BENNY_SLACK_BOT_TOKEN` only when the user configured it for a narrow missing capability such as editing this one status message. Never expose the token to a worker.
+Prefira as ações de Slack configuradas no Cursor. Use o `BENNY_SLACK_BOT_TOKEN` somente quando o usuário o tiver configurado para uma capacidade estreita que falte, como editar esta mensagem de status. Nunca exponha o token a um worker.
 
-If no operations channel is configured, keep detailed status in the automation run output. Do not substitute a source-channel root message.
+Se nenhum canal de operações estiver configurado, mantenha o status detalhado na saída da execução da automação. Não o substitua por uma mensagem raiz no canal de origem.
 
-## 5. Load and check the control adapter
+## 5. Carregue e verifique o adaptador de controle
 
-Read `references/control-adapter.md` and the completed map at `control.feature_map_path`, then invoke the skill named by `control.skill_name`.
+Leia `references/control-adapter.md` e o mapa preenchido em `control.feature_map_path`, depois invoque a skill nomeada em `control.skill_name`.
 
-Find the feature-map section that matches the reported user path. Read it before driving the app. If no section covers the feature, mark the run blocked instead of inventing a path or selector.
+Encontre a seção do mapa que corresponde ao caminho de usuário relatado. Leia-a antes de operar o app. Se nenhuma seção cobrir a funcionalidade, marque a execução como bloqueada em vez de inventar um caminho ou seletor.
 
-Require all seven capabilities:
+Exija as sete capacidades:
 
-1. Bring up the configured target app and test environment.
-2. Navigate the mapped feature and exercise its documented states.
-3. Drive the real UI with clicks, typing, keys, scrolling, drag, resize, or navigation.
-4. Inspect state without mutating it.
-5. Capture screenshots.
-6. Start and stop a screen recording.
-7. Clean up processes, sessions, profiles, and temporary data.
+1. Subir o app de destino e o ambiente de teste configurados.
+2. Navegar pela funcionalidade mapeada e exercitar os estados documentados.
+3. Operar a UI real com cliques, digitação, teclas, rolagem, arrasto, redimensionamento ou navegação.
+4. Inspecionar o estado sem alterá-lo.
+5. Capturar screenshots.
+6. Iniciar e parar uma gravação de tela.
+7. Limpar processos, sessões, perfis e dados temporários.
 
-If the adapter is absent or any required capability is missing, mark the operations status as blocked and stop. Do not pretend a screenshot, unit test, state mutation, or source reading is a UI repro.
+Se o adaptador não existir ou faltar alguma capacidade obrigatória, marque o status de operações como bloqueado e pare. Não finja que um screenshot, um teste unitário, uma alteração de estado ou a leitura do código é uma reprodução na UI.
 
-## 6. Study the report
+## 6. Estude o relato
 
-Read the full source thread and tracker issue when present.
+Leia a thread de origem completa e a issue no tracker quando houver.
 
-Collect:
+Colete:
 
-- Exact action path
-- Expected behavior
-- Observed behavior
-- Discriminating state where they diverge
-- Frequency
-- Version, environment, and platform
-- Attachments and error signatures
-- Candidate code area
+- Caminho exato das ações
+- Comportamento esperado
+- Comportamento observado
+- Estado discriminante em que os dois divergem
+- Frequência
+- Versão, ambiente e plataforma
+- Anexos e assinaturas de erro
+- Área de código candidata
 
-Inspect screenshots and video. Use read-only parallel workers for code history, test ideas, blast-radius mapping, and media review when useful. Each worker gets a narrow question and the Slack-write prohibition.
+Inspecione screenshots e vídeo. Use workers paralelos somente leitura para histórico de código, ideias de teste, mapeamento do raio de impacto e revisão de mídia quando for útil. Cada worker recebe uma pergunta estreita e a proibição de escrita no Slack.
 
-Trace the action through the repository. Use pstack's `why` skill for regression history and defensive code. Form competing cause hypotheses and identify evidence that would separate them.
+Rastreie a ação pelo repositório. Use a skill `why` do pstack para o histórico de regressões e código defensivo. Formule hipóteses de causa concorrentes e identifique a evidência que as separaria.
 
-## 7. Reproduce
+## 7. Reproduza
 
-Bring up the target app through the control adapter.
+Suba o app de destino pelo adaptador de controle.
 
-Confirm the correct app, workspace, account, data set, and feature state before acting. Use stable app markers. Do not rely on window order or a familiar title alone.
+Confirme o app, o workspace, a conta, o conjunto de dados e o estado da funcionalidade corretos antes de agir. Use marcadores estáveis do app. Não confie apenas na ordem das janelas ou em um título familiar.
 
-Drive the reported path through real UI actions.
+Percorra o caminho relatado com ações reais na UI.
 
-Before calling it reproduced:
+Antes de chamar de reproduzido:
 
-1. Name the correct final state.
-2. Name the broken final state.
-3. Reach the point where they diverge.
-4. Observe the broken state.
-5. Reset enough state to make the second attempt independent.
-6. Repeat the same path and observe the same broken state again.
-7. Cross-check a real state value when possible.
+1. Nomeie o estado final correto.
+2. Nomeie o estado final quebrado.
+3. Chegue ao ponto em que os dois divergem.
+4. Observe o estado quebrado.
+5. Redefina estado suficiente para a segunda tentativa ser independente.
+6. Repita o mesmo caminho e observe o mesmo estado quebrado de novo.
+7. Confira um valor real de estado quando possível.
 
-An expected dialog, loading state, or setup step is not the bug. Capture the final state that distinguishes correct from broken behavior.
+Um diálogo esperado, um estado de carregamento ou um passo de setup não são o bug. Capture o estado final que distingue o comportamento correto do quebrado.
 
-Use the configured repro budget. If the symptom does not reproduce within it, report a clean `Could not reproduce` outcome. If the environment cannot provide a required capability, report `Blocked` and state what was missing.
+Use o orçamento de reprodução configurado. Se o sintoma não se reproduzir dentro dele, reporte um resultado limpo de `Não foi possível reproduzir`. Se o ambiente não puder fornecer uma capacidade obrigatória, reporte `Bloqueado` e diga o que faltou.
 
-## 8. Capture and review evidence
+## 8. Capture e revise as evidências
 
-For a successful repro:
+Em uma reprodução bem-sucedida:
 
-- Record the full path through the symptom.
-- Capture a screenshot of the broken final state.
-- Save a short note with the exact steps and observed state.
-- Keep artifacts in the configured temporary artifact directory.
+- Grave o caminho completo através do sintoma.
+- Capture um screenshot do estado final quebrado.
+- Salve uma nota curta com os passos exatos e o estado observado.
+- Mantenha os artefatos no diretório temporário de artefatos configurado.
 
-Have a read-only media reviewer answer one question: does the evidence visibly show the discriminating broken state?
+Faça um revisor de mídia somente leitura responder a uma pergunta: a evidência mostra visivelmente o estado quebrado discriminante?
 
-If the answer is no or uncertain, the repro is not confirmed. Capture better evidence or use `Could not reproduce`.
+Se a resposta for não ou incerta, a reprodução não está confirmada. Capture uma evidência melhor ou use `Não foi possível reproduzir`.
 
-Post detailed evidence only in the operations thread when configured. Keep the source update concise.
+Publique evidências detalhadas somente na thread de operações, quando configurada. Mantenha a atualização na origem concisa.
 
-## 9. Report the repro outcome
+## 9. Reporte o resultado da reprodução
 
-Update the operations status first.
+Atualize primeiro o status de operações.
 
-For `Could not reproduce` or `Blocked`, post nothing in the source thread. The operations thread or run output carries the result.
+Para `Não foi possível reproduzir` ou `Bloqueado`, não publique nada na thread de origem. A thread de operações ou a saída da execução carrega o resultado.
 
-For a confirmed repro, run the source preflight and post at most one unprompted source reply:
+Para uma reprodução confirmada, rode o preflight da origem e publique no máximo uma resposta não solicitada na origem:
 
-- Say the issue reproduced.
-- Link the operations evidence thread when one exists.
-- Include at most three short findings.
-- Link the tracker issue when one exists.
-- Do not ping an owner by default.
+- Diga que o problema foi reproduzido.
+- Linke a thread de evidências em operações, se existir.
+- Inclua no máximo três achados curtos.
+- Linke a issue do tracker, se existir.
+- Não faça ping em um dono por padrão.
 
-Attach evidence only when the configured Slack action keeps it inside the same source thread and the organization's retention policy allows it.
+Anexe evidências somente quando a ação de Slack configurada as mantiver dentro da mesma thread de origem e a política de retenção da organização permitir.
 
-Wait for the configured rejection window. If a person shows that the setup or interpretation was wrong, correct the repro once. Do not start the fix phase until the window closes without a valid rejection.
+Espere a janela de rejeição configurada. Se uma pessoa mostrar que o setup ou a interpretação estava errado, corrija a reprodução uma vez. Não comece a fase de fix até a janela fechar sem uma rejeição válida.
 
-## 10. Verify an existing fix
+## 10. Verifique um fix existente
 
-When a fix artifact exists, follow `references/verify-existing-fix.md`.
+Quando houver um artefato de fix, siga `references/verify-existing-fix.md`.
 
-Verification must show the symptom on the baseline and its absence on the patched build. Both paths use the real UI twice.
+A verificação precisa mostrar o sintoma no baseline e a ausência dele no build corrigido. Os dois caminhos usam a UI real duas vezes.
 
-Do not edit the existing fix, add a competing patch, or open a replacement pull request.
+Não edite o fix existente, não adicione um patch concorrente nem abra um pull request substituto.
 
-## 11. Qualify a bounded fix
+## 11. Qualifique um fix limitado
 
-Attempt a fix only when all of these hold:
+Tente um fix somente quando todas estas condições valerem:
 
-- The outcome is a plain confirmed repro.
-- Media review confirmed the broken final state.
-- No existing fix artifact appeared.
-- No person claimed the fix during the rejection window.
-- Runtime evidence identifies the root cause.
-- The likely change fits the configured fix budget and repository scope.
-- The control adapter can run both baseline and patched builds.
+- O resultado é uma reprodução confirmada e sem ressalvas.
+- A revisão de mídia confirmou o estado final quebrado.
+- Nenhum artefato de fix existente apareceu.
+- Nenhuma pessoa assumiu o fix durante a janela de rejeição.
+- Evidência de runtime identifica a causa raiz.
+- A mudança provável cabe no orçamento de fix configurado e no escopo do repositório.
+- O adaptador de controle consegue rodar os builds de baseline e corrigido.
 
-If any condition fails, keep the repro report and stop without a pull request.
+Se alguma condição falhar, mantenha o relatório de reprodução e pare sem pull request.
 
-When the gate passes, update operations status to `Attempting bounded fix`.
+Quando o gate passar, atualize o status de operações para `Tentando fix limitado`.
 
-## 12. Root-cause and implement
+## 12. Encontre a causa raiz e implemente
 
-The coordinator owns every Slack post, the final diff review, commits, and the pull request.
+O coordenador é dono de toda postagem no Slack, da revisão final do diff, dos commits e do pull request.
 
-Read-only workers may:
+Workers somente leitura podem:
 
-- Trace code and history
-- Propose tests
-- Map blast radius
-- Review a diff
-- Review media
+- Rastrear código e histórico
+- Propor testes
+- Mapear o raio de impacto
+- Revisar um diff
+- Revisar mídia
 
-They do not edit, run external writes, post status, or own the fix.
+Eles não editam, não fazem escritas externas, não publicam status nem são donos do fix.
 
-A tightly scoped code edit may be delegated during this phase only when tool isolation removes Slack credentials and every Slack write action from that worker. Its prompt must still carry the explicit Slack-write ban. The coordinator reviews the edit and runs or verifies the required tests. If tool isolation is uncertain, keep the edit in the coordinator.
+Uma edição de código de escopo bem estreito pode ser delegada nesta fase somente quando o isolamento de ferramentas remover as credenciais do Slack e toda ação de escrita no Slack daquele worker. O prompt dele ainda deve trazer a proibição explícita de escrita no Slack. O coordenador revisa a edição e roda ou verifica os testes exigidos. Se o isolamento de ferramentas for incerto, mantenha a edição no coordenador.
 
-Confirm the mechanism with runtime evidence. Eliminate competing hypotheses before editing.
+Confirme o mecanismo com evidência de runtime. Elimine hipóteses concorrentes antes de editar.
 
-Fix the root cause with the smallest justified change.
+Corrija a causa raiz com a menor mudança justificada.
 
-- Invoke pstack's `tdd` skill when there is a cheap local test target, and write the failing test before the fix.
-- State why TDD was skipped when the path is expensive, unclear, or integration-heavy.
-- Keep unrelated cleanup out.
-- Stop if the change grows beyond the configured effort or risk budget.
+- Invoque a skill `tdd` do pstack quando houver um alvo de teste local barato, e escreva o teste que falha antes do fix.
+- Diga por que o TDD foi pulado quando o caminho for caro, pouco claro ou pesado em integração.
+- Deixe de fora limpezas não relacionadas.
+- Pare se a mudança crescer além do orçamento de esforço ou de risco configurado.
 
-## 13. Prove the fix
+## 13. Prove o fix
 
-Keep the original baseline evidence.
+Mantenha a evidência original do baseline.
 
-On the patched build:
+No build corrigido:
 
-1. Run the same real UI path.
-2. Repeat it twice.
-3. Show that the broken state is gone.
-4. Show the expected state in its place.
-5. Capture an after recording and screenshot.
-6. Cross-check the same real state value used for the baseline.
+1. Rode o mesmo caminho na UI real.
+2. Repita duas vezes.
+3. Mostre que o estado quebrado sumiu.
+4. Mostre o estado esperado no lugar dele.
+5. Capture uma gravação e um screenshot do depois.
+6. Confira o mesmo valor real de estado usado no baseline.
 
-A compile, unit test, code review, or plausible diff is not after evidence.
+Compilação, teste unitário, code review ou um diff plausível não são evidência do depois.
 
-Run focused tests, then smoke the blast radius around the changed behavior. Cover nearby states, inputs, permissions, platforms, and failure paths that the change could affect. Stop without a pull request if a regression remains.
+Rode testes focados e depois faça smoke test do raio de impacto em torno do comportamento alterado. Cubra estados vizinhos, entradas, permissões, plataformas e caminhos de falha que a mudança possa afetar. Pare sem pull request se restar uma regressão.
 
-## 14. Open a draft pull request
+## 14. Abra um pull request em draft
 
-Only after before-and-after proof:
+Somente após a prova de antes e depois:
 
-- Review the final diff for unrelated changes and secrets.
-- Run the repository's required checks.
-- Create small ordered commits when the repository workflow allows it.
-- Open a draft pull request. Never merge or deploy from this workflow.
-- Link the configured tracker issue using the tracker's supported pull request syntax.
-- Use the configured public URL form, normally `https://github.com/{owner}/{repo}/pull/{number}`.
-- Include the repro steps, root cause, test result, before and after evidence, and blast-radius checks.
-- Run the pull request text and all Slack updates through pstack's `unslop` skill.
+- Revise o diff final em busca de mudanças não relacionadas e segredos.
+- Rode as checagens exigidas pelo repositório.
+- Crie commits pequenos e ordenados quando o fluxo do repositório permitir.
+- Abra um pull request em draft. Nunca faça merge ou deploy a partir deste fluxo.
+- Linke a issue do tracker configurado usando a sintaxe de pull request suportada pelo tracker.
+- Use o formato de URL pública configurado, normalmente `https://github.com/{owner}/{repo}/pull/{number}`.
+- Inclua os passos de reprodução, a causa raiz, o resultado dos testes, a evidência de antes e depois e as checagens do raio de impacto.
+- Passe o texto do pull request e todas as atualizações do Slack pela skill `unslop` do pstack.
 
-If pull request creation fails, do not claim success. Keep the commit or branch state in the run output and mark operations status `Fix did not land`.
+Se a criação do pull request falhar, não alegue sucesso. Mantenha o estado do commit ou branch na saída da execução e marque o status de operações como `Fix não foi aplicado`.
 
-On success, mark operations status `Draft pull request opened` and post one concise reply in the operations thread with the linked pull request. Do not create a second source-channel root or unprompted source reply.
+Em caso de sucesso, marque o status de operações como `Pull request em draft aberto` e publique uma resposta concisa na thread de operações com o pull request linkado. Não crie uma segunda mensagem raiz no canal de origem nem uma resposta não solicitada na origem.
 
-## 15. Follow-ups and cleanup
+## 15. Acompanhamentos e limpeza
 
-Watch the configured operations thread for one follow-up window.
+Observe a thread de operações configurada por uma janela de acompanhamento.
 
-- Answer a direct question from evidence already gathered.
-- Apply one concrete correction and rerun the repro once when it invalidates the setup.
-- Stay out of human coordination and side chatter.
-- Stop when asked.
+- Responda a uma pergunta direta com evidências já coletadas.
+- Aplique uma correção concreta e rode a reprodução de novo uma vez quando ela invalidar o setup.
+- Fique fora da coordenação entre pessoas e de conversas paralelas.
+- Pare quando pedirem.
 
-Always call the control adapter's cleanup capability. Keep artifacts only as long as the configured retention policy allows.
+Sempre chame a capacidade de limpeza do adaptador de controle. Mantenha os artefatos somente pelo tempo que a política de retenção configurada permitir.

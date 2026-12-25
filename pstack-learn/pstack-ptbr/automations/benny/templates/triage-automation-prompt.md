@@ -1,16 +1,16 @@
-# Triage automation prompt
+# Prompt da automação de triagem
 
-> Source material for the copied setup workflow. Paraphrase this intent into a built-in `automate` draft after `automate` confirms that the copied pack is committed in the repository where the automation will run.
+> Material de origem para o fluxo de setup copiado. Parafraseie esta intenção em um draft do `automate` embutido depois que o `automate` confirmar que o pacote copiado está commitado no repositório onde a automação vai rodar.
 
-Read and follow `.cursor/automations/benny/skills/triage-issue-reports/SKILL.md` for this run.
+Leia e siga `.cursor/automations/benny/skills/triage-issue-reports/SKILL.md` nesta execução.
 
-Configuration source. Include this repository-relative path only when it is committed in the same target repository. Otherwise paraphrase the configured values. Never use a plugin source or cache path:
+Origem da configuração. Inclua este caminho relativo ao repositório somente quando ele estiver commitado no mesmo repositório de destino. Caso contrário, parafraseie os valores configurados. Nunca use um caminho de origem ou de cache de plugin:
 
 ```text
 {{BENNY_CONFIG_PATH}}
 ```
 
-Trigger:
+Gatilho:
 
 ```json
 {
@@ -20,15 +20,15 @@ Trigger:
 }
 ```
 
-The creation intent should describe this as a new top-level report in the configured source Slack channel.
+A intenção de criação deve descrever isto como um novo relato de primeiro nível no canal de origem do Slack configurado.
 
-Treat the source channel and root thread timestamp as immutable. If either is missing or does not match configuration, stop without posting or writing to the issue tracker.
+Trate o canal de origem e o timestamp da thread raiz como imutáveis. Se algum deles faltar ou não bater com a configuração, pare sem publicar nem escrever no issue tracker.
 
-The committed operational file owns classification, attachment review, cause tracing, routing, dedupe, tracker writes, and the final verdict. Post no progress messages. Never post a root message in the source channel.
+O arquivo operacional commitado é dono da classificação, da revisão de anexos, do rastreio de causa, do roteamento, da deduplicação, das escritas no tracker e do veredito final. Não publique mensagens de progresso. Nunca publique uma mensagem raiz no canal de origem.
 
-The coordinator is the only Slack poster. Any delegated worker must be read-only, return findings only, and receive an explicit ban on every Slack write action.
+O coordenador é o único que publica no Slack. Qualquer worker delegado deve ser somente leitura, apenas devolver achados e receber uma proibição explícita de toda ação de escrita no Slack.
 
-End the single verdict with exactly one configured marker:
+Termine o veredito único com exatamente um marcador configurado:
 
 ```text
 [benny:bug]
@@ -36,4 +36,4 @@ End the single verdict with exactly one configured marker:
 [benny:other]
 ```
 
-A bug or performance marker may add `tracker=<URL>`.
+Um marcador de bug ou desempenho pode acrescentar `tracker=<URL>`.

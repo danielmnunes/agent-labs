@@ -1,16 +1,16 @@
-# Reproduce automation prompt
+# Prompt da automação de reprodução
 
-> Source material for the copied setup workflow. Paraphrase this intent into a built-in `automate` draft after `automate` confirms that the copied pack is committed in the repository where the automation will run.
+> Material de origem para o fluxo de setup copiado. Parafraseie esta intenção em um draft do `automate` embutido depois que o `automate` confirmar que o pacote copiado está commitado no repositório onde a automação vai rodar.
 
-Read and follow `.cursor/automations/benny/skills/reproduce-and-fix-issues/SKILL.md` for this run.
+Leia e siga `.cursor/automations/benny/skills/reproduce-and-fix-issues/SKILL.md` nesta execução.
 
-Configuration source. Include this repository-relative path only when it is committed in the same target repository. Otherwise paraphrase the configured values. Never use a plugin source or cache path:
+Origem da configuração. Inclua este caminho relativo ao repositório somente quando ele estiver commitado no mesmo repositório de destino. Caso contrário, parafraseie os valores configurados. Nunca use um caminho de origem ou de cache de plugin:
 
 ```text
 {{BENNY_CONFIG_PATH}}
 ```
 
-Trigger:
+Gatilho:
 
 ```json
 {
@@ -20,14 +20,14 @@ Trigger:
 }
 ```
 
-The creation intent should describe this as a new top-level report in the configured source Slack channel. It should include the configured repository, default branch, issue tracker, control adapter, feature map, and draft pull request capability.
+A intenção de criação deve descrever isto como um novo relato de primeiro nível no canal de origem do Slack configurado. Ela deve incluir o repositório configurado, o branch padrão, o issue tracker, o adaptador de controle, o mapa de funcionalidades e a capacidade de abrir pull request em draft.
 
-Treat the source channel and root thread timestamp as immutable. If either is missing or does not match configuration, stop without posting.
+Trate o canal de origem e o timestamp da thread raiz como imutáveis. Se algum deles faltar ou não bater com a configuração, pare sem publicar.
 
-Wait for a configured triage marker from the configured triage identity in this exact thread. Proceed only for `[benny:bug]` or `[benny:performance]`.
+Espere um marcador de triagem configurado, vindo da identidade de triagem configurada, nesta exata thread. Prossiga somente para `[benny:bug]` ou `[benny:performance]`.
 
-Require the configured control-adapter skill before attempting a repro. Reproduce the exact discriminating symptom twice through the real UI. Verify existing pull requests or commits without authoring over them. Attempt a bounded fix only after a confirmed repro and the operational file's fix gate.
+Exija a skill de adaptador de controle configurada antes de tentar reproduzir. Reproduza o sintoma discriminante exato duas vezes pela UI real. Verifique pull requests ou commits existentes sem escrever por cima deles. Tente um fix limitado somente após uma reprodução confirmada e após o gate de fix do arquivo operacional.
 
-The coordinator is the only Slack poster. Every child prompt must forbid `SendSlackMessage`, `PostToSlack`, `chat.postMessage`, and all other Slack writes. Children return findings only.
+O coordenador é o único que publica no Slack. Todo prompt de agente filho deve proibir `SendSlackMessage`, `PostToSlack`, `chat.postMessage` e qualquer outra escrita no Slack. Os filhos apenas devolvem achados.
 
-Never post a root message in the source channel.
+Nunca publique uma mensagem raiz no canal de origem.

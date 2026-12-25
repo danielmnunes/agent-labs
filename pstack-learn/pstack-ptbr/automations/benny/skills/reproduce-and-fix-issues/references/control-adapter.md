@@ -1,169 +1,169 @@
-# Control-adapter contract
+# Contrato do adaptador de controle
 
-Benny does not know how to start or drive every app. The user must configure one control skill or adapter that implements this contract for the target app.
+O Benny não sabe iniciar nem operar todo app. O usuário precisa configurar uma skill ou um adaptador de controle que implemente este contrato para o app de destino.
 
-Set its skill name in `control.skill_name`.
+Defina o nome da skill em `control.skill_name`.
 
-Set the completed user-facing feature map path in `control.feature_map_path`. Copy and fill [`feature-map.example.md`](./feature-map.example.md) outside `.cursor/automations/benny/` instead of editing the copied example.
+Defina o caminho do mapa de funcionalidades preenchido, voltado ao usuário, em `control.feature_map_path`. Copie e preencha [`feature-map.example.md`](./feature-map.example.md) fora de `.cursor/automations/benny/` em vez de editar o exemplo copiado.
 
-If the skill, feature map, or a required capability is absent, ambiguous, or incomplete, repro and fix work must fail closed.
+Se a skill, o mapa de funcionalidades ou uma capacidade obrigatória estiver ausente, ambígua ou incompleta, o trabalho de reprodução e fix deve falhar fechado.
 
-## Required capabilities
+## Capacidades obrigatórias
 
-### Bring up
+### Subir
 
-Start the requested app revision in the requested test environment.
+Inicie a revisão do app pedida no ambiente de teste pedido.
 
-Input:
+Entrada:
 
-- Repository and revision
-- Build or start mode
-- Workspace, account, fixture, and feature-state requirements
-- Artifact directory
-- Completed feature-map path
+- Repositório e revisão
+- Modo de build ou de inicialização
+- Requisitos de workspace, conta, fixture e estado da funcionalidade
+- Diretório de artefatos
+- Caminho do mapa de funcionalidades preenchido
 
-Return:
+Retorno:
 
-- Session identifier
-- How the adapter confirmed the correct app and environment
-- Stable app markers
-- Running process or target details needed by later calls
-- Any missing capability
+- Identificador da sessão
+- Como o adaptador confirmou o app e o ambiente corretos
+- Marcadores estáveis do app
+- Detalhes do processo ou alvo em execução necessários às chamadas seguintes
+- Qualquer capacidade ausente
 
-The adapter must distinguish the target app from a similar window, shell, or production instance.
+O adaptador precisa distinguir o app de destino de uma janela, um shell ou uma instância de produção parecidos.
 
-### Drive UI
+### Operar a UI
 
-Perform real user actions:
+Execute ações reais de usuário:
 
-- Click
-- Type
-- Press keys
-- Scroll
-- Drag
-- Resize
-- Navigate through app controls
+- Clicar
+- Digitar
+- Pressionar teclas
+- Rolar
+- Arrastar
+- Redimensionar
+- Navegar pelos controles do app
 
-Prefer roles, labels, and stable selectors. Use coordinates only after a fresh screenshot.
+Prefira roles, labels e seletores estáveis. Use coordenadas somente depois de um screenshot recente.
 
-Return each action and the observed state change.
+Retorne cada ação e a mudança de estado observada.
 
-Do not set internal state, call hidden app methods, write directly to storage, or inject DOM changes to create the symptom.
+Não defina estado interno, não chame métodos ocultos do app, não escreva direto no armazenamento nem injete mudanças no DOM para criar o sintoma.
 
-### Drive mapped features and states
+### Operar funcionalidades e estados mapeados
 
-Read the relevant feature-map section before driving the app.
+Leia a seção relevante do mapa antes de operar o app.
 
-The adapter must expose ways to:
+O adaptador precisa oferecer meios de:
 
-- Navigate every mapped feature through the user-visible path.
-- Invoke the adapter action names listed for that feature.
-- Interact with default, hover, focus-visible, active, disabled, loading, empty, error, selected, open, expanded, and feature-specific states when they apply.
-- Arrange a state through safe fixture data, permissions, flags, service responses, or supported test controls.
-- Reset the feature for a second independent repro attempt.
-- Capture the screenshot, video, and read-only cross-check named by the feature map.
+- Navegar por toda funcionalidade mapeada pelo caminho visível ao usuário.
+- Invocar os nomes de ação do adaptador listados para a funcionalidade.
+- Interagir com os estados default, hover, focus-visible, active, disabled, loading, empty, error, selected, open, expanded e os específicos da funcionalidade, quando se aplicarem.
+- Preparar um estado por meio de dados de fixture seguros, permissões, flags, respostas de serviço ou controles de teste suportados.
+- Redefinir a funcionalidade para uma segunda tentativa de reprodução independente.
+- Capturar o screenshot, o vídeo e a conferência somente leitura indicados no mapa.
 
-Use roles, accessible names, ARIA relationships, stable component markers, and purpose-named data attributes. Never use generated CSS or StyleX classes, dynamic hashes, child indexes, or brittle DOM position.
+Use roles, nomes acessíveis, relações ARIA, marcadores estáveis de componente e atributos de dados nomeados pelo propósito. Nunca use classes CSS ou StyleX geradas, hashes dinâmicos, índices de filhos nem posição frágil no DOM.
 
-Arranging a precondition is not permission to inject the reported symptom. The repro itself must still come from real user interaction.
+Preparar uma precondição não é permissão para injetar o sintoma relatado. A reprodução em si ainda precisa vir de interação real de usuário.
 
-### Inspect state
+### Inspecionar estado
 
-Read state to confirm what the UI shows.
+Leia o estado para confirmar o que a UI mostra.
 
-Examples:
+Exemplos:
 
-- Accessibility tree
-- DOM or view hierarchy
-- Process state
-- Local logs
-- Network request status
-- App-exposed debug state
+- Árvore de acessibilidade
+- DOM ou hierarquia de views
+- Estado do processo
+- Logs locais
+- Status de requisições de rede
+- Estado de debug exposto pelo app
 
-Inspection is read-only. If a query changes state, it belongs in `drive UI` and must represent a real user action.
+A inspeção é somente leitura. Se uma consulta altera o estado, ela pertence a `operar a UI` e precisa representar uma ação real de usuário.
 
 ### Screenshot
 
-Capture the current app state to a requested path.
+Capture o estado atual do app em um caminho pedido.
 
-Return:
+Retorne:
 
-- File path
-- Capture time
-- App marker or window title
-- Short description of what should be visible
+- Caminho do arquivo
+- Horário da captura
+- Marcador do app ou título da janela
+- Descrição curta do que deve estar visível
 
-The screenshot must show enough app chrome to prove that the correct app is under test.
+O screenshot precisa mostrar o suficiente da moldura do app para provar que o app correto está sendo testado.
 
-### Recording
+### Gravação
 
-Start and stop a screen recording around the full repro path.
+Inicie e pare uma gravação de tela em torno do caminho completo de reprodução.
 
-Return:
+Retorne:
 
-- File path
-- Start and stop times
-- Captured window or region
-- Whether audio or sensitive overlays were omitted
+- Caminho do arquivo
+- Horários de início e fim
+- Janela ou região capturada
+- Se áudio ou sobreposições sensíveis foram omitidos
 
-The recording must show the discriminating final state, not only setup or a loading screen.
+A gravação precisa mostrar o estado final discriminante, não apenas o setup ou uma tela de carregamento.
 
-### Cleanup
+### Limpeza
 
-Stop processes and sessions created by the adapter.
+Pare os processos e sessões criados pelo adaptador.
 
-Remove disposable:
+Remova o que for descartável:
 
-- Browser or app profiles
-- Temporary workspaces
-- Test accounts or fixtures when the adapter created them
-- Debug ports and tunnels
-- Captures past their retention window
+- Perfis de navegador ou de app
+- Workspaces temporários
+- Contas de teste ou fixtures, quando criadas pelo adaptador
+- Portas de debug e túneis
+- Capturas que passaram da janela de retenção
 
-Return what was stopped, removed, retained, or left for a person.
+Retorne o que foi parado, removido, mantido ou deixado para uma pessoa.
 
-Cleanup must not delete user work.
+A limpeza não pode apagar trabalho do usuário.
 
-## Adapter behavior
+## Comportamento do adaptador
 
-The adapter must:
+O adaptador precisa:
 
-- Report capabilities before the repro starts.
-- Report which feature-map sections it can drive and which are blocked.
-- Use the same environment inputs for baseline and patched builds.
-- Surface startup failures as failures.
-- Bound retries.
-- Keep secrets out of logs and artifacts.
-- Keep captures outside the repository.
-- Support a fresh or reset state between the two repro attempts.
-- Avoid production changes unless the user explicitly configured a safe test action.
+- Reportar as capacidades antes de a reprodução começar.
+- Reportar quais seções do mapa consegue operar e quais estão bloqueadas.
+- Usar as mesmas entradas de ambiente nos builds de baseline e corrigido.
+- Expor falhas de inicialização como falhas.
+- Limitar as retentativas.
+- Manter segredos fora de logs e artefatos.
+- Manter as capturas fora do repositório.
+- Suportar um estado novo ou redefinido entre as duas tentativas de reprodução.
+- Evitar mudanças em produção, a menos que o usuário tenha configurado explicitamente uma ação de teste segura.
 
-## Environment translation
+## Tradução de ambiente
 
-Before declaring an environment block, restate the defect without platform-specific nouns and ask whether the same behavior can be tested safely in the available environment.
+Antes de declarar um bloqueio de ambiente, reformule o defeito sem substantivos específicos de plataforma e pergunte se o mesmo comportamento pode ser testado com segurança no ambiente disponível.
 
-Examples:
+Exemplos:
 
-- A named browser may mean any external browser.
-- A named key may mean the configured shortcut.
-- A named remote host may mean a delayed or disconnected remote target.
+- Um navegador citado pelo nome pode significar qualquer navegador externo.
+- Uma tecla citada pode significar o atalho configurado.
+- Um host remoto citado pode significar um destino remoto lento ou desconectado.
 
-Use a translated attempt only when it tests the same underlying behavior. Label it as translated evidence. Do not call it an exact repro when the missing environment is part of the defect.
+Use uma tentativa traduzida somente quando ela testar o mesmo comportamento subjacente. Rotule-a como evidência traduzida. Não a chame de reprodução exata quando o ambiente ausente fizer parte do defeito.
 
-Hardware prompts, operating-system permission dialogs, device-only APIs, and unavailable account states may be real blocks.
+Prompts de hardware, diálogos de permissão do sistema operacional, APIs exclusivas de dispositivo e estados de conta indisponíveis podem ser bloqueios reais.
 
-## Setup check
+## Checagem de setup
 
-Before enabling the repro automation, run one harmless adapter check:
+Antes de habilitar a automação de reprodução, rode uma checagem inofensiva do adaptador:
 
-1. Bring up the app.
-2. Confirm the stable app marker.
-3. Load one completed feature-map section.
-4. Navigate to that feature through its user path.
-5. Exercise one disposable state through mapped adapter actions.
-6. Inspect the resulting state.
-7. Capture a screenshot.
-8. Record a short clip.
-9. Clean up.
+1. Suba o app.
+2. Confirme o marcador estável do app.
+3. Carregue uma seção preenchida do mapa de funcionalidades.
+4. Navegue até essa funcionalidade pelo caminho do usuário.
+5. Exercite um estado descartável por ações mapeadas do adaptador.
+6. Inspecione o estado resultante.
+7. Capture um screenshot.
+8. Grave um clipe curto.
+9. Limpe.
 
-Enable repro work only when all nine steps succeed and no source-channel Slack post is involved.
+Habilite o trabalho de reprodução somente quando os nove passos tiverem sucesso sem nenhuma postagem no canal de origem do Slack.
